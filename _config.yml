@@ -13,8 +13,8 @@ zhihu_username: "待价而沽"
 bilibili_url: "https://space.bilibili.com/3546703303019495"  # 根级配置
 bilibili_username: "Duckweed"
 author: "Duckweed" # 站点作者（社区发起人）
-logo: "/assets/images/bg.jpg" # 站点logo（可选）
-favicon: "/assets/images/bg.jpg" # 浏览器标签页图标
+logo: "/favicon.png" # 站点 logo（head.html 与 manifest.json 都用这一张）
+favicon: "/favicon.png" # 浏览器标签页图标
 markdown_ext: "markdown,md" # 识别.markdown和.md后缀
 
 # ===================== 主题与插件配置 =====================
@@ -37,6 +37,9 @@ defaults:
       math: false  # 先关闭MathJax，避免加载失败阻塞构建
       author: "Duckweed" # 默认作者
       render_with_liquid: true  # ✅ 关键修复：开启文章的Liquid解析
+      # 社交分享封面：jekyll-seo-tag 读到 page.image 就会输出 og:image
+      # 与 twitter:card=summary_large_image；单篇可用 image: 覆盖。
+      image: "/assets/images/og-default.png"
 
   # 非文章页面配置：仅给纯页面关闭Liquid解析（不影响文章）
   - scope:
@@ -46,6 +49,7 @@ defaults:
       layout: "default"
       render_with_liquid: false  # 仅关闭纯页面的Liquid解析（避免LaTeX误解析）
       permalink: /:basename/ # 页面链接格式（archive.html → /archive/）
+      image: "/assets/images/og-default.png"  # 页面默认分享封面
 
 # 分页配置（后续启用分页插件时取消注释）
 # paginate: 5
