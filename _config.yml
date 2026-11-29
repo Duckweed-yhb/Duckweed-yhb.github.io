@@ -48,8 +48,24 @@ defaults:
     values:
       layout: "default"
       render_with_liquid: false  # 仅关闭纯页面的Liquid解析（避免LaTeX误解析）
-      permalink: /:basename/ # 页面链接格式（archive.html → /archive/）
+      # 注意：这里不要再设 permalink。默认值会同时命中 jekyll-feed / jekyll-sitemap
+      # 生成的页面，把 feed.xml、sitemap.xml 变成 /feed/index.xml、/sitemap/index.xml，
+      # 而 {% feed_meta %} 与 robots.txt 仍指向 /feed.xml、/sitemap.xml（线上 404）。
+      # 本仓库每个页面都自带 permalink，无需全局兜底。
       image: "/assets/images/og-default.png"  # 页面默认分享封面
+
+  # 插件生成的 feed.xml / sitemap.xml 本身就是 Liquid 模板，
+  # 但上面的 pages 默认把 Liquid 关掉了，会输出成未渲染的 {{ }} 原始文本。
+  # 这里按路径单独打开这两页。
+  - scope:
+      path: "feed.xml"
+    values:
+      render_with_liquid: true
+
+  - scope:
+      path: "sitemap.xml"
+    values:
+      render_with_liquid: true
 
 # 分页配置（后续启用分页插件时取消注释）
 # paginate: 5
