@@ -30,9 +30,17 @@ render_with_liquid: true
       <li>
         <a class="home-post-link" href="{{ post.url | relative_url }}">
           <span class="home-post-title">{{ post.title }}</span>
+          <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
           <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
         </a>
       </li>
+    {% endfor %}
+  </ul>
+
+  <h2>按主题阅读</h2>
+  <ul class="home-explore">
+    {% for topic in site.data.topics %}
+    <li><a class="home-explore-link" href="{{ "/archive/" | relative_url }}#cat-{{ topic.name | slugify }}"><span class="explore-title">{{ topic.name }}<span class="explore-count">{{ site.categories[topic.name] | size }} 篇</span></span><span class="explore-desc">{{ topic.desc }}</span></a></li>
     {% endfor %}
   </ul>
 

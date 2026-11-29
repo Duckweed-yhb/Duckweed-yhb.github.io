@@ -1,0 +1,20 @@
+# 首页「按主题阅读」入口。
+# name 必须与文章 front matter 里 categories 的第二层完全一致，
+# 否则档案页的 #cat-<slug> 锚点会落空。篇数由模板从 site.categories 实时取。
+- name: 计算机科学
+  desc: 编程入门、CS 自学路线、Agent 与安全
+
+- name: 电气工程
+  desc: 电磁场、电力系统与嵌入式硬件
+
+- name: 大学规划
+  desc: 学习路线、考研备考与竞赛活动
+
+- name: 工具与环境
+  desc: VS Code、命令行、Git 与效率工具
+
+- name: 设计阅读
+  desc: 一位日本设计师的 sense-making 与用之美
+
+- name: 写作规范
+  desc: LaTeX、Markdown 与中文排版
