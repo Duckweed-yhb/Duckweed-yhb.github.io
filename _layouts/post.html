@@ -97,37 +97,22 @@ layout: default
     </nav>
     {% endif %}
 
-    <!-- ========== 系列导航 ========== -->
-    {% assign series_data = site.data.series %}
-    {% for series in series_data %}
-      {% for post_url in series.posts %}
-        {% assign normalized_url = post_url | remove: '/' %}
-        {% assign current_normalized = page.url | remove: '/' %}
-        {% if normalized_url == current_normalized %}
-          {% assign matched_series = series %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-      {% if matched_series %}{% break %}{% endif %}
-    {% endfor %}
+    <!-- ========== 系列导航 ==========
+         成员关系来自 front matter 的 series: <id>，这里只反查元数据，
+         不再依赖 _data/series.yml 里手抄的 permalink。 -->
+    {% assign matched_series = site.data.series | where: "id", page.series | first %}
 
     {% if matched_series %}
-    <div class="post-series" style="margin-top:40px; padding:20px 25px; background:rgba(74,111,165,0.05); border-radius:12px; border-left:4px solid #4a6fa5;">
-      <div style="font-size:.85em; color:#7f8c8d; margin-bottom:8px;">📚 本文属于「{{ matched_series.title }}」系列</div>
-      <div style="font-size:.9em; color:#7f8c8d; margin-bottom:15px;">{{ matched_series.desc }}</div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-      {% for post_url in matched_series.posts %}
-        {% assign ns_normalized = post_url | remove: '/' %}
-        {% assign pg_normalized = page.url | remove: '/' %}
-        {% if ns_normalized == pg_normalized %}
-          <span style="padding:6px 14px; border-radius:20px; background:#4a6fa5; color:#fff; font-size:.85em; font-weight:600;">{{ forloop.index }}. 本文</span>
+    {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+    <div class="post-series">
+      <p class="post-series-label">📚 本文属于「{{ matched_series.title }}」系列</p>
+      <p class="post-series-desc">{{ matched_series.desc }}</p>
+      <div class="post-series-list">
+      {% for p in series_posts %}
+        {% if p.url == page.url %}
+          <span class="post-series-current">{{ forloop.index }}. 本文</span>
         {% else %}
-          {% assign series_post_title = '' %}
-          {% for p in site.posts %}
-            {% assign p_normalized = p.url | remove: '/' %}
-            {% if p_normalized == ns_normalized %}{% assign series_post_title = p.title %}{% endif %}
-          {% endfor %}
-          <a href="{{ post_url | relative_url }}" style="padding:6px 14px; border-radius:20px; border:1px solid #ddd; color:#2c3e50; text-decoration:none; font-size:.85em; transition:all .3s;">{{ forloop.index }}. {{ series_post_title }}</a>
+          <a class="post-series-link" href="{{ p.url | relative_url }}">{{ forloop.index }}. {{ p.title }}</a>
         {% endif %}
       {% endfor %}
       </div>
@@ -155,19 +140,19 @@ layout: default
     {% endfor %}
     {% assign sorted = related_posts | sort | reverse %}
     {% if sorted.size >= 1 %}
-    <div class="post-related" style="margin-top:30px; padding:20px 25px; background:rgba(255,255,255,0.5); border-radius:12px;">
-      <h3 style="font-size:1.1em; color:#2c3e50; margin:0 0 15px; padding-left:10px; border-left:3px solid #4a6fa5;">📖 相关阅读</h3>
+    <div class="post-related">
+      <h3 class="post-related-title">📖 相关阅读</h3>
       {% for item in sorted limit:4 %}{% assign parts = item | split: '|' %}
-      <a href="{{ parts[2] | relative_url }}" style="display:flex; align-items:center; padding:10px 15px; margin-bottom:6px; border-radius:8px; text-decoration:none; color:#2c3e50; transition:all .25s; background:rgba(255,255,255,0.4);">
-        <span style="font-weight:600; flex:1;">{{ parts[1] }}</span>
-        <span style="font-size:.8em; color:#7f8c8d;">{{ parts[3] }}</span>
+      <a class="post-related-link" href="{{ parts[2] | relative_url }}">
+        <span class="post-related-name">{{ parts[1] }}</span>
+        <span class="post-related-date">{{ parts[3] }}</span>
       </a>{% endfor %}
     </div>
     {% endif %}
 
     <!-- ========== Giscus 评论系统 ========== -->
     {% if jekyll.environment == "production" %}
-    <div id="giscus-container" style="margin-top:30px;"></div>
+    <div id="giscus-container" class="post-giscus"></div>
     <script src="https://giscus.app/client.js"
       data-repo="Duckweed-yhb/Duckweed-yhb.github.io"
       data-repo-id="R_kgDOSNc7kA"
