@@ -49,7 +49,6 @@
         src="{{ '/assets/images/github.svg' | relative_url }}"
         alt="GitHub" 
         class="social-icon"
-        onerror="this.src='https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/svg/brands/github.svg'; this.alt='GitHub图标'"
       >
       <span class="username">{{ site.github_username | escape }}</span>
     </a>
@@ -70,7 +69,6 @@
         src="{{ '/assets/images/zhihu.svg' | relative_url }}"
         alt="知乎" 
         class="social-icon"
-        onerror="this.src='https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/svg/solid/comment-dots.svg'; this.alt='知乎图标'"
       >
       <span class="username">{{ site.zhihu_username | default: "知乎" | escape }}</span>
     </a>
@@ -91,7 +89,6 @@
         src="{{ '/assets/images/bilibili.svg' | relative_url }}"
         alt="哔哩哔哩" 
         class="social-icon"
-        onerror="this.src='https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/svg/solid/video.svg'; this.alt='B站图标'"
       >
       <span class="username">{{ site.bilibili_username | default: "哔哩哔哩" | escape }}</span>
     </a>

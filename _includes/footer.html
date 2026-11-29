@@ -154,7 +154,7 @@
         {%- if site.email -%}
           <li>
             <a class="u-email" href="mailto:{{ site.email }}" aria-label="发送邮件至{{ site.email }}">
-              <i class="fas fa-envelope"></i> {{ site.email }}
+              <svg class="icon-inline" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.2 6.4 12 12.6 20.8 6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> {{ site.email }}
             </a>
           </li>
         {%- endif -%}
@@ -162,7 +162,7 @@
         {%- if site.phone -%}
           <li>
             <a href="tel:{{ site.phone }}" aria-label="拨打电话{{ site.phone }}">
-              <i class="fas fa-phone"></i> {{ site.phone }}
+              <svg class="icon-inline" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 3h3l2 5-2.6 1.8a11 11 0 0 0 4.8 4.8L16 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> {{ site.phone }}
             </a>
           </li>
         {%- endif -%}
@@ -181,7 +181,7 @@
       <p class="site-desc">{{- site.description | default: "分享技术与生活的博客" | escape -}}</p>
       <!-- 版权信息 -->
       <p class="copyright">
-        <i class="fas fa-copyright"></i> {{ 'now' | date: "%Y" }}
+        <span class="copyright-mark" aria-hidden="true">©</span> {{ 'now' | date: "%Y" }}
         <a href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>.
         保留所有权利。
       </p>

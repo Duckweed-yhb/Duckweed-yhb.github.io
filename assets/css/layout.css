@@ -85,9 +85,7 @@ body {
   box-sizing: border-box;
 }
 
-.post-container {
-  max-width: 1080px !important; /* 加宽：为右侧章节目录栏留出空间 */
-}
+/* 文章卡宽度统一由 editorial.css 的 --width-article 管理，此处不再重复声明。 */
 
 /* ===== 首页社区介绍 & 诗词横幅 ===== */
 .community-intro {

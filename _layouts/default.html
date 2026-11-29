@@ -237,6 +237,22 @@
           .catch(function() { return []; });
       }
 
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 命中处截一小段原文，让搜索结果能看出为什么匹配
+      function snippet(p, kw) {
+        var c = p.content || '';
+        var i = c.toLowerCase().indexOf(kw);
+        if (i === -1) return '';
+        var from = Math.max(0, i - 24);
+        var text = c.substr(from, 64);
+        return esc((from > 0 ? '…' : '') + text + '…');
+      }
+
       function doSearch(keyword) {
         var kw = keyword.toLowerCase().trim();
         if (!kw || !searchData) {
@@ -262,7 +278,11 @@
         }
         document.getElementById('search-status').textContent = matched.length ? '找到 ' + matched.length + ' 篇文章' : '未找到匹配内容';
         results.innerHTML = matched.slice(0, 8).map(function(p) {
-          return '<a href="' + p.url + '"><div class="search-title">' + p.title + '</div><div class="search-meta">' + (p.date || '') + '</div></a>';
+          var s = snippet(p, kw);
+          return '<a href="' + p.url + '"><div class="search-title">' + esc(p.title) + '</div>'
+            + '<div class="search-meta">' + esc(p.date || '') + (p.category ? ' · ' + esc(p.category) : '') + '</div>'
+            + (s ? '<div class="search-snippet">' + s + '</div>' : '')
+            + '</a>';
         }).join('');
         results.style.display = 'block';
       }
