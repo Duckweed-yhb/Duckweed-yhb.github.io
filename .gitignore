@@ -15,3 +15,8 @@ Thumbs.db
 # 本地页面验证产物
 .preview-site/
 .shots/
+
+# 本机构建兜底（绕开 sass-embedded 的私有配置，不进版本库）
+_config_verify.yml
+.verify_plugins/
+
