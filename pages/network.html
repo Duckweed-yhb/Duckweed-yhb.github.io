@@ -118,15 +118,18 @@ render_with_liquid: true
   // ---- 数据（由 Liquid 注入） ----
   var POSTS = [
     {% for post in site.posts %}
-    { "excerpt": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "id": {{ post.url | jsonify }}, "title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "cats": {{ post.categories | jsonify }}, "tags": {{ post.tags | jsonify }} }
+    { "excerpt": {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 | jsonify }}, "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}, "id": {{ post.url | jsonify }}, "title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "cats": {{ post.categories | jsonify }}, "tags": {{ post.tags | jsonify }}, "series": {{ post.series | default: "" | jsonify }} }
     {% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
   // 主题 = 最具体的分类（取末位；单个分类则取自身）
   POSTS.forEach(function (p) { p.topic = (p.cats && p.cats.length) ? p.cats[p.cats.length - 1] : "未分类"; });
-  var SERIES = [
-    {% for s in site.data.series %}{% for u in s.posts %}{ "url": {{ u | jsonify }}, "series": {{ s.title | jsonify }} },{% endfor %}{% endfor %}
-  ];
+  // 系列：元数据来自 _data/series.yml（id 与标题），成员关系来自文章 front matter
+  var SERIES_TITLES = { {% for s in site.data.series %}{{ s.id | jsonify }}: {{ s.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %} };
+  var SERIES = [];
+  POSTS.forEach(function (p) {
+    if (p.series && SERIES_TITLES[p.series]) SERIES.push({ url: p.id, series: SERIES_TITLES[p.series] });
+  });
 
   // 建立 url -> series 映射
   var seriesOf = {};

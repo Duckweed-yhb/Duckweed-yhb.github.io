@@ -5,6 +5,8 @@ description: "整理自 Joye《一个大二实习生的 Agent 开发面试修炼
 summary: "整理自 Joye 2026-03-09 的《一个大二实习生的 Agent 开发面试修炼手册》：作者在读大二，在上海特赞做 AIGC 研发实习（负责商业研究向 Multi-Agent 系统 Atypica），面了近 10 家 AI 创业公司与海外 Startup。核心结论是 Agent 面试没有标准答案——它考的不是你记住了什么，而是你经历过什么、理解了什么、能在工程约束下取舍什么。文中给出七大主题的面试题全景、六个「最让人成长」的问题及其背后的工程直觉（记忆分层、工具边界前置、注意力的锚点、澄清式反问、指令层级与沙盒化），并延伸到面试方法论（复盘是最大杠杆、向面试官索取反馈）与选 offer 的判断框架。"
 date: 2026-09-20 00:00:00 +0800
 permalink: /2026/09/20/跟着Joye学Agent-面试篇/
+series: agent
+series_order: 1
 categories: [Study, 计算机科学]
 tags: [Agent, LLM, 面试, 求职, 阅读整理]
 author: Duckweed

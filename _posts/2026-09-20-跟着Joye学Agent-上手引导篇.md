@@ -5,6 +5,8 @@ description: "整理自 Joye《写给所有想入门 Agent 但不知道从哪开
 summary: "整理自 Joye 2026-05-17 发布、2026-07-25 更新到 v1.2 的 Agent 工程师入门指南（约 1.85 万字）：这份材料不是代码教程，而是一张「地图」——先讲清 Agent 是「模型 + 工具 + 记忆 + 循环」、Agent 开发本质上是在做模型以外的 Harness（有 Databricks 的实测支撑）；再把生态拆成模型/框架/协议/数据/应用五层，逐层说清名词与选型；然后用「用 → 懂 → 造」三级跳给出 1–2 个月的学习路线，每一跳都配验收标准；最后落到求职（把项目讲到极致、六个弯路）与八件内功。"
 date: 2026-09-20 00:10:00 +0800
 permalink: /2026/09/20/跟着Joye学Agent-上手引导篇/
+series: agent
+series_order: 3
 categories: [Study, 计算机科学]
 tags: [Agent, LLM, 入门, 学习路线, 阅读整理]
 author: Duckweed
