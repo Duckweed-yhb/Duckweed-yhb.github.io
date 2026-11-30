@@ -36,11 +36,11 @@
 │   ├── friends.yml
 │   ├── navigation.yml
 │   ├── series.yml
-│   └── social.yml
+│   ├── social.yml
+│   └── topics.yml
 ├── _includes
 │   ├── footer.html
 │   ├── head.html
-│   ├── header.html
 │   ├── sidebar.html
 │   └── social.html
 ├── _layouts
@@ -140,6 +140,7 @@
 │   │   ├── github.svg
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
+│   │   ├── og-default.png
 │   │   └── zhihu.svg
 │   ├── js
 │   │   ├── enhance.js
@@ -191,7 +192,6 @@
 ├── .gitignore
 ├── 404.html
 ├── _config.yml
-├── _config_verify.yml
 ├── DESIGN.md
 ├── favicon.png
 ├── Gemfile
@@ -208,7 +208,7 @@
 ```
 
 ---
-> 最后更新：2026-11-30 05:19:22 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-11-30 10:46:42 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
