@@ -43,13 +43,7 @@
       '<p class="si-tagline">Duckweed 的个人博客</p>';
     root.appendChild(core);
 
-    var hint = document.createElement('button');
-    hint.type = 'button';
-    hint.className = 'star-intro-skip';
-    hint.textContent = '轻触跳过';
-    root.appendChild(hint);
-
-    return { root: root, canvas: canvas, hint: hint };
+    return { root: root, canvas: canvas };
   }
 
   /* ------------------------------------------------------------ Canvas 绘制 */

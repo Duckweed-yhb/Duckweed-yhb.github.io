@@ -129,34 +129,6 @@ body.star-intro-open {
   to   { width: min(320px, 62vw); opacity: 1; }
 }
 
-/* ------------------------------------------------------------------ 跳过提示 */
-.star-intro-skip {
-  position: absolute;
-  left: 50%;
-  bottom: 34px;
-  transform: translateX(-50%);
-  z-index: 3;
-  padding: 8px 18px;
-  font: inherit;
-  font-size: 0.82em;
-  letter-spacing: 0.18em;
-  color: rgba(226, 232, 248, 0.72);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(164, 139, 247, 0.28);
-  border-radius: 999px;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  animation: si-fade-up 0.8s ease 1.5s forwards;
-  transition: all 0.25s ease;
-}
-
-.star-intro-skip:hover {
-  color: #fff;
-  border-color: rgba(164, 139, 247, 0.6);
-  background: rgba(122, 92, 240, 0.28);
-}
-
 /* 动画期间在深色底上强制浅色文字，避免跟随浅色主题时对比不足 */
 html.force-light .star-intro .si-title {
   background: linear-gradient(112deg, #bcd9ff 0%, #a48bf7 48%, #ffffff 100%);
@@ -170,7 +142,6 @@ html.force-light .star-intro .si-title {
   .si-kicker { letter-spacing: 0.3em; font-size: 0.86em; }
   .si-sub { letter-spacing: 0.24em; font-size: 0.88em; }
   .si-tagline { letter-spacing: 0.2em; font-size: 0.72em; }
-  .star-intro-skip { bottom: 24px; }
 }
 
 /* 若用户开启「减少动态效果」，动画脚本本就不启动；这里再兜一层 */
