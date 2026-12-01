@@ -407,21 +407,7 @@ main.page-content {
   }
 }
 
-/* ===== 分组导航（阅读 / 学习 / 关于） ===== */
-.sidebar-nav .sidebar-group + .sidebar-group {
-  margin-top: 10px;
-}
-
-.sidebar-group-title {
-  margin: 10px 0 0;
-  padding: 0 15px;
-  font-family: var(--font-sans);
-  font-size: 0.72em;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-}
-
+/* ===== 平铺导航（条目文字 + 可选 hint） ===== */
 .sidebar-link-text {
   display: block;
   line-height: 1.4;
@@ -444,9 +430,4 @@ main.page-content {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-/* 分组后条目变多，纵向收紧一点，保证 13 项在常见高度里尽量少滚动 */
-.sidebar-nav .sidebar-link {
-  padding: 8px 15px;
-  margin: 1px 0;
 }

@@ -14,20 +14,15 @@
     <div id="sidebar-search-results" style="display:none;"></div>
   </div>
 
-  <!-- 导航区域：按「阅读 / 学习 / 关于」分组 -->
+  <!-- 导航区域：平铺列表 -->
   <nav class="sidebar-nav" aria-label="站内导航">
-    {% for group in site.data.navigation %}
-    <div class="sidebar-group">
-      <p class="sidebar-group-title">{{ group.group }}</p>
-      {% for nav_item in group.items %}
-      <a href="{{ nav_item.url | relative_url }}" class="sidebar-link {% if page.url == nav_item.url %}active{% endif %}">
-        <span class="sidebar-link-text">
-          {{ nav_item.title }}
-          {% if nav_item.hint %}<span class="sidebar-link-hint">{{ nav_item.hint }}</span>{% endif %}
-        </span>
-      </a>
-      {% endfor %}
-    </div>
+    {% for nav_item in site.data.navigation %}
+    <a href="{{ nav_item.url | relative_url }}" class="sidebar-link {% if page.url == nav_item.url %}active{% endif %}">
+      <span class="sidebar-link-text">
+        {{ nav_item.title }}
+        {% if nav_item.hint %}<span class="sidebar-link-hint">{{ nav_item.hint }}</span>{% endif %}
+      </span>
+    </a>
     {% endfor %}
   </nav>
 

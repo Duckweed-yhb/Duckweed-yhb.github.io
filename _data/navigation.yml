@@ -1,40 +1,32 @@
-# 侧栏导航：按「读 / 学 / 关于」分组，组内顺序即显示顺序。
+# 侧边栏导航：平铺一层，顺序即显示顺序。
 # hint 是可选的补充说明，只给名字不够直白的入口用。
-- group: 阅读
-  items:
-    - title: 档案
-      url: /archive/
-    - title: 星图
-      url: /blog-map/
-      hint: 主题总览
-    - title: 星网
-      url: /network/
-      hint: 文章关系图
-    - title: 展览
-      url: /exhibition/
-
-- group: 学习
-  items:
-    - title: 同校指南
-      url: /campus/hitsz-ee/
-    - title: 导航
-      url: /navigate/
-    - title: 课程
-      url: /course-map/
-    - title: 词典
-      url: /ai-dictionary/
-      hint: AI 名词解释
-
-- group: 关于
-  items:
-    - title: 关于
-      url: /about/
-    - title: 未研
-      url: /future/
-      hint: 待研究清单
-    - title: 友链
-      url: /friends/
-    - title: 投稿
-      url: /contribute/
-    - title: 说明
-      url: /instructions/
+- title: 关于
+  url: /about/
+- title: 导航
+  url: /navigate/
+- title: 档案
+  url: /archive/
+- title: 星网
+  url: /network/
+  hint: 文章关系图
+- title: 课程
+  url: /course-map/
+- title: 星图
+  url: /blog-map/
+  hint: 主题总览
+- title: 词典
+  url: /ai-dictionary/
+  hint: AI 名词解释
+- title: 展览
+  url: /exhibition/
+- title: 友链
+  url: /friends/
+- title: 未研
+  url: /future/
+  hint: 待研究清单
+- title: 投稿
+  url: /contribute/
+- title: 说明
+  url: /instructions/
+- title: 同校指南
+  url: /campus/hitsz-ee/
