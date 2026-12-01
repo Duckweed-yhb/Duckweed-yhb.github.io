@@ -1810,3 +1810,67 @@ main.page-content {
   .mail-join,
   .mail-join::after { transition: none; }
 }
+
+/* ---------- 技能分级 ---------- */
+.page-content .skill-stage-note {
+  margin: 0 0 var(--sp-md, 1rem);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.page-content .skill-tier {
+  margin: 0 0 var(--sp-lg, 1.6rem);
+}
+
+.page-content .skill-tier-title {
+  margin: 0 0 0.5rem !important;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  color: var(--text-soft) !important;
+}
+
+.page-content .skill-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.page-content .skill-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.28rem 0;
+  font-size: 0.95rem;
+}
+
+.page-content .skill-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  opacity: 0.9;
+}
+
+.page-content .skill-name {
+  color: var(--text-strong);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.page-content .skill-name:hover,
+.page-content .skill-name:focus-visible {
+  color: var(--blue-deep);
+  border-bottom-color: var(--blue);
+}
+
+.page-content .skill-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
