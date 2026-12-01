@@ -407,19 +407,6 @@ main.page-content {
   }
 }
 
-/* ===== 平铺导航（条目文字 + 可选 hint） ===== */
-.sidebar-link-text {
-  display: block;
-  line-height: 1.4;
-}
-
-.sidebar-link-hint {
-  display: block;
-  font-size: 0.72em;
-  font-weight: 400;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
 /* 搜索结果里命中段落的一行摘要 */
 #sidebar-search-results .search-snippet {
   margin-top: 4px;

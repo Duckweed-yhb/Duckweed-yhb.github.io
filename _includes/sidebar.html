@@ -18,10 +18,7 @@
   <nav class="sidebar-nav" aria-label="站内导航">
     {% for nav_item in site.data.navigation %}
     <a href="{{ nav_item.url | relative_url }}" class="sidebar-link {% if page.url == nav_item.url %}active{% endif %}">
-      <span class="sidebar-link-text">
-        {{ nav_item.title }}
-        {% if nav_item.hint %}<span class="sidebar-link-hint">{{ nav_item.hint }}</span>{% endif %}
-      </span>
+      {{ nav_item.title }}
     </a>
     {% endfor %}
   </nav>
