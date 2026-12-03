@@ -1874,3 +1874,41 @@ main.page-content {
   font-size: 0.84rem;
   color: var(--text-muted);
 }
+
+/* 「在做的事」条目列表：左边一条发丝线，条目之间留白 */
+.page-content .doing-list {
+  list-style: none !important;
+  padding-left: 0;
+  margin: 0.2em 0 1.2em;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.page-content .doing-list li {
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+  color: var(--text);
+  line-height: 1.78;
+}
+
+.page-content .doing-list li a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.page-content .doing-list li a:hover,
+.page-content .doing-list li a:focus-visible {
+  color: var(--blue-deep);
+  border-bottom-color: var(--blue);
+}
+
+@media (max-width: 640px) {
+  .page-content .doing-list {
+    gap: 0.6rem;
+  }
+  .page-content .doing-list li {
+    padding-left: 0.72rem;
+    line-height: 1.7;
+  }
+}
