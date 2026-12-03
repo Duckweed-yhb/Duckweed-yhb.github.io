@@ -2,7 +2,7 @@
 title: 星隅
 email: 3071974740@qq.com
 description: >-
-  Duckweed 的个人博客，写 Agent 开发、考研和读书。也记录「星隅共学社」的共学日常。
+  Duckweed 的个人博客。手头在做 Agent 开发，在打 MoonBit 黑客松；考研暂时搁下，书一直在读。也记录「星隅共学社」的日常。
 baseurl: "" # 根目录部署无需修改
 url: "https://Duckweed-yhb.github.io" # GitHub Pages 地址
 timezone: Asia/Shanghai # 时区：上海
