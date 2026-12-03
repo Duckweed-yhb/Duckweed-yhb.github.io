@@ -142,6 +142,18 @@
 │   │   ├── icon-512.png
 │   │   ├── og-default.png
 │   │   └── zhihu.svg
+│   ├── img
+│   │   └── skill-icons
+│   │       ├── arduino.png
+│   │       ├── cpp.ico
+│   │       ├── git.ico
+│   │       ├── java.ico
+│   │       ├── jekyll.ico
+│   │       ├── latex.ico
+│   │       ├── matlab.ico
+│   │       ├── mdn.ico
+│   │       ├── python.ico
+│   │       └── rust.png
 │   ├── js
 │   │   ├── enhance.js
 │   │   └── star-intro.js
@@ -208,7 +220,7 @@
 ```
 
 ---
-> 最后更新：2026-12-01 01:40:17 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-02 19:19:55 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
