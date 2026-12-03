@@ -1,7 +1,7 @@
 {
   "name": "星隅 - Duckweed 的个人博客",
   "short_name": "星隅",
-  "description": "Duckweed 的个人博客。手头在做 Agent 开发与 MoonBit 黑客松；考研暂时搁下，书一直在读。",
+  "description": "Duckweed 的个人博客。写现在在做的事、之后打算做的事，还有一直在读的书。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a1e3d",
