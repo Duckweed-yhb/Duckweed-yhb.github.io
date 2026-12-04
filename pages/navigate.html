@@ -5,9 +5,11 @@ permalink: /navigate/
 render_with_liquid: true
 ---
 
+<script>document.documentElement.classList.add('js');</script>
+
 <div class="page-header-card">
   <h1>导航</h1>
-  <p>先选身份，再选方向，精准定位你需要的内容。点击卡片展开推荐列表。</p>
+  <p>先选身份；准大学生和大学生再多选一步专业方向，然后看推荐列表。</p>
 </div>
 
 <style>
@@ -23,19 +25,36 @@ render_with_liquid: true
     flex:1 1 180px; min-width:150px; background:var(--paper); padding:22px 15px;
     border-radius:var(--radius-editorial); box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
     text-align:center; cursor:pointer; transition:all .3s; border:2px solid transparent;
+    font-family:inherit; font-size:inherit; color:inherit;
+    display:flex; flex-direction:column; align-items:center;
   }
   .role-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--blue); }
   .role-card.active { border-color:var(--blue); background:var(--line-soft); }
-  .role-card .role-icon { font-size:36px; margin-bottom:8px; }
-  .role-card .role-name { font-size:1.15em; font-weight:600; color:var(--text-strong); }
-  .role-card .role-desc { font-size:.8em; color:var(--text-soft); margin-top:4px; }
+  .role-card:focus-visible { outline:2px solid var(--blue-deep); outline-offset:2px; }
+  .role-card .role-icon { display:block; font-size:36px; line-height:1.2; margin-bottom:8px; }
+  .role-card .role-name { display:block; font-size:1.15em; font-weight:600; color:var(--text-strong); }
+  .role-card .role-desc { display:block; font-size:.8em; color:var(--text-soft); margin-top:4px; }
 
   /* 子分类区：tab 与推荐列表同处一张卡，归属关系直接看出来 */
-  .sub-section { display:none; }
+  html.js .sub-section:not(.active) { display:none; }
   .sub-section.active {
     display:block; background:var(--paper); padding:24px 28px;
     border:1px solid var(--line-soft); border-radius:var(--radius-editorial);
     box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
+  }
+
+  /* 无 JS 时：选择器失效，直接摊开全部内容 */
+  html:not(.js) .role-cards,
+  html:not(.js) .sub-tabs,
+  html:not(.js) .open-mode { display:none; }
+  html:not(.js) .sub-section {
+    display:block; margin-bottom:25px; padding:24px 28px;
+    background:var(--paper); border:1px solid var(--line-soft);
+    border-radius:var(--radius-editorial); box-shadow:var(--shadow-md);
+  }
+  html:not(.js) .guide-sublist[data-label]::before {
+    content:attr(data-label); display:block; margin:20px 0 6px; padding-left:8px;
+    font-size:.95em; color:var(--blue); border-left:3px solid var(--blue);
   }
 
   /* 子分类标签（仅准大学生和大学生有） */
@@ -45,11 +64,13 @@ render_with_liquid: true
   }
   .sub-tab {
     padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius-editorial);
-    background:var(--paper); backdrop-filter:blur(8px);
+    background:var(--paper);
     cursor:pointer; font-size:.9em; color:var(--text-strong); transition:all .3s;
+    font-family:inherit;
   }
   .sub-tab.active { background:var(--blue); color:#fff; border-color:var(--blue); }
   .sub-tab:hover:not(.active) { border-color:var(--blue); color:var(--blue); }
+  .sub-tab:focus-visible { outline:2px solid var(--blue-deep); outline-offset:2px; }
 
   /* 推荐列表 */
   .guide-list { padding:0; background:transparent; }
@@ -68,7 +89,7 @@ render_with_liquid: true
     cursor:pointer; transition:color .2s, border-color .2s;
   }
   .open-mode:hover, .open-mode:focus-visible { color:var(--blue-deep); border-color:var(--blue); }
-  .guide-sublist { display:none; }
+  html.js .guide-sublist:not(.active) { display:none; }
   .guide-sublist.active { display:block; }
 
   .guide-item {
@@ -102,19 +123,19 @@ render_with_liquid: true
 
   <!-- 角色选择 -->
   <div class="role-section">
-    <div class="role-cards" id="roleCards">
-      <div class="role-card active" data-role="highschool">
-        <div class="role-icon">🎒</div><div class="role-name">高中生</div>
-        <div class="role-desc">备考 · 志愿 · 方法</div>
-      </div>
-      <div class="role-card" data-role="precollege">
-        <div class="role-icon">🎫</div><div class="role-name">准大学生</div>
-        <div class="role-desc">过渡 · 专业认知 · 入学准备</div>
-      </div>
-      <div class="role-card" data-role="college">
-        <div class="role-icon">🎓</div><div class="role-name">大学生</div>
-        <div class="role-desc">考研就业 · 技能 · 规划</div>
-      </div>
+    <div class="role-cards" id="roleCards" role="tablist" aria-label="选择身份">
+      <button type="button" class="role-card active" data-role="highschool" role="tab" aria-selected="true" aria-controls="sub-highschool">
+        <span class="role-icon" aria-hidden="true">🎒</span><span class="role-name">高中生</span>
+        <span class="role-desc">备考 · 志愿 · 方法</span>
+      </button>
+      <button type="button" class="role-card" data-role="precollege" role="tab" aria-selected="false" aria-controls="sub-precollege">
+        <span class="role-icon" aria-hidden="true">🎫</span><span class="role-name">准大学生</span>
+        <span class="role-desc">过渡 · 专业认知 · 入学准备</span>
+      </button>
+      <button type="button" class="role-card" data-role="college" role="tab" aria-selected="false" aria-controls="sub-college">
+        <span class="role-icon" aria-hidden="true">🎓</span><span class="role-name">大学生</span>
+        <span class="role-desc">考研就业 · 技能 · 规划</span>
+      </button>
     </div>
   </div>
 
@@ -123,7 +144,7 @@ render_with_liquid: true
     <div class="guide-list">
       <div class="list-bar">
         <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
       </div>
       <div class="guide-sublist active" id="hs-default">
         <a class="guide-item" href="/2026/04/04/%E5%AF%B9%E9%AB%98%E4%B8%AD%E7%94%9F%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%B8%80%E4%BA%9B%E5%BB%BA%E8%AE%AE/" target="_blank">
@@ -142,21 +163,21 @@ render_with_liquid: true
 
   <!-- ========== 准大学生（两级：先选专业方向） ========== -->
   <div class="sub-section" id="sub-precollege">
-    <div class="sub-tabs" id="precollegeTabs">
-      <div class="sub-tab active" data-sub="pc-electrical">电气专业</div>
-      <div class="sub-tab" data-sub="pc-cs">计算机专业</div>
-      <div class="sub-tab" data-sub="pc-other">其他专业</div>
-      <div class="sub-tab" data-sub="pc-toee">想转电气</div>
-      <div class="sub-tab" data-sub="pc-tocs">想转计算机</div>
+    <div class="sub-tabs" id="precollegeTabs" role="tablist" aria-label="选择专业方向">
+      <button type="button" class="sub-tab active" data-sub="pc-electrical" role="tab" aria-selected="true" aria-controls="sublist-pc-electrical">电气专业</button>
+      <button type="button" class="sub-tab" data-sub="pc-cs" role="tab" aria-selected="false" aria-controls="sublist-pc-cs">计算机专业</button>
+      <button type="button" class="sub-tab" data-sub="pc-other" role="tab" aria-selected="false" aria-controls="sublist-pc-other">其他专业</button>
+      <button type="button" class="sub-tab" data-sub="pc-toee" role="tab" aria-selected="false" aria-controls="sublist-pc-toee">想转电气</button>
+      <button type="button" class="sub-tab" data-sub="pc-tocs" role="tab" aria-selected="false" aria-controls="sublist-pc-tocs">想转计算机</button>
     </div>
 
     <div class="guide-list">
       <div class="list-bar">
         <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
       </div>
       <!-- 电气专业 -->
-      <div class="guide-sublist active" id="sublist-pc-electrical">
+      <div class="guide-sublist active" id="sublist-pc-electrical" data-label="电气专业">
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
         </a>
@@ -173,7 +194,7 @@ render_with_liquid: true
       </div>
 
       <!-- 计算机专业 -->
-      <div class="guide-sublist" id="sublist-pc-cs">
+      <div class="guide-sublist" id="sublist-pc-cs" data-label="计算机专业">
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">非科班视角 · C→Python/Java→数据结构→项目</div></span>
         </a>
@@ -190,7 +211,7 @@ render_with_liquid: true
       </div>
 
       <!-- 其他专业 -->
-      <div class="guide-sublist" id="sublist-pc-other">
+      <div class="guide-sublist" id="sublist-pc-other" data-label="其他专业">
         <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
           <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：大学新生必备的底层能力</div><div class="item-meta">提问的智慧 · 信息检索 · 工具思维</div></span>
         </a>
@@ -207,7 +228,7 @@ render_with_liquid: true
       </div>
 
       <!-- 想转电气 -->
-      <div class="guide-sublist" id="sublist-pc-toee">
+      <div class="guide-sublist" id="sublist-pc-toee" data-label="想转电气">
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">从数学基础到电力系统分析 · 完整自学路线</div></span>
         </a>
@@ -221,7 +242,7 @@ render_with_liquid: true
       </div>
 
       <!-- 想转计算机 -->
-      <div class="guide-sublist" id="sublist-pc-tocs">
+      <div class="guide-sublist" id="sublist-pc-tocs" data-label="想转计算机">
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">完整入门到项目路线 · 非科班友好</div></span>
         </a>
@@ -238,21 +259,21 @@ render_with_liquid: true
 
   <!-- ========== 大学生（两级：先选专业方向） ========== -->
   <div class="sub-section" id="sub-college">
-    <div class="sub-tabs" id="collegeTabs">
-      <div class="sub-tab active" data-sub="c-electrical">电气专业</div>
-      <div class="sub-tab" data-sub="c-cs">计算机专业</div>
-      <div class="sub-tab" data-sub="c-other">其他专业</div>
-      <div class="sub-tab" data-sub="c-toee">想学电气</div>
-      <div class="sub-tab" data-sub="c-tocs">想学计算机</div>
+    <div class="sub-tabs" id="collegeTabs" role="tablist" aria-label="选择专业方向">
+      <button type="button" class="sub-tab active" data-sub="c-electrical" role="tab" aria-selected="true" aria-controls="sublist-c-electrical">电气专业</button>
+      <button type="button" class="sub-tab" data-sub="c-cs" role="tab" aria-selected="false" aria-controls="sublist-c-cs">计算机专业</button>
+      <button type="button" class="sub-tab" data-sub="c-other" role="tab" aria-selected="false" aria-controls="sublist-c-other">其他专业</button>
+      <button type="button" class="sub-tab" data-sub="c-toee" role="tab" aria-selected="false" aria-controls="sublist-c-toee">想学电气</button>
+      <button type="button" class="sub-tab" data-sub="c-tocs" role="tab" aria-selected="false" aria-controls="sublist-c-tocs">想学计算机</button>
     </div>
 
     <div class="guide-list">
       <div class="list-bar">
         <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
       </div>
       <!-- 电气专业 -->
-      <div class="guide-sublist active" id="sublist-c-electrical">
+      <div class="guide-sublist active" id="sublist-c-electrical" data-label="电气专业">
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
         </a>
@@ -275,7 +296,7 @@ render_with_liquid: true
       </div>
 
       <!-- 计算机专业 -->
-      <div class="guide-sublist" id="sublist-c-cs">
+      <div class="guide-sublist" id="sublist-c-cs" data-label="计算机专业">
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">C→Python/Java→数据结构→项目 · 避坑指南</div></span>
         </a>
@@ -301,7 +322,7 @@ render_with_liquid: true
       </div>
 
       <!-- 其他专业 -->
-      <div class="guide-sublist" id="sublist-c-other">
+      <div class="guide-sublist" id="sublist-c-other" data-label="其他专业">
         <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
           <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：提问的智慧与学习路线</div><div class="item-meta">信息检索 · 工具思维 · 前端/后端/嵌入式</div></span>
         </a>
@@ -321,7 +342,7 @@ render_with_liquid: true
       </div>
 
       <!-- 想学电气 -->
-      <div class="guide-sublist" id="sublist-c-toee">
+      <div class="guide-sublist" id="sublist-c-toee" data-label="想学电气">
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路（必读）</div><div class="item-meta">零基础到进阶的完整路线图</div></span>
         </a>
@@ -335,7 +356,7 @@ render_with_liquid: true
       </div>
 
       <!-- 想学计算机 -->
-      <div class="guide-sublist" id="sublist-c-tocs">
+      <div class="guide-sublist" id="sublist-c-tocs" data-label="想学计算机">
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路（必读）</div><div class="item-meta">非科班友好的完整入门路线</div></span>
         </a>
@@ -361,44 +382,160 @@ render_with_liquid: true
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-  // ===== 角色切换 =====
-  var roleCards = document.querySelectorAll('#roleCards .role-card');
-  var subSections = document.querySelectorAll('.sub-section');
+  var ROLES = ['highschool', 'precollege', 'college'];
+  var SUB_PREFIX = { precollege: 'pc-', college: 'c-' };
+  var state = {
+    role: 'highschool',
+    sub: { precollege: 'pc-electrical', college: 'c-electrical' }
+  };
 
+  var roleCards = Array.prototype.slice.call(document.querySelectorAll('#roleCards .role-card'));
+  var subSections = Array.prototype.slice.call(document.querySelectorAll('.sub-section'));
+
+  function tabsOf(role) {
+    var box = document.getElementById(role === 'precollege' ? 'precollegeTabs' : 'collegeTabs');
+    return box ? Array.prototype.slice.call(box.querySelectorAll('.sub-tab')) : [];
+  }
+
+  // 内容区被切到视口上方时滚回它的顶部；在视口内就不动，避免无谓抖动
+  function keepVisible(el) {
+    if (!el) return;
+    requestAnimationFrame(function() {
+      if (el.getBoundingClientRect().top < 0) {
+        el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+  }
+
+  function applyRole(role, scroll) {
+    roleCards.forEach(function(card) {
+      var on = card.getAttribute('data-role') === role;
+      card.classList.toggle('active', on);
+      card.setAttribute('aria-selected', on ? 'true' : 'false');
+      card.tabIndex = on ? 0 : -1;
+    });
+    subSections.forEach(function(sec) {
+      sec.classList.toggle('active', sec.id === 'sub-' + role);
+    });
+    if (scroll) keepVisible(document.getElementById('sub-' + role));
+  }
+
+  function applySub(role, sub, scroll) {
+    if (!SUB_PREFIX[role]) return;
+    tabsOf(role).forEach(function(tab) {
+      var on = tab.getAttribute('data-sub') === sub;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    var section = document.getElementById('sub-' + role);
+    if (!section) return;
+    Array.prototype.forEach.call(section.querySelectorAll('.guide-sublist'), function(list) {
+      list.classList.toggle('active', list.id === 'sublist-' + sub);
+    });
+    if (scroll) keepVisible(section);
+  }
+
+  function render(scroll) {
+    applyRole(state.role, scroll);
+    if (SUB_PREFIX[state.role]) applySub(state.role, state.sub[state.role], scroll);
+  }
+
+  // 地址栏同步：当前视图可刷新、可分享、可后退
+  function writeHash() {
+    var next = '';
+    if (SUB_PREFIX[state.role]) {
+      next = '#' + state.role + '/' + state.sub[state.role];
+    }
+    try { history.replaceState(null, '', next || location.pathname + location.search); }
+    catch (e) { if (next) location.hash = next; }
+    try { localStorage.setItem('nav-view', JSON.stringify(state)); } catch (e) {}
+  }
+
+  function readHash() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw) return false;
+    var parts = raw.split('/');
+    var role = parts[0];
+    if (ROLES.indexOf(role) < 0) return false;
+    state.role = role;
+    var sub = parts[1];
+    if (sub && SUB_PREFIX[role] && sub.indexOf(SUB_PREFIX[role]) === 0) {
+      state.sub[role] = sub;
+    }
+    return true;
+  }
+
+  // 身份切换
   roleCards.forEach(function(card) {
     card.addEventListener('click', function() {
-      roleCards.forEach(function(c) { c.classList.remove('active'); });
-      this.classList.add('active');
-      var role = this.getAttribute('data-role');
-      subSections.forEach(function(s) { s.classList.remove('active'); });
-      var target = document.getElementById('sub-' + role);
-      if (target) target.classList.add('active');
+      state.role = this.getAttribute('data-role');
+      render(true);
+      writeHash();
     });
   });
 
-  // ===== 子分类切换（通用函数） =====
-  function setupSubTabs(tabsContainerId, prefix) {
-    var tabsContainer = document.getElementById(tabsContainerId);
-    if (!tabsContainer) return;
-    var tabs = tabsContainer.querySelectorAll('.sub-tab');
-
-    tabs.forEach(function(tab) {
+  // 方向切换
+  ['precollege', 'college'].forEach(function(role) {
+    tabsOf(role).forEach(function(tab) {
       tab.addEventListener('click', function() {
-        tabs.forEach(function(t) { t.classList.remove('active'); });
-        this.classList.add('active');
-        var sub = this.getAttribute('data-sub');
-        // 隐藏当前父级下所有 guide-sublist
-        var parent = tabsContainer.parentElement;
-        var sublists = parent.querySelectorAll('.guide-sublist');
-        sublists.forEach(function(sl) { sl.classList.remove('active'); });
-        var target = document.getElementById('sublist-' + sub);
-        if (target) target.classList.add('active');
+        state.sub[role] = this.getAttribute('data-sub');
+        applySub(role, state.sub[role], true);
+        writeHash();
+      });
+    });
+  });
+
+  // 左右方向键在 tab 组内移动
+  function bindArrowKeys(items, pick) {
+    items.forEach(function(item, i) {
+      item.addEventListener('keydown', function(e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = items[(i + step + items.length) % items.length];
+        next.focus();
+        pick(next);
       });
     });
   }
 
-  setupSubTabs('precollegeTabs', 'pc');
-  setupSubTabs('collegeTabs', 'c');
+  bindArrowKeys(roleCards, function(next) {
+    state.role = next.getAttribute('data-role');
+    render(true);
+    writeHash();
+  });
+
+  ['precollege', 'college'].forEach(function(role) {
+    bindArrowKeys(tabsOf(role), function(next) {
+      state.sub[role] = next.getAttribute('data-sub');
+      applySub(role, state.sub[role], true);
+      writeHash();
+    });
+  });
+
+  // 手改地址栏、浏览器前进后退
+  window.addEventListener('hashchange', function() {
+    if (readHash()) render(false);
+  });
+
+  // 首屏：地址带 hash 按 hash 来，否则回到上次看的那一屏
+  if (!readHash()) {
+    try {
+      var saved = JSON.parse(localStorage.getItem('nav-view') || 'null');
+      if (saved && ROLES.indexOf(saved.role) >= 0) {
+        state.role = saved.role;
+        if (saved.sub) {
+          Object.keys(SUB_PREFIX).forEach(function(r) {
+            var v = saved.sub[r];
+            if (v && v.indexOf(SUB_PREFIX[r]) === 0) state.sub[r] = v;
+          });
+        }
+      }
+    } catch (e) {}
+  }
+  render(false);
+  writeHash();
 
   // ===== 打开方式：默认新标签，可切成站内 =====
   (function() {
@@ -419,7 +556,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
       buttons.forEach(function(b) {
-        b.textContent = mode === 'blank' ? '新标签打开' : '站内打开';
+        b.textContent = mode === 'blank' ? '↗ 新标签' : '→ 站内';
         b.setAttribute('aria-pressed', String(mode === 'blank'));
       });
     }
@@ -437,3 +574,4 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 </script>
+
