@@ -54,7 +54,6 @@ render_with_liquid: true
 │   │   └── playfair-display-latin-400.woff2
 │   ├── images/
 │   │   ├── 2026-03-30-1.png … 2026-03-30-6.png
-│   │   ├── 2026-04-28-1.png … 2026-04-28-4.png
 │   │   ├── bg.jpg
 │   │   ├── bilibili.svg
 │   │   ├── github.svg
@@ -100,7 +99,7 @@ render_with_liquid: true
 └── sw.js
 ```
 
-`_posts/` 下是 60 篇文章，命名 `YYYY-MM-DD-标题.md`，日期范围 2026-02-21 ~ 2026-10-15。`assets/images/` 里的 `2026-03-30-1 … 6` 与 `2026-04-28-1 … 4` 是按文章日期命名的配图。
+`_posts/` 下是 60 篇文章，命名 `YYYY-MM-DD-标题.md`，日期范围 2026-02-21 ~ 2026-10-15。`assets/images/` 里的 `2026-03-30-1 … 6` 是按文章日期命名的配图。
 
 > `.git/`、`.jekyll-cache/`、`.sass-cache/`、`vendor/`、`.bundle/`、`node_modules/` 属于构建与版本控制产物；`.preview-site/`、`.shots/`、`.verify_plugins/` 是本地校验目录，均被 `.gitignore` 忽略，不属于站点内容，故未列入上面的树。
 
