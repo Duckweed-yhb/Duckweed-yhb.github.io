@@ -16,14 +16,14 @@
 ## 📝 最新博客（自动同步）
 |       发布日期       | 标题 |
 |----------------------|------|
-| 2026-11-17 | [「大二从零到字节」求职六篇：学习、心态、算法、简历、项目、面试](https://duckweed-yhb.github.io/2026/11/17/from-sophomore-to-bytedance/) |
-| 2026-10-15 | [用之美：一位日本设计师的 sense-making 工作法](https://duckweed-yhb.github.io/2026/10/15/design-sense-making/) |
-| 2026-10-15 | [没有 PM，用 HCD 流程领跑 4500 人的内网改造](https://duckweed-yhb.github.io/2026/10/15/hcd-intranet-redesign/) |
-| 2026-10-15 | [手段先行的 AI 项目，如何用探索性研究重新定义问题](https://duckweed-yhb.github.io/2026/10/15/ai-project-reframing/) |
-| 2026-10-15 | [从使命愿景到 Logo：陪跑一家创业公司的品牌](https://duckweed-yhb.github.io/2026/10/15/startup-brand-design/) |
-| 2026-10-15 | [从「只招资深」到「能养设计师」：一份设计育成路线图](https://duckweed-yhb.github.io/2026/10/15/designer-growth-path/) |
-| 2026-10-15 | [一张用了三年还在用的旅程图：B2B 复杂服务的可视化](https://duckweed-yhb.github.io/2026/10/15/b2b-journey-map/) |
-| 2026-10-14 | [高级初学者的编程项目](https://duckweed-yhb.github.io/2026/10/14/advanced-beginner-projects/) |
+| 2026-11-17 | [成长 08｜大二到字节：求职六件事](https://duckweed-yhb.github.io/2026/11/17/from-sophomore-to-bytedance/) |
+| 2026-10-15 | [设计 06｜从「只招资深」到「能养设计师」](https://duckweed-yhb.github.io/2026/10/15/designer-growth-path/) |
+| 2026-10-15 | [设计 05｜手段先行的 AI 项目如何重新定义问题](https://duckweed-yhb.github.io/2026/10/15/ai-project-reframing/) |
+| 2026-10-15 | [设计 04｜从使命愿景到 Logo：陪跑一家创业公司的品牌](https://duckweed-yhb.github.io/2026/10/15/startup-brand-design/) |
+| 2026-10-15 | [设计 03｜一张用了三年的旅程图：B2B 复杂服务可视化](https://duckweed-yhb.github.io/2026/10/15/b2b-journey-map/) |
+| 2026-10-15 | [设计 02｜没有 PM，用 HCD 领跑 4500 人的内网改造](https://duckweed-yhb.github.io/2026/10/15/hcd-intranet-redesign/) |
+| 2026-10-15 | [设计 01｜用之美：一位日本设计师的 sense-making](https://duckweed-yhb.github.io/2026/10/15/design-sense-making/) |
+| 2026-10-14 | [CS 20｜一千行以内的小型开源项目](https://duckweed-yhb.github.io/2026/10/14/small-open-source-projects/) |
 
 ## 📂 项目结构（自动生成）
 ```
@@ -194,7 +194,7 @@
 ```
 
 ---
-> 最后更新：2026-12-04 13:32:00 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-04 13:54:59 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
