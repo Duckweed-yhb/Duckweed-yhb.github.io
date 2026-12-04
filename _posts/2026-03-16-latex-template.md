@@ -6,8 +6,8 @@ date:   2026-03-16 21:00:00 +0800
 permalink: /2026/03/16/latex-template/
 series: writing
 series_order: 1
-categories: [Tools, LaTeX]
-tags: [LaTeX, 模板, 笔记]
+categories: [工具与环境]
+tags: [LaTeX, 写作]
 author: Duckweed
 ---
 

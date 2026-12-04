@@ -7,8 +7,8 @@ date: 2026-10-15 00:00:00 +0800
 permalink: /2026/10/15/用之美一位日本设计师的sense-making工作法/
 series: design
 series_order: 1
-categories: [Blog, 设计阅读]
-tags: [设计, 服务设计, UX, 方法论, 翻译整理]
+categories: [阅读整理]
+tags: [设计, 服务设计, 阅读整理, 翻译整理]
 author: Duckweed
 ---
 # 用之美：一位日本设计师的 sense-making 工作法

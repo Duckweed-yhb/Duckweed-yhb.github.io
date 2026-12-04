@@ -7,8 +7,8 @@ date: 2026-09-16 00:00:00 +0800
 permalink: /2026/09/16/Hacking-with-LLMs/
 series: reading
 series_order: 6
-categories: [Study, 网络安全]
-tags: [LLM, AI安全, 漏洞挖掘, Agent, 阅读整理]
+categories: [阅读整理]
+tags: [阅读整理, 网络安全, LLM]
 author: Duckweed
 ---
 # 挖洞进入“许愿时代”：读 Hacking with LLMs

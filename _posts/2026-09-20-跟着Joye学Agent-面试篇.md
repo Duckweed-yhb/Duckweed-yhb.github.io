@@ -7,8 +7,8 @@ date: 2026-09-20 00:00:00 +0800
 permalink: /2026/09/20/跟着Joye学Agent-面试篇/
 series: agent
 series_order: 1
-categories: [Study, 计算机科学]
-tags: [Agent, LLM, 面试, 求职, 阅读整理]
+categories: [阅读整理]
+tags: [Agent, LLM, 面试, 阅读整理]
 author: Duckweed
 ---
 # Agent 面试到底在考什么：读 Joye 的实习面试修炼手册

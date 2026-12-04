@@ -7,8 +7,8 @@ date: 2026-10-12 00:00:00 +0800
 permalink: /2026/10/12/读Personal-Agent拆解/
 series: agent
 series_order: 5
-categories: [Study, 计算机科学]
-tags: [Agent, LLM, 阅读整理, 产品思维, 架构]
+categories: [阅读整理]
+tags: [Agent, LLM, 阅读整理]
 author: Duckweed
 ---
 # 模型越强，产品越要做减法：读 Joye 的 Personal Agent 拆解

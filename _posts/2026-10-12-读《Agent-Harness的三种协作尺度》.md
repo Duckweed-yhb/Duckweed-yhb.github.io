@@ -7,8 +7,8 @@ date: 2026-10-12 00:00:00 +0800
 permalink: /2026/10/12/读Agent-Harness的三种协作尺度/
 series: agent
 series_order: 6
-categories: [Study, 计算机科学]
-tags: [Agent, LLM, 阅读整理, 产品思维, 架构]
+categories: [阅读整理]
+tags: [Agent, LLM, 阅读整理]
 author: Duckweed
 ---
 # 哪些会被模型学走，哪些会越做越大：读 Joye 的 Agent Harness 三种协作尺度

@@ -6,8 +6,8 @@ date: 2026-08-27 00:00:00 +0800
 permalink: /2026/08/27/VSCode+GitHub 下的 LaTeX 多源文档协作/
 series: writing
 series_order: 7
-categories: [Tools, LaTeX]
-tags: [LaTeX, VS Code, GitHub, 协作, 多文件]
+categories: [工具与环境]
+tags: [LaTeX, Git]
 author: Duckweed
 ---
 # VSCode + GitHub 下的 LaTeX 多源文档协作
