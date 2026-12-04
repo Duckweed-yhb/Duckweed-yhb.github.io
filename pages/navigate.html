@@ -1,577 +1,115 @@
 ---
 layout: default
-title: 导航
+title: 从哪读起
 permalink: /navigate/
 render_with_liquid: true
 ---
 
-<script>document.documentElement.classList.add('js');</script>
-
 <div class="page-header-card">
-  <h1>导航</h1>
-  <p>先选身份；准大学生和大学生再多选一步专业方向，然后看推荐列表。</p>
+  <h1>从哪读起</h1>
+  <p>按顺序读就行，不用自己挑。想按主题找，去<a href="/archive/">档案</a>。</p>
 </div>
 
 <style>
   .page-header-card h1 { font-size:2em; border-bottom:2px solid var(--blue); padding-bottom:.5em; color:var(--text-strong); margin-top:0; margin-bottom:.5em; }
   .page-header-card p { color:var(--text-soft); margin:0; font-size:1em; }
 
-  .content-wrap { max-width:var(--width-page); margin:0 auto; }
+  .read-path { max-width:var(--width-page); margin:0 auto; }
 
-  /* 角色卡片 */
-  .role-section { margin-bottom:25px; }
-  .role-cards { display:flex; flex-wrap:wrap; gap:16px; }
-  .role-card {
-    flex:1 1 180px; min-width:150px; background:var(--paper); padding:22px 15px;
-    border-radius:var(--radius-editorial); box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
-    text-align:center; cursor:pointer; transition:all .3s; border:2px solid transparent;
-    font-family:inherit; font-size:inherit; color:inherit;
-    display:flex; flex-direction:column; align-items:center;
-  }
-  .role-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--blue); }
-  .role-card.active { border-color:var(--blue); background:var(--line-soft); }
-  .role-card:focus-visible { outline:2px solid var(--blue-deep); outline-offset:2px; }
-  .role-card .role-icon { display:block; font-size:36px; line-height:1.2; margin-bottom:8px; }
-  .role-card .role-name { display:block; font-size:1.15em; font-weight:600; color:var(--text-strong); }
-  .role-card .role-desc { display:block; font-size:.8em; color:var(--text-soft); margin-top:4px; }
-
-  /* 子分类区：tab 与推荐列表同处一张卡，归属关系直接看出来 */
-  html.js .sub-section:not(.active) { display:none; }
-  .sub-section.active {
-    display:block; background:var(--paper); padding:24px 28px;
-    border:1px solid var(--line-soft); border-radius:var(--radius-editorial);
-    box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
-  }
-
-  /* 无 JS 时：选择器失效，直接摊开全部内容 */
-  html:not(.js) .role-cards,
-  html:not(.js) .sub-tabs,
-  html:not(.js) .open-mode { display:none; }
-  html:not(.js) .sub-section {
-    display:block; margin-bottom:25px; padding:24px 28px;
+  .path-stage {
     background:var(--paper); border:1px solid var(--line-soft);
     border-radius:var(--radius-editorial); box-shadow:var(--shadow-md);
+    backdrop-filter:blur(8px); padding:26px 30px; margin-bottom:18px;
   }
-  html:not(.js) .guide-sublist[data-label]::before {
-    content:attr(data-label); display:block; margin:20px 0 6px; padding-left:8px;
-    font-size:.95em; color:var(--blue); border-left:3px solid var(--blue);
+  .path-stage h2 {
+    display:flex; align-items:baseline; gap:10px;
+    font-size:1.15em; color:var(--text-strong); margin:0 0 8px;
   }
+  .stage-num {
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:.78em; color:var(--blue); letter-spacing:.1em;
+  }
+  .stage-note { margin:0 0 16px; color:var(--text-soft); font-size:.9em; line-height:1.75; }
 
-  /* 子分类标签（仅准大学生和大学生有） */
-  .sub-tabs {
-    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;
-    padding-bottom:16px; border-bottom:1px solid var(--line-soft);
+  .path-list { list-style:none; counter-reset:item; margin:0; padding:0; }
+  .path-list li {
+    counter-increment:item; display:flex; align-items:baseline; gap:12px;
+    padding:11px 2px; border-bottom:1px solid var(--line-soft);
   }
-  .sub-tab {
-    padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius-editorial);
-    background:var(--paper);
-    cursor:pointer; font-size:.9em; color:var(--text-strong); transition:all .3s;
-    font-family:inherit;
+  .path-list li:last-child { border-bottom:0; }
+  .path-list li::before {
+    content:counter(item, decimal-leading-zero);
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:.76em; color:var(--text-muted); flex-shrink:0; width:1.9em;
   }
-  .sub-tab.active { background:var(--blue); color:#fff; border-color:var(--blue); }
-  .sub-tab:hover:not(.active) { border-color:var(--blue); color:var(--blue); }
-  .sub-tab:focus-visible { outline:2px solid var(--blue-deep); outline-offset:2px; }
+  .read-path .path-list a {
+    color:var(--text-strong); font-weight:600; text-decoration:none;
+    border-bottom:1px solid transparent; transition:color .2s, border-color .2s;
+  }
+  .read-path .path-list a:hover,
+  .read-path .path-list a:focus-visible { color:var(--blue-deep); border-bottom-color:var(--blue); }
+  .path-meta { color:var(--text-soft); font-size:.85em; }
 
-  /* 推荐列表 */
-  .guide-list { padding:0; background:transparent; }
-  .list-bar {
-    display:flex; align-items:center; justify-content:space-between;
-    gap:12px; margin-bottom:15px;
-  }
-  .guide-list h3 {
-    font-size:1.1em; color:var(--blue); margin:0;
-    padding-left:10px; border-left:3px solid var(--blue);
-  }
-  .open-mode {
-    flex-shrink:0; font-size:.76rem; color:var(--text-muted);
-    background:none; border:1px solid var(--line);
-    border-radius:var(--radius-editorial); padding:4px 10px;
-    cursor:pointer; transition:color .2s, border-color .2s;
-  }
-  .open-mode:hover, .open-mode:focus-visible { color:var(--blue-deep); border-color:var(--blue); }
-  html.js .guide-sublist:not(.active) { display:none; }
-  .guide-sublist.active { display:block; }
-
-  .guide-item {
-    display:flex; align-items:center; padding:13px 8px;
-    background:none; border:0; border-bottom:1px solid var(--line-soft);
-    transition:background .2s; text-decoration:none; color:var(--text-strong);
-  }
-  .guide-item:last-of-type { border-bottom:0; }
-  .guide-item:hover { background:var(--line-soft); }
-  .guide-item .item-icon { font-size:1.15em; width:1.6em; margin-right:8px; flex-shrink:0; text-align:center; }
-  .guide-item .item-info { flex:1; }
-  .guide-item .item-title { font-weight:600; font-size:1em; color:var(--text-strong); }
-  .guide-item .item-meta { font-size:.82em; color:var(--text-soft); margin-top:2px; }
-
-  .tip-card {
-    background:var(--line-soft); border-left:4px solid var(--blue);
-    padding:14px 20px; border-radius:var(--radius-editorial); margin-top:18px;
-    color:var(--text-soft); font-size:.88em; line-height:1.7;
+  .path-out {
+    max-width:var(--width-page); margin:0 auto; padding:16px 2px 0;
+    color:var(--text-soft); font-size:.9em; line-height:1.8;
   }
 
   @media (max-width:768px) {
-    .role-card { flex:1 1 45%; min-width:130px; padding:18px 12px; }
-    .sub-section.active { padding:16px 14px; }
-    .guide-item { padding:10px 12px; }
-    .sub-tab { padding:7px 12px; font-size:.85em; }
-    .list-bar { flex-wrap:wrap; gap:8px; }
+    .path-stage { padding:20px 16px; }
+    .path-list li { flex-wrap:wrap; gap:2px 10px; }
+    .path-list li::before { width:auto; }
   }
 </style>
 
-<div class="content-wrap">
+<div class="read-path">
+  <section class="path-stage">
+    <h2><span class="stage-num">01</span>还在读高中</h2>
+    <p class="stage-note">先解决怎么学，再想报什么。三年的节奏比某次月考重要。</p>
+    <ol class="path-list">
+      <li><a href="/2026/04/04/%E5%AF%B9%E9%AB%98%E4%B8%AD%E7%94%9F%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%B8%80%E4%BA%9B%E5%BB%BA%E8%AE%AE/">写给高中生的一些建议</a><span class="path-meta">学习方法 · AI 工具 · 各学期时间节点</span></li>
+      <li><a href="/2026/08/06/%E5%8F%AF%E4%BE%9B%E5%8F%82%E8%80%83%E5%A6%82%E4%BD%95%E5%9C%A8%E9%B2%81%E5%B1%B1%E4%B8%80%E9%AB%98%E5%BA%A6%E8%BF%87%E4%B8%89%E5%B9%B4/">在鲁山一高度过三年</a><span class="path-meta">三年节奏 · 心态 · 校内视角的实操记录</span></li>
+      <li><a href="/2026/06/29/%E8%B4%AB%E5%9B%B0%E5%8E%BF%E5%9F%8E%E7%BC%BA%E5%A4%B1%E7%9A%84%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%95%99%E8%82%B2/">县城里缺失的计算机课</a><span class="path-meta">资源差距到底长什么样</span></li>
+      <li><a href="/2026/04/28/%E9%AB%98%E8%80%83%E5%BF%97%E6%84%BF%E5%A1%AB%E6%8A%A5%E7%9A%84%E7%9C%8B%E6%B3%95/">高考志愿填报指南</a><span class="path-meta">流程 · 选专业还是选学校 · 转专业</span></li>
+    </ol>
+  </section>
 
-  <!-- 角色选择 -->
-  <div class="role-section">
-    <div class="role-cards" id="roleCards" role="tablist" aria-label="选择身份">
-      <button type="button" class="role-card active" data-role="highschool" role="tab" aria-selected="true" aria-controls="sub-highschool">
-        <span class="role-icon" aria-hidden="true">🎒</span><span class="role-name">高中生</span>
-        <span class="role-desc">备考 · 志愿 · 方法</span>
-      </button>
-      <button type="button" class="role-card" data-role="precollege" role="tab" aria-selected="false" aria-controls="sub-precollege">
-        <span class="role-icon" aria-hidden="true">🎫</span><span class="role-name">准大学生</span>
-        <span class="role-desc">过渡 · 专业认知 · 入学准备</span>
-      </button>
-      <button type="button" class="role-card" data-role="college" role="tab" aria-selected="false" aria-controls="sub-college">
-        <span class="role-icon" aria-hidden="true">🎓</span><span class="role-name">大学生</span>
-        <span class="role-desc">考研就业 · 技能 · 规划</span>
-      </button>
-    </div>
-  </div>
+  <section class="path-stage">
+    <h2><span class="stage-num">02</span>高考完到开学</h2>
+    <p class="stage-note">暑假这三个月，先把工具和地基搭好，开学后省一半力气。</p>
+    <ol class="path-list">
+      <li><a href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/">大学四年成长规划</a><span class="path-meta">先看全景，知道有哪几条路</span></li>
+      <li><a href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/">通识教育：大学里缺失的课</a><span class="path-meta">提问 · 检索 · 工具思维</span></li>
+      <li><a href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/">电气工程自学路线图</a><span class="path-meta">四阶段 · 教材 · 仿真工具清单</span></li>
+      <li><a href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/">计算机自学路线图</a><span class="path-meta">从 C 到数据结构到项目</span></li>
+      <li><a href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/">工科生的工具环境搭建</a><span class="path-meta">VS Code · Git · LaTeX 一次装好</span></li>
+      <li><a href="/2026/08/15/Git%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/">Git 入门教程</a><span class="path-meta">版本控制从这里开始</span></li>
+      <li><a href="/2026/08/11/Markdown%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/">Markdown 入门教程</a><span class="path-meta">写作和记笔记的地基</span></li>
+      <li><a href="/2026/08/16/LATEX%E6%95%99%E7%A8%8B/">LaTeX 入门教程</a><span class="path-meta">公式与排版</span></li>
+      <li><a href="/2026/08/09/%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E8%8B%B1%E8%AF%AD/">如何学好英语</a><span class="path-meta">阅读 · 听力 · 写作 · 口语</span></li>
+    </ol>
+  </section>
 
-  <!-- ========== 高中生（直接展示） ========== -->
-  <div class="sub-section active" id="sub-highschool">
-    <div class="guide-list">
-      <div class="list-bar">
-        <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
-      </div>
-      <div class="guide-sublist active" id="hs-default">
-        <a class="guide-item" href="/2026/04/04/%E5%AF%B9%E9%AB%98%E4%B8%AD%E7%94%9F%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%B8%80%E4%BA%9B%E5%BB%BA%E8%AE%AE/" target="_blank">
-          <span class="item-icon">📝</span><span class="item-info"><div class="item-title">给高中生的学习建议：用AI做好规划</div><div class="item-meta">学习方法 · AI工具 · 高中各学期时间节点</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/28/%E9%AB%98%E8%80%83%E5%BF%97%E6%84%BF%E5%A1%AB%E6%8A%A5%E7%9A%84%E7%9C%8B%E6%B3%95/" target="_blank">
-          <span class="item-icon">🏫</span><span class="item-info"><div class="item-title">闲聊高考志愿填报：流程、个人经验与感想</div><div class="item-meta">完整填报流程 · 选专业vs选院校 · 转专业 · 生活因素</div></span>
-        </a>
-        <a class="guide-item" href="/2026-08-06-%E5%8F%AF%E4%BE%9B%E5%8F%82%E8%80%83%E5%A6%82%E4%BD%95%E5%9C%A8%E9%B2%81%E5%B1%B1%E4%B8%80%E9%AB%98%E5%BA%A6%E8%BF%87%E4%B8%89%E5%B9%B4/" target="_blank">
-          <span class="item-icon">🏫</span><span class="item-info"><div class="item-title">可供参考：如何在鲁山一高度过三年</div><div class="item-meta">高中三年节奏 · 学习策略 · 心态调整</div></span>
-        </a>
-      </div>
-      <div class="tip-card">💡 备考阶段先看学习方法那篇，志愿填报等高考结束再看。鲁山一高那篇是校内视角的实操记录。</div>
-    </div>
-  </div>
-
-  <!-- ========== 准大学生（两级：先选专业方向） ========== -->
-  <div class="sub-section" id="sub-precollege">
-    <div class="sub-tabs" id="precollegeTabs" role="tablist" aria-label="选择专业方向">
-      <button type="button" class="sub-tab active" data-sub="pc-electrical" role="tab" aria-selected="true" aria-controls="sublist-pc-electrical">电气专业</button>
-      <button type="button" class="sub-tab" data-sub="pc-cs" role="tab" aria-selected="false" aria-controls="sublist-pc-cs">计算机专业</button>
-      <button type="button" class="sub-tab" data-sub="pc-other" role="tab" aria-selected="false" aria-controls="sublist-pc-other">其他专业</button>
-      <button type="button" class="sub-tab" data-sub="pc-toee" role="tab" aria-selected="false" aria-controls="sublist-pc-toee">想转电气</button>
-      <button type="button" class="sub-tab" data-sub="pc-tocs" role="tab" aria-selected="false" aria-controls="sublist-pc-tocs">想转计算机</button>
-    </div>
-
-    <div class="guide-list">
-      <div class="list-bar">
-        <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
-      </div>
-      <!-- 电气专业 -->
-      <div class="guide-sublist active" id="sublist-pc-electrical" data-label="电气专业">
-        <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">实习 · 科研 · 保研考研 · 就业赛道 · 差异化发展</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境的学习和使用</div><div class="item-meta">VS Code · Git · LaTeX · MATLAB · 终端</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/04/%E5%A6%82%E4%BD%95%E7%94%A8LaTex%E4%BC%98%E9%9B%85%E5%9C%B0%E5%86%99%E7%AC%94%E8%AE%B0/" target="_blank">
-          <span class="item-icon">✨</span><span class="item-info"><div class="item-title">如何用 LaTeX 优雅地写笔记</div><div class="item-meta">5分钟快速入门 · 大学笔记神器</div></span>
-        </a>
-        <div class="tip-card">⚡ 录取结果出来后先通读「电气自学之路」，有个全景。暑假从 C 语言和 MATLAB 入手，这两样后面几门课都要用。</div>
-      </div>
-
-      <!-- 计算机专业 -->
-      <div class="guide-sublist" id="sublist-pc-cs" data-label="计算机专业">
-        <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">非科班视角 · C→Python/Java→数据结构→项目</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">实习 · 科研 · 保研考研 · 就业赛道</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境的学习和使用</div><div class="item-meta">VS Code Profile · Git版本控制 · 终端 · LaTeX</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：新生必备的底层能力</div><div class="item-meta">提问智慧 · 前端/后端/嵌入式学习路线</div></span>
-        </a>
-        <div class="tip-card">💻 暑假先走「计算机自学之路」第一阶段，把 C 语言打底。顺手把 VS Code、Git、LaTeX 这套工具链装好。</div>
-      </div>
-
-      <!-- 其他专业 -->
-      <div class="guide-sublist" id="sublist-pc-other" data-label="其他专业">
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：大学新生必备的底层能力</div><div class="item-meta">提问的智慧 · 信息检索 · 工具思维</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">四年全景 · 分赛道规划 · 避坑经验</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/09/%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E8%8B%B1%E8%AF%AD/" target="_blank">
-          <span class="item-icon">🌐</span><span class="item-info"><div class="item-title">如何学习英语：工科生的实用指南</div><div class="item-meta">阅读 · 听力 · 写作 · 口语 · 碎片时间</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/04/%E5%A6%82%E4%BD%95%E7%94%A8LaTex%E4%BC%98%E9%9B%85%E5%9C%B0%E5%86%99%E7%AC%94%E8%AE%B0/" target="_blank">
-          <span class="item-icon">✨</span><span class="item-info"><div class="item-title">如何用 LaTeX 优雅地写笔记</div><div class="item-meta">任何专业都适用的笔记方法</div></span>
-        </a>
-        <div class="tip-card">🎯 其他专业也一样：通识教育、英语、工具意识是通用底子，暑假先抓这三样，专业相关的入学后再补。</div>
-      </div>
-
-      <!-- 想转电气 -->
-      <div class="guide-sublist" id="sublist-pc-toee" data-label="想转电气">
-        <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">从数学基础到电力系统分析 · 完整自学路线</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">关注"转专业政策"相关内容 · 跨专业如何规划</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
-          <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">电气工程学生的学习轨迹参考</div></span>
-        </a>
-        <div class="tip-card">🔄 第一步是查清目标学校的转专业政策（「大学成长规划闲聊」里提到过）。暑假可以从 C 语言和大学物理的电磁学部分入手。</div>
-      </div>
-
-      <!-- 想转计算机 -->
-      <div class="guide-sublist" id="sublist-pc-tocs" data-label="想转计算机">
-        <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">完整入门到项目路线 · 非科班友好</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：前端/后端/嵌入式学习路线</div><div class="item-meta">三大技术方向完整入门路径</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">关注转专业政策 · 跨专业准备</div></span>
-        </a>
-        <div class="tip-card">🔄 还是先用 C 语言打底，再从「通识教育」里的前端、后端、嵌入式三条路线挑一条深入。转专业政策提前查。</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== 大学生（两级：先选专业方向） ========== -->
-  <div class="sub-section" id="sub-college">
-    <div class="sub-tabs" id="collegeTabs" role="tablist" aria-label="选择专业方向">
-      <button type="button" class="sub-tab active" data-sub="c-electrical" role="tab" aria-selected="true" aria-controls="sublist-c-electrical">电气专业</button>
-      <button type="button" class="sub-tab" data-sub="c-cs" role="tab" aria-selected="false" aria-controls="sublist-c-cs">计算机专业</button>
-      <button type="button" class="sub-tab" data-sub="c-other" role="tab" aria-selected="false" aria-controls="sublist-c-other">其他专业</button>
-      <button type="button" class="sub-tab" data-sub="c-toee" role="tab" aria-selected="false" aria-controls="sublist-c-toee">想学电气</button>
-      <button type="button" class="sub-tab" data-sub="c-tocs" role="tab" aria-selected="false" aria-controls="sublist-c-tocs">想学计算机</button>
-    </div>
-
-    <div class="guide-list">
-      <div class="list-bar">
-        <h3>📌 推荐阅读</h3>
-        <button type="button" class="open-mode" aria-pressed="true">↗ 新标签</button>
-      </div>
-      <!-- 电气专业 -->
-      <div class="guide-sublist active" id="sublist-c-electrical" data-label="电气专业">
-        <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
-          <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">大一至大三真实轨迹 · 能力版图自评</div></span>
-        </a>
-        <a class="guide-item" href="/2026/06/03/%E7%94%B5%E7%A3%81%E5%9C%BA%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/" target="_blank">
-          <span class="item-icon">📡</span><span class="item-info"><div class="item-title">电磁场与电磁波课程笔记</div><div class="item-meta">矢量分析 → 麦克斯韦方程 · 附PDF下载</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/12/%E5%AD%A6%E4%B9%A0%E5%86%99%E7%AE%80%E5%8E%86/" target="_blank">
-          <span class="item-icon">📄</span><span class="item-info"><div class="item-title">学习写简历</div><div class="item-meta">STAR法则 · 工科生简历八模块 · 不同年级策略</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境的学习和使用</div><div class="item-meta">VS Code · Git · LaTeX · MATLAB · 终端命令</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">实习 · 科研 · 考研 · 就业 · 差异化策略</div></span>
-        </a>
-        <div class="tip-card">⚡ 阅读顺序：① 「电气自学之路」建立全景 → ② 「我的学习路线」对照进度 → ③ 按需补专业课笔记 → ④ 大三看「学习写简历」。</div>
-      </div>
-
-      <!-- 计算机专业 -->
-      <div class="guide-sublist" id="sublist-c-cs" data-label="计算机专业">
-        <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">C→Python/Java→数据结构→项目 · 避坑指南</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：前端/后端/嵌入式路线</div><div class="item-meta">三大方向完整学习路径</div></span>
-        </a>
-        <a class="guide-item" href="/2026/03/30/VScode%E6%8F%92%E4%BB%B6%E6%8E%A8%E8%8D%90/" target="_blank">
-          <span class="item-icon">🧩</span><span class="item-info"><div class="item-title">VS Code 插件推荐清单</div><div class="item-meta">LaTeX · Python · Java · Git 一站式清单</div></span>
-        </a>
-        <a class="guide-item" href="/2026/03/30/VScode%E6%8F%92%E4%BB%B6%E7%AE%A1%E7%90%86/" target="_blank">
-          <span class="item-icon">⚙️</span><span class="item-info"><div class="item-title">VS Code 配置文件管理</div><div class="item-meta">Profile隔离 · 多语言开发环境互不干扰</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/12/%E5%AD%A6%E4%B9%A0%E5%86%99%E7%AE%80%E5%8E%86/" target="_blank">
-          <span class="item-icon">📄</span><span class="item-info"><div class="item-title">学习写简历</div><div class="item-meta">STAR法则 · 技术岗简历 · 项目怎么描述</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境的学习和使用</div><div class="item-meta">VS Code · Git · 终端 · LaTeX · 工科通用</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
-          <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">从大一到现在的编程成长轨迹参考</div></span>
-        </a>
-        <div class="tip-card">💻 学完一段就做个东西：C 语言写完做个计算器，Python 学完做数据处理，Java 学完写个课程管理。作品比成绩单直观。</div>
-      </div>
-
-      <!-- 其他专业 -->
-      <div class="guide-sublist" id="sublist-c-other" data-label="其他专业">
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：提问的智慧与学习路线</div><div class="item-meta">信息检索 · 工具思维 · 前端/后端/嵌入式</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/09/%E5%A6%82%E4%BD%95%E5%AD%A6%E4%B9%A0%E8%8B%B1%E8%AF%AD/" target="_blank">
-          <span class="item-icon">🌐</span><span class="item-info"><div class="item-title">如何学习英语：工科生实用指南</div><div class="item-meta">阅读 · 听力 · 写作 · 口语 全面提升</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
-          <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">四年全景 · 差异化发展 · 避免内卷</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
-          <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">大学各阶段学习规划参考</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/12/%E5%AD%A6%E4%B9%A0%E5%86%99%E7%AE%80%E5%8E%86/" target="_blank">
-          <span class="item-icon">📄</span><span class="item-info"><div class="item-title">学习写简历</div><div class="item-meta">任何专业通用的简历方法论</div></span>
-        </a>
-        <div class="tip-card">🎯 「通识教育」和「英语」是通用杠杆：前者解决学什么，后者让你够得着外面的资料。</div>
-      </div>
-
-      <!-- 想学电气 -->
-      <div class="guide-sublist" id="sublist-c-toee" data-label="想学电气">
-        <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路（必读）</div><div class="item-meta">零基础到进阶的完整路线图</div></span>
-        </a>
-        <a class="guide-item" href="/2026/06/03/%E7%94%B5%E7%A3%81%E5%9C%BA%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/" target="_blank">
-          <span class="item-icon">📡</span><span class="item-info"><div class="item-title">电磁场与电磁波笔记</div><div class="item-meta">核心理论入门 · 附PDF下载</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境：MATLAB仿真入门</div><div class="item-meta">电气工程必备仿真工具</div></span>
-        </a>
-        <div class="tip-card">🔄 卡点在数学（高数、线代、复变）和物理（电磁学）。先按「电气自学之路」第一阶段把这两块补上，再往下推课程。</div>
-      </div>
-
-      <!-- 想学计算机 -->
-      <div class="guide-sublist" id="sublist-c-tocs" data-label="想学计算机">
-        <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
-          <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路（必读）</div><div class="item-meta">非科班友好的完整入门路线</div></span>
-        </a>
-        <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
-          <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：前端/后端/嵌入式路线</div><div class="item-meta">选定一个方向深入</div></span>
-        </a>
-        <a class="guide-item" href="/2026/03/30/VScode%E6%8F%92%E4%BB%B6%E6%8E%A8%E8%8D%90/" target="_blank">
-          <span class="item-icon">🧩</span><span class="item-info"><div class="item-title">VS Code 插件推荐</div><div class="item-meta">开发环境第一步</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
-          <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境的学习和使用</div><div class="item-meta">VS Code · Git · 终端 · 开发环境配置</div></span>
-        </a>
-        <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
-          <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">从零开始学编程的轨迹参考</div></span>
-        </a>
-        <div class="tip-card">🔄 跨专业反而有交叉优势：电气加编程走嵌入式，金融加编程走量化。先用「计算机自学之路」把 C 语言打牢，再挑一个交叉方向。</div>
-      </div>
-    </div>
-  </div>
+  <section class="path-stage">
+    <h2><span class="stage-num">03</span>大学四年</h2>
+    <p class="stage-note">从看清方向到能交作品，再到找工作或继续读。顺序不是必须，但按这个走不会漏。</p>
+    <ol class="path-list">
+      <li><a href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">我的学习路线总结</a><span class="path-meta">对照一下自己的进度</span></li>
+      <li><a href="/2026/08/17/C%E8%AF%AD%E8%A8%80%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83/">C 语言代码规范</a><span class="path-meta">第一门能写住的编程语言</span></li>
+      <li><a href="/2026/08/20/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E5%88%86%E6%9E%90%E6%A0%B8%E5%BF%83%E7%AC%94%E8%AE%B0/">电力系统分析笔记</a><span class="path-meta">电气方向核心课</span></li>
+      <li><a href="/2026/06/03/%E7%94%B5%E7%A3%81%E5%9C%BA%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">电磁场课程笔记</a><span class="path-meta">电气方向核心课 · 附 PDF</span></li>
+      <li><a href="/2026/08/18/%E5%B7%A5%E5%85%B7%E5%92%8C%E7%BD%91%E7%AB%99/">学习工具与网站推荐</a><span class="path-meta">找资料该去哪儿</span></li>
+      <li><a href="/2026/09/06/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8/">算法竞赛入门：jyy 讲座整理</a><span class="path-meta">想打比赛从这进入</span></li>
+      <li><a href="/2026/08/19/CTF%E5%AD%A6%E4%B9%A0%E4%B9%8B%E8%B7%AF/">CTF 学习之路</a><span class="path-meta">安全方向入门</span></li>
+      <li><a href="/2026/08/22/%E8%80%83%E7%A0%94%E5%A4%87%E8%80%83%E5%85%A8%E6%94%BB%E7%95%A5/">考研备考规划</a><span class="path-meta">要走这条路的再看</span></li>
+      <li><a href="/2026/11/17/%E5%A4%A7%E4%BA%8C%E4%BB%8E%E9%9B%B6%E5%88%B0%E5%AD%97%E8%8A%82%E6%B1%82%E8%81%8C%E5%85%AD%E7%AF%87%E6%95%B4%E7%90%86/">「大二从零到字节」求职六篇：学习、心态、算法、简历、项目、面试</a><span class="path-meta">求职全流程</span></li>
+      <li><a href="/2026/08/12/%E5%AD%A6%E4%B9%A0%E5%86%99%E7%AE%80%E5%8E%86/">如何写一份好简历</a><span class="path-meta">STAR 法则 · 工科简历八模块</span></li>
+      <li><a href="/2026/08/24/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%A4%BA%E4%BE%8B/">如何写读书笔记</a><span class="path-meta">读完能留下什么</span></li>
+    </ol>
+  </section>
 
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-
-  var ROLES = ['highschool', 'precollege', 'college'];
-  var SUB_PREFIX = { precollege: 'pc-', college: 'c-' };
-  var state = {
-    role: 'highschool',
-    sub: { precollege: 'pc-electrical', college: 'c-electrical' }
-  };
-
-  var roleCards = Array.prototype.slice.call(document.querySelectorAll('#roleCards .role-card'));
-  var subSections = Array.prototype.slice.call(document.querySelectorAll('.sub-section'));
-
-  function tabsOf(role) {
-    var box = document.getElementById(role === 'precollege' ? 'precollegeTabs' : 'collegeTabs');
-    return box ? Array.prototype.slice.call(box.querySelectorAll('.sub-tab')) : [];
-  }
-
-  // 内容区被切到视口上方时滚回它的顶部；在视口内就不动，避免无谓抖动
-  function keepVisible(el) {
-    if (!el) return;
-    requestAnimationFrame(function() {
-      if (el.getBoundingClientRect().top < 0) {
-        el.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }
-    });
-  }
-
-  function applyRole(role, scroll) {
-    roleCards.forEach(function(card) {
-      var on = card.getAttribute('data-role') === role;
-      card.classList.toggle('active', on);
-      card.setAttribute('aria-selected', on ? 'true' : 'false');
-      card.tabIndex = on ? 0 : -1;
-    });
-    subSections.forEach(function(sec) {
-      sec.classList.toggle('active', sec.id === 'sub-' + role);
-    });
-    if (scroll) keepVisible(document.getElementById('sub-' + role));
-  }
-
-  function applySub(role, sub, scroll) {
-    if (!SUB_PREFIX[role]) return;
-    tabsOf(role).forEach(function(tab) {
-      var on = tab.getAttribute('data-sub') === sub;
-      tab.classList.toggle('active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-    });
-    var section = document.getElementById('sub-' + role);
-    if (!section) return;
-    Array.prototype.forEach.call(section.querySelectorAll('.guide-sublist'), function(list) {
-      list.classList.toggle('active', list.id === 'sublist-' + sub);
-    });
-    if (scroll) keepVisible(section);
-  }
-
-  function render(scroll) {
-    applyRole(state.role, scroll);
-    if (SUB_PREFIX[state.role]) applySub(state.role, state.sub[state.role], scroll);
-  }
-
-  // 地址栏同步：当前视图可刷新、可分享、可后退
-  function writeHash() {
-    var next = '';
-    if (SUB_PREFIX[state.role]) {
-      next = '#' + state.role + '/' + state.sub[state.role];
-    }
-    try { history.replaceState(null, '', next || location.pathname + location.search); }
-    catch (e) { if (next) location.hash = next; }
-    try { localStorage.setItem('nav-view', JSON.stringify(state)); } catch (e) {}
-  }
-
-  function readHash() {
-    var raw = (location.hash || '').replace(/^#/, '');
-    if (!raw) return false;
-    var parts = raw.split('/');
-    var role = parts[0];
-    if (ROLES.indexOf(role) < 0) return false;
-    state.role = role;
-    var sub = parts[1];
-    if (sub && SUB_PREFIX[role] && sub.indexOf(SUB_PREFIX[role]) === 0) {
-      state.sub[role] = sub;
-    }
-    return true;
-  }
-
-  // 身份切换
-  roleCards.forEach(function(card) {
-    card.addEventListener('click', function() {
-      state.role = this.getAttribute('data-role');
-      render(true);
-      writeHash();
-    });
-  });
-
-  // 方向切换
-  ['precollege', 'college'].forEach(function(role) {
-    tabsOf(role).forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        state.sub[role] = this.getAttribute('data-sub');
-        applySub(role, state.sub[role], true);
-        writeHash();
-      });
-    });
-  });
-
-  // 左右方向键在 tab 组内移动
-  function bindArrowKeys(items, pick) {
-    items.forEach(function(item, i) {
-      item.addEventListener('keydown', function(e) {
-        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!step) return;
-        e.preventDefault();
-        var next = items[(i + step + items.length) % items.length];
-        next.focus();
-        pick(next);
-      });
-    });
-  }
-
-  bindArrowKeys(roleCards, function(next) {
-    state.role = next.getAttribute('data-role');
-    render(true);
-    writeHash();
-  });
-
-  ['precollege', 'college'].forEach(function(role) {
-    bindArrowKeys(tabsOf(role), function(next) {
-      state.sub[role] = next.getAttribute('data-sub');
-      applySub(role, state.sub[role], true);
-      writeHash();
-    });
-  });
-
-  // 手改地址栏、浏览器前进后退
-  window.addEventListener('hashchange', function() {
-    if (readHash()) render(false);
-  });
-
-  // 首屏：地址带 hash 按 hash 来，否则回到上次看的那一屏
-  if (!readHash()) {
-    try {
-      var saved = JSON.parse(localStorage.getItem('nav-view') || 'null');
-      if (saved && ROLES.indexOf(saved.role) >= 0) {
-        state.role = saved.role;
-        if (saved.sub) {
-          Object.keys(SUB_PREFIX).forEach(function(r) {
-            var v = saved.sub[r];
-            if (v && v.indexOf(SUB_PREFIX[r]) === 0) state.sub[r] = v;
-          });
-        }
-      }
-    } catch (e) {}
-  }
-  render(false);
-  writeHash();
-
-  // ===== 打开方式：默认新标签，可切成站内 =====
-  (function() {
-    var KEY = 'nav-open-mode';
-    var mode = 'blank';
-    try { mode = localStorage.getItem(KEY) || 'blank'; } catch (e) {}
-
-    var buttons = document.querySelectorAll('.open-mode');
-
-    function apply() {
-      document.querySelectorAll('.guide-item').forEach(function(a) {
-        if (mode === 'blank') {
-          a.setAttribute('target', '_blank');
-          a.setAttribute('rel', 'noopener');
-        } else {
-          a.removeAttribute('target');
-          a.removeAttribute('rel');
-        }
-      });
-      buttons.forEach(function(b) {
-        b.textContent = mode === 'blank' ? '↗ 新标签' : '→ 站内';
-        b.setAttribute('aria-pressed', String(mode === 'blank'));
-      });
-    }
-
-    buttons.forEach(function(b) {
-      b.addEventListener('click', function() {
-        mode = mode === 'blank' ? 'same' : 'blank';
-        try { localStorage.setItem(KEY, mode); } catch (e) {}
-        apply();
-      });
-    });
-
-    apply();
-  })();
-
-});
-</script>
-
+<div class="path-out">
+  这些之外还有六十多篇：读书笔记、设计案例、Agent 学习记录。<a href="/archive/">档案</a>里能按主题、按标签、按时间翻，也能直接搜。
+</div>
