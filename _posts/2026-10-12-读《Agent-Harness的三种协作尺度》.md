@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [Agent, LLM, 阅读整理]
 author: Duckweed
 ---
-# 哪些会被模型学走，哪些会越做越大：读 Joye 的 Agent Harness 三种协作尺度
-
 ## 前言
 
 本文整理自 Joye 在 2026-09-20 发布的[《Agent Harness 的三种协作尺度：哪些会被模型学走，哪些会越做越大》](https://www.joyehuang.me/blog/20260912---codexharnessevolution/post)。

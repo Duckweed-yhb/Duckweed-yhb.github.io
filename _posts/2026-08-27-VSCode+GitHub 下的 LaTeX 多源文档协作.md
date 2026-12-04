@@ -10,8 +10,6 @@ categories: [工具与环境]
 tags: [LaTeX, Git]
 author: Duckweed
 ---
-# VSCode + GitHub 下的 LaTeX 多源文档协作
-
 ## 前言
 
 一个人写 LaTeX，单文件就够用。但论文、课程大作业、社团手册这类多人协作的文档，一上来就是几千行——一个 `.tex` 文件堆到底，光是滚动查找章节就让人崩溃。

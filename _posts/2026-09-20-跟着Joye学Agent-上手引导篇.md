@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [Agent, LLM, 学习路线, 阅读整理]
 author: Duckweed
 ---
-# Agent 入门该学什么：读 Joye 的 Agent 工程师入门指南
-
 ## 前言
 
 本文整理自 Joye 的[《写给所有“想入门 Agent 但不知道从哪开始”的人》](https://www.joyehuang.me/blog/20260517---agentonboardingguide/post)——2026-05-17 首次发布，2026-07-25 更新到 v1.2，全文约 1.85 万字。

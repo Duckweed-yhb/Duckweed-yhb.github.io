@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [设计, 服务设计, 阅读整理, 翻译整理]
 author: Duckweed
 ---
-# 用之美：一位日本设计师的 sense-making 工作法
-
 ## 前言
 
 本文翻译整理自日本数字产品设计师 **mild sugar design** 的作品集（[mildsugardesign.jp](https://mildsugardesign.jp/)）的「About」页。这位设计师自 2015 年起活跃，主攻网站与 App 等数字产品设计，也担任过 UX/UI 设计、服务设计，以及企业内设计组织的经理。

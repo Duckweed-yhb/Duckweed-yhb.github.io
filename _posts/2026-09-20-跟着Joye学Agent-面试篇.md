@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [Agent, LLM, 面试, 阅读整理]
 author: Duckweed
 ---
-# Agent 面试到底在考什么：读 Joye 的实习面试修炼手册
-
 ## 前言
 
 本文整理自 Joye 在 2026-03-09 发布的[《一个大二实习生的 Agent 开发面试修炼手册》](https://www.joyehuang.me/blog/20260309---agentinterview/post)。

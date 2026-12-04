@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [阅读整理, 网络安全, LLM]
 author: Duckweed
 ---
-# 挖洞进入“许愿时代”：读 Hacking with LLMs
-
 ## 前言
 
 [彭志亮](https://github.com/edwardzpeng)（zhiniangpeng）是知名安全研究员，这本《[A Year of Hacking with LLMs](https://sites.google.com/site/zhiniangpeng/blogs/Hacking-with-LLMs)》是他关于“过去一年用 LLM 做安全研究”的总结，也是他在网络安全会议 OffbyOne 2026 上演讲的文字版。

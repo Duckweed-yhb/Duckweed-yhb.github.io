@@ -11,8 +11,6 @@ categories: [阅读整理]
 tags: [Agent, LLM, 阅读整理]
 author: Duckweed
 ---
-# 模型越强，产品越要做减法：读 Joye 的 Personal Agent 拆解
-
 ## 前言
 
 本文整理自 Joye 在 2026-10-11 发布的[《Personal Agent 拆解：模型越强，产品越要做减法》](https://www.joyehuang.me/blog/20261011---alwaysonagents/post)。
