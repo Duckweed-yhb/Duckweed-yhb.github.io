@@ -1,6 +1,6 @@
 # 首页「按主题阅读」入口。
 # name 必须与文章 front matter 的 categories 完全一致，
-# 否则档案页的 #cat-<name> 锚点会落空。篇数由模板从 site.categories 实时取。
+# 否则档案页 ?cat=<name> 筛选会筛出空列表。篇数由模板从 site.categories 实时取。
 - name: 学习路线
   desc: 自学路径、该学什么、按什么顺序学
 
