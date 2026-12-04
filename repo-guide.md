@@ -30,7 +30,6 @@ render_with_liquid: true
 │   ├── sidebar.html
 │   └── social.html
 ├── _layouts/
-│   ├── campus-guide.html
 │   ├── default.html
 │   └── post.html
 ├── _posts/
@@ -42,7 +41,6 @@ render_with_liquid: true
 ├── assets/
 │   ├── css/
 │   │   ├── bloom.css
-│   │   ├── campus-guide.css
 │   │   ├── editorial.css
 │   │   ├── layout.css
 │   │   ├── main.css
@@ -69,28 +67,6 @@ render_with_liquid: true
 │   └── pdf/
 │       └── electromagnetic-field-notes.pdf
 ├── pages/
-│   ├── campus/
-│   │   └── hitsz-ee/
-│   │       ├── beyond/
-│   │       │   ├── README.md
-│   │       │   ├── competition.md
-│   │       │   ├── internship.md
-│   │       │   └── project.md
-│   │       ├── curriculum/
-│   │       │   ├── README.md
-│   │       │   ├── y1-autumn.md
-│   │       │   ├── y1-spring.md
-│   │       │   ├── y1-summer.md
-│   │       │   ├── y2-autumn.md
-│   │       │   ├── y2-spring.md
-│   │       │   ├── y2-summer.md
-│   │       │   ├── y3-autumn.md
-│   │       │   ├── y3-spring.md
-│   │       │   ├── y3-summer.md
-│   │       │   ├── y4-autumn.md
-│   │       │   ├── y4-spring.md
-│   │       │   └── y4-summer.md
-│   │       └── index.md
 │   ├── about.html
 │   ├── archive.html
 │   ├── contribute.html
@@ -154,7 +130,6 @@ render_with_liquid: true
 | :--- | :--- |
 | `default.html` | 全站骨架：head、星空背景、侧边栏、主内容、页脚；并内联侧边栏开合、三态明暗、色板切换、搜索、Service Worker 注册 |
 | `post.html` | 文章页：面包屑、标题区、正文容器、系列导航、相关文章、目录抽屉 |
-| `campus-guide.html` | 同校指南专用，额外加载 `assets/css/campus-guide.css` |
 
 ### 4. `_posts/`
 
@@ -173,9 +148,7 @@ render_with_liquid: true
 | `starsea.css` | 首页组件 | 首页「星海拾句」诗词横幅 `.starsea` |
 | `star-intro.css` | 首页组件 | 首屏「星海」入场动画 |
 | `bloom.css` | 色板覆盖 | 十套 Bloom 色板（`html[data-palette]`），对令牌与组件做局部覆盖 |
-| `campus-guide.css` | 页面级 | 同校指南页面的表格、阶段卡、代码块 |
 
-加载顺序（`_layouts/default.html`）：`head.html`（含 `theme-light.css`）→ `main.css` → `sidebar.css` → `layout.css` → `theme.css` → `editorial.css` → `bloom.css`。首页额外加载 `star-intro.css`、`starsea.css`、`star-intro.js`，campus 页额外加载 `campus-guide.css`。
 
 颜色只走令牌。改样式前先读 `DESIGN.md`：编辑层写进 `editorial.css`，氛围层写进 `theme.css`，页面里不要再写 `:root`、不要内联公共容器样式。深色有三条路径（系统 `@media`、`html.force-dark`、`html.force-light`），新增令牌三处都要补齐。
 
@@ -207,7 +180,6 @@ render_with_liquid: true
 | `en-home.html` | `/en/` | 英文首页 |
 | `en-about.html` | `/en/about/` | 英文关于页 |
 
-`pages/campus/hitsz-ee/` 共 18 篇：`index.md` 总览；`curriculum/` 下 12 个学期页 + 1 个 README；`beyond/` 下 README、竞赛、项目、实习 4 篇。页面 Front Matter 使用 `layout: campus-guide`，新增页面后要同步 `index.md` 与 `_data/navigation.yml`。
 
 ### 10. `scripts/`
 
@@ -310,7 +282,7 @@ python scripts/generate_readme.py
 
 1. **新增文章**：放 `_posts/`，命名 `YYYY-MM-DD-标题.md`，Front Matter 写 `title`、`date`、`categories`、`tags`，需要系列就加 `series`；然后重跑 README 脚本。
 2. **新增页面**：放 `pages/`，Front Matter 写 `layout: default` 与 `permalink`，再加进 `_data/navigation.yml`，最后同步本文件与 README。
-3. **新增同校指南**：放 `pages/campus/hitsz-ee/`，`layout: campus-guide`，并更新 `index.md` 的目录。
+3. **同校指南**：已从 `pages/campus/` 迁成 `_posts/` 里的 `hitsz-ee` 系列六篇（总览、大一到大四、课外），改内容直接改对应文章，篇目顺序由 `series_order` 决定，不再需要维护独立 layout 与页面目录。
 4. **改样式**：只改 `assets/css/`。颜色、字体、圆角、阴影、渐变一律用 `theme.css` 的令牌；新增令牌必须同时补 `@media`、`html.force-dark`、`html.force-light` 三处。
 5. **改结构**：同步改 `README.template.md`（README 的树）与本文件；不要手改 `README.md`。
 6. **提交前自检**：CSS 花括号配平、`assets/css` 里不再出现新的写死颜色、无头截图看浅色与深色、404 与说明页各一张。

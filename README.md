@@ -44,7 +44,6 @@
 │   ├── sidebar.html
 │   └── social.html
 ├── _layouts
-│   ├── campus-guide.html
 │   ├── default.html
 │   └── post.html
 ├── _posts
@@ -56,6 +55,12 @@
 │   ├── 2026-04-04-如何用LaTex优雅地写笔记.md
 │   ├── 2026-04-04-对高中生学习的一些建议.md
 │   ├── 2026-04-28-高考志愿填报的看法.md
+│   ├── 2026-05-01-hitsz-ee-beyond.md
+│   ├── 2026-05-02-hitsz-ee-y4.md
+│   ├── 2026-05-03-hitsz-ee-y3.md
+│   ├── 2026-05-04-hitsz-ee-y2.md
+│   ├── 2026-05-05-hitsz-ee-y1.md
+│   ├── 2026-05-06-hitsz-ee-overview.md
 │   ├── 2026-06-03-电磁场课程笔记.md
 │   ├── 2026-06-23-现代教育.md
 │   ├── 2026-06-29-贫困县城缺失的计算机教育.md
@@ -112,7 +117,6 @@
 ├── assets
 │   ├── css
 │   │   ├── bloom.css
-│   │   ├── campus-guide.css
 │   │   ├── editorial.css
 │   │   ├── layout.css
 │   │   ├── main.css
@@ -160,28 +164,6 @@
 │   └── pdf
 │       └── electromagnetic-field-notes.pdf
 ├── pages
-│   ├── campus
-│   │   └── hitsz-ee
-│   │       ├── beyond
-│   │       │   ├── competition.md
-│   │       │   ├── internship.md
-│   │       │   ├── project.md
-│   │       │   └── README.md
-│   │       ├── curriculum
-│   │       │   ├── README.md
-│   │       │   ├── y1-autumn.md
-│   │       │   ├── y1-spring.md
-│   │       │   ├── y1-summer.md
-│   │       │   ├── y2-autumn.md
-│   │       │   ├── y2-spring.md
-│   │       │   ├── y2-summer.md
-│   │       │   ├── y3-autumn.md
-│   │       │   ├── y3-spring.md
-│   │       │   ├── y3-summer.md
-│   │       │   ├── y4-autumn.md
-│   │       │   ├── y4-spring.md
-│   │       │   └── y4-summer.md
-│   │       └── index.md
 │   ├── about.html
 │   ├── archive.html
 │   ├── contribute.html
@@ -199,6 +181,7 @@
 ├── .gitignore
 ├── 404.html
 ├── _config.yml
+├── _config_verify.yml
 ├── DESIGN.md
 ├── favicon.png
 ├── Gemfile
@@ -215,7 +198,7 @@
 ```
 
 ---
-> 最后更新：2026-12-04 05:17:40 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-04 15:22:29 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
