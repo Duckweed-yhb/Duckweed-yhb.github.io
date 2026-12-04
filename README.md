@@ -187,13 +187,11 @@
 │   ├── archive.html
 │   ├── blog-map.html
 │   ├── contribute.html
-│   ├── course-map.html
 │   ├── en-about.html
 │   ├── en-home.html
 │   ├── exhibition.html
 │   ├── friends.html
-│   ├── future.html
-│   └── network.html
+│   └── future.html
 ├── scripts
 │   ├── compress_images.py
 │   ├── fix_frontmatter.py
@@ -220,6 +218,7 @@
 
 ---
 > 最后更新：2026-12-04 04:50:42 | 由 GitHub Actions 自动同步 Jekyll 博客
+
 
 
 

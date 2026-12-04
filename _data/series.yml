@@ -1,7 +1,7 @@
 # 系列元数据：只维护 id / 标题 / 描述。
 # 某一篇属于哪个系列，写在文章 front matter 的 `series: <id>` 里；
 # series_order 决定系列内的阅读顺序（缺省按日期）。
-# 模板（post.html、network.html）都从文章反查系列，不再手抄 permalink。
+# 模板（post.html）从文章反查系列，不再手抄 permalink。
 - id: ee
   title: "电气工程学习"
   desc: "从基础数学到电力系统分析的完整电气工程自学路线"
@@ -33,3 +33,4 @@
 - id: design
   title: "用之美：读一位日本设计师"
   desc: "翻译整理日本数字产品设计师 mild sugar design 的作品集：sense-making 与用之美理念，以及 5 个横跨服务设计、UX/UI、设计管理的实战案例"
+

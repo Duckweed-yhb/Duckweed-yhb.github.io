@@ -96,13 +96,11 @@ render_with_liquid: true
 │   ├── archive.html
 │   ├── blog-map.html
 │   ├── contribute.html
-│   ├── course-map.html
 │   ├── en-about.html
 │   ├── en-home.html
 │   ├── exhibition.html
 │   ├── friends.html
-│   ├── future.html
-│   └── network.html
+│   └── future.html
 ├── scripts/
 │   ├── compress_images.py
 │   ├── fix_frontmatter.py
@@ -204,8 +202,6 @@ render_with_liquid: true
 | :--- | :--- | :--- |
 | `about.html` | `/about/` | 关于我 |
 | `archive.html` | `/archive/` | 归档：按时间、分类、标签聚合 |
-| `network.html` | `/network/` | 星网：文章之间的关系图 |
-| `course-map.html` | `/course-map/` | 课程地图：电气与计算机先修脉络（SVG） |
 | `blog-map.html` | `/blog-map/` | 博客地图：全部文章的主题归属 |
 | `ai-dictionary.html` | `/ai-dictionary/` | AI 编程词典 |
 | `exhibition.html` | `/exhibition/` | 展览：项目、技能、书籍 |
@@ -325,3 +321,4 @@ python scripts/generate_readme.py
 7. **不要恢复**：`_includes/search.html`（第二套搜索）、`_includes/header.html`（废弃导航），以及页面里的 `:root` 颜色块。
 
 </div>
+

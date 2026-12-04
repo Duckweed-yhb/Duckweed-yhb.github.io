@@ -230,7 +230,7 @@ WIRED 提供的是**严谨度**，不是配色。它把一本印刷杂志搬到�
 
 刻意**不设** `--ok`：站点没有成功态 UI，加一个没人引用的令牌只会扩大维护面。
 
-语义色不得挪用为类别色或代码着色：`pages/course-map.html` 的课程类别红点、`pages/contribute.html` 的代码着色都保留各自颜色，不走 `--error`。
+语义色不得挪用为类别色或代码着色：`pages/contribute.html` 的代码着色保留自己的颜色，不走 `--error`。
 
 ## Typography
 
@@ -464,14 +464,14 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
 - **文章页版心仍未统一**：`main.css` 的 `max-width: 1080px !important`、`layout.css` 的 `1100px`、
   `_layouts/post.html` 的内联样式三处并存，尚未收敛到 `--width-article` / `--width-reading`。
   改版心前必须三处一起看，否则会出现「改了一个没反应」。
-- **页面级组件未纳入统一组件层**：`course-map`、`blog-map`、`network` 各自持有
+- **页面级组件未纳入统一组件层**：`blog-map` 自己持有
   SVG / 图 / 标签页组件，本轮只做令牌对齐，没有抽象成公共组件。
 - **中文衬线未自托管**：完整 Noto Serif SC 数 MB，会拖垮首屏；因此中文的 display 与 body 仍是
   同一字面，只靠字号阶梯分层。这是体积取舍，接受。
 - **装饰性白色是刻意的**：`layout.css` 的 `.star` / `.meteor` 仍用 `#ffffff`，因为星星与流星本体
   就该是白色，不随主题变；不要把它们「令牌化」。
-- **类别色与语法色不是错误色**：`pages/course-map.html` 的课程类别红点、`pages/contribute.html`
-  的代码着色仍写死颜色，属类别 / 语法用途，未走 `--error`。
+- **类别色与语法色不是错误色**：`pages/contribute.html` 的代码着色仍写死颜色，属语法用途，
+  未走 `--error`。
 - **`_includes/header.html` 是零引用占位文件**：已确认无任何 `include`，保留未删；下次整理可直接移除。
 - **本机构建口径**：`Gemfile` 锁 `github-pages ~> 231`，在 Ruby 3.4 上无法 `bundle install`；
   但本机装有 Jekyll 4.4.1 与全部站点插件，用 `JEKYLL_NO_BUNDLER_REQUIRE=true` +
@@ -544,4 +544,17 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
 - **规范文本**：`DESIGN.md` front matter 的 `fontFamily` 改为合法 YAML 数组（原文是逗号分隔裸值，无法被解析）；
   令牌表补 `--warn` / `--error` / `--grad-code` / `--grad-verse` / `--tag-accent` / `--on-brand` / `--font-display`，
   删除 `--ink-600~900` 与 `--radius-sm`。
+
+## 站点入口收口（2026-12-04）
+
+- **背景**：站上找文章曾有导航页、星网、课程地图、星图四个并行入口，前者要二三次点击、后两者偏探索而非检索，
+  与档案页（时间 / 分类 / 标签三视图 + 搜索）重叠，维护成本却各算一份。
+- **处理**：依次移除 `navigate`（从哪读起）、`network`（星网）、`course-map`（课程地图），页面、侧栏项、
+  首页卡片、404 按钮、英文页链接、README / repo-guide / DESIGN 的登记一并清掉；两个页面的样式与脚本原本内联在
+  各自文件里，无独立 assets 需要回收。
+- **分类口径**：文章分类由 17 个收口到 7 个（阅读整理 / 学习路线 / 工具与环境 / 课程与专业 / 求学与选择 /
+  随笔 / 写作与排版），标签收到 28 个受控词表，每篇不超过 4 个。
+- **档案定位**：`slugify` 对中文返回空导致分组 id 全为 `cat-`，改为直接输出中文；该页滚动容器不是 `window`，
+  锚点定位不可靠，改为 `?cat=阅读整理` / `?tag=LLM` 直接筛出该组，首页主题卡同步走参数入口。
+
 
