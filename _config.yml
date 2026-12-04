@@ -23,6 +23,7 @@ plugins:
   - jekyll-feed # RSS 订阅
   - jekyll-seo-tag # SEO 优化
   - jekyll-sitemap # 新增：生成站点地图（利于SEO）
+  - jekyll-redirect-from # 文章地址改英文 slug 后，为旧的中文地址生成跳转页
   # - jekyll-paginate  # 分页插件（后续需要时取消注释）
 
 # ===================== 内容配置 =====================
