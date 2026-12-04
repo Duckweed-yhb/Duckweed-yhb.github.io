@@ -30,12 +30,19 @@ render_with_liquid: true
   .role-card .role-name { font-size:1.15em; font-weight:600; color:var(--text-strong); }
   .role-card .role-desc { font-size:.8em; color:var(--text-soft); margin-top:4px; }
 
-  /* 子分类区 */
+  /* 子分类区：tab 与推荐列表同处一张卡，归属关系直接看出来 */
   .sub-section { display:none; }
-  .sub-section.active { display:block; }
+  .sub-section.active {
+    display:block; background:var(--paper); padding:24px 28px;
+    border:1px solid var(--line-soft); border-radius:var(--radius-editorial);
+    box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
+  }
 
   /* 子分类标签（仅准大学生和大学生有） */
-  .sub-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .sub-tabs {
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;
+    padding-bottom:16px; border-bottom:1px solid var(--line-soft);
+  }
   .sub-tab {
     padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius-editorial);
     background:var(--paper); backdrop-filter:blur(8px);
@@ -45,26 +52,33 @@ render_with_liquid: true
   .sub-tab:hover:not(.active) { border-color:var(--blue); color:var(--blue); }
 
   /* 推荐列表 */
-  .guide-list {
-    background:var(--paper); padding:25px 30px; border-radius:var(--radius-editorial);
-    box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
+  .guide-list { padding:0; background:transparent; }
+  .list-bar {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; margin-bottom:15px;
   }
   .guide-list h3 {
-    font-size:1.1em; color:var(--blue); margin:0 0 15px;
+    font-size:1.1em; color:var(--blue); margin:0;
     padding-left:10px; border-left:3px solid var(--blue);
   }
+  .open-mode {
+    flex-shrink:0; font-size:.76rem; color:var(--text-muted);
+    background:none; border:1px solid var(--line);
+    border-radius:var(--radius-editorial); padding:4px 10px;
+    cursor:pointer; transition:color .2s, border-color .2s;
+  }
+  .open-mode:hover, .open-mode:focus-visible { color:var(--blue-deep); border-color:var(--blue); }
   .guide-sublist { display:none; }
   .guide-sublist.active { display:block; }
 
   .guide-item {
-    display:flex; align-items:center; padding:12px 18px; margin-bottom:8px;
-    border-radius:var(--radius-editorial); background:var(--paper-veil);
-    transition:all .25s; text-decoration:none; color:var(--text-strong); border:1px solid transparent;
+    display:flex; align-items:center; padding:13px 8px;
+    background:none; border:0; border-bottom:1px solid var(--line-soft);
+    transition:background .2s; text-decoration:none; color:var(--text-strong);
   }
-  .guide-item:hover {
-    background:var(--line-soft); border-color:var(--line); transform:translateX(4px);
-  }
-  .guide-item .item-icon { font-size:1.3em; margin-right:12px; flex-shrink:0; }
+  .guide-item:last-of-type { border-bottom:0; }
+  .guide-item:hover { background:var(--line-soft); }
+  .guide-item .item-icon { font-size:1.15em; width:1.6em; margin-right:8px; flex-shrink:0; text-align:center; }
   .guide-item .item-info { flex:1; }
   .guide-item .item-title { font-weight:600; font-size:1em; color:var(--text-strong); }
   .guide-item .item-meta { font-size:.82em; color:var(--text-soft); margin-top:2px; }
@@ -77,9 +91,10 @@ render_with_liquid: true
 
   @media (max-width:768px) {
     .role-card { flex:1 1 45%; min-width:130px; padding:18px 12px; }
-    .guide-list { padding:18px 15px; }
+    .sub-section.active { padding:16px 14px; }
     .guide-item { padding:10px 12px; }
     .sub-tab { padding:7px 12px; font-size:.85em; }
+    .list-bar { flex-wrap:wrap; gap:8px; }
   }
 </style>
 
@@ -106,7 +121,10 @@ render_with_liquid: true
   <!-- ========== 高中生（直接展示） ========== -->
   <div class="sub-section active" id="sub-highschool">
     <div class="guide-list">
-      <h3>📌 推荐阅读</h3>
+      <div class="list-bar">
+        <h3>📌 推荐阅读</h3>
+        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+      </div>
       <div class="guide-sublist active" id="hs-default">
         <a class="guide-item" href="/2026/04/04/%E5%AF%B9%E9%AB%98%E4%B8%AD%E7%94%9F%E5%AD%A6%E4%B9%A0%E7%9A%84%E4%B8%80%E4%BA%9B%E5%BB%BA%E8%AE%AE/" target="_blank">
           <span class="item-icon">📝</span><span class="item-info"><div class="item-title">给高中生的学习建议：用AI做好规划</div><div class="item-meta">学习方法 · AI工具 · 高中各学期时间节点</div></span>
@@ -118,7 +136,7 @@ render_with_liquid: true
           <span class="item-icon">🏫</span><span class="item-info"><div class="item-title">可供参考：如何在鲁山一高度过三年</div><div class="item-meta">高中三年节奏 · 学习策略 · 心态调整</div></span>
         </a>
       </div>
-      <div class="tip-card">💡 在备考阶段先看学习方法篇，高考结束后立刻切换到志愿填报篇。鲁山一高的三年指南是实操向的校内攻略。</div>
+      <div class="tip-card">💡 备考阶段先看学习方法那篇，志愿填报等高考结束再看。鲁山一高那篇是校内视角的实操记录。</div>
     </div>
   </div>
 
@@ -133,9 +151,12 @@ render_with_liquid: true
     </div>
 
     <div class="guide-list">
+      <div class="list-bar">
+        <h3>📌 推荐阅读</h3>
+        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+      </div>
       <!-- 电气专业 -->
       <div class="guide-sublist active" id="sublist-pc-electrical">
-        <h3>📌 准大学生 · 电气专业</h3>
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
         </a>
@@ -148,12 +169,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/04/04/%E5%A6%82%E4%BD%95%E7%94%A8LaTex%E4%BC%98%E9%9B%85%E5%9C%B0%E5%86%99%E7%AC%94%E8%AE%B0/" target="_blank">
           <span class="item-icon">✨</span><span class="item-info"><div class="item-title">如何用 LaTeX 优雅地写笔记</div><div class="item-meta">5分钟快速入门 · 大学笔记神器</div></span>
         </a>
-        <div class="tip-card">⚡ 电气工程的录取结果出来后，先把「电气自学之路」通读一遍建立全景认知，暑假从C语言和MATLAB入手为后续专业学习做足准备。</div>
+        <div class="tip-card">⚡ 录取结果出来后先通读「电气自学之路」，有个全景。暑假从 C 语言和 MATLAB 入手，这两样后面几门课都要用。</div>
       </div>
 
       <!-- 计算机专业 -->
       <div class="guide-sublist" id="sublist-pc-cs">
-        <h3>📌 准大学生 · 计算机专业</h3>
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">非科班视角 · C→Python/Java→数据结构→项目</div></span>
         </a>
@@ -166,12 +186,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
           <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：新生必备的底层能力</div><div class="item-meta">提问智慧 · 前端/后端/嵌入式学习路线</div></span>
         </a>
-        <div class="tip-card">💻 计科录取后，暑假就开始「计算机自学之路」第一阶段——C语言打底。然后把VS Code+Git+LaTeX的工具链搭起来，入学即领先。</div>
+        <div class="tip-card">💻 暑假先走「计算机自学之路」第一阶段，把 C 语言打底。顺手把 VS Code、Git、LaTeX 这套工具链装好。</div>
       </div>
 
       <!-- 其他专业 -->
       <div class="guide-sublist" id="sublist-pc-other">
-        <h3>📌 准大学生 · 其他专业</h3>
         <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
           <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：大学新生必备的底层能力</div><div class="item-meta">提问的智慧 · 信息检索 · 工具思维</div></span>
         </a>
@@ -184,12 +203,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/04/04/%E5%A6%82%E4%BD%95%E7%94%A8LaTex%E4%BC%98%E9%9B%85%E5%9C%B0%E5%86%99%E7%AC%94%E8%AE%B0/" target="_blank">
           <span class="item-icon">✨</span><span class="item-info"><div class="item-title">如何用 LaTeX 优雅地写笔记</div><div class="item-meta">任何专业都适用的笔记方法</div></span>
         </a>
-        <div class="tip-card">🎯 不学电气也不学计算机？没关系。通识教育、英语能力和工具意识是任何专业的通用基础。暑假先掌握这些，入学后再根据本专业特点补齐其他技能。</div>
+        <div class="tip-card">🎯 其他专业也一样：通识教育、英语、工具意识是通用底子，暑假先抓这三样，专业相关的入学后再补。</div>
       </div>
 
       <!-- 想转电气 -->
       <div class="guide-sublist" id="sublist-pc-toee">
-        <h3>📌 准大学生 · 想转电气</h3>
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">从数学基础到电力系统分析 · 完整自学路线</div></span>
         </a>
@@ -199,12 +217,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
           <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">电气工程学生的学习轨迹参考</div></span>
         </a>
-        <div class="tip-card">🔄 想转电气，第一步是了解目标学校的转专业政策（参考大学成长规划篇）。暑假建议从C语言和大学物理电磁学部分入手，提前建立工科基础。</div>
+        <div class="tip-card">🔄 第一步是查清目标学校的转专业政策（「大学成长规划闲聊」里提到过）。暑假可以从 C 语言和大学物理的电磁学部分入手。</div>
       </div>
 
       <!-- 想转计算机 -->
       <div class="guide-sublist" id="sublist-pc-tocs">
-        <h3>📌 准大学生 · 想转计算机</h3>
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">完整入门到项目路线 · 非科班友好</div></span>
         </a>
@@ -214,7 +231,7 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
           <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">关注转专业政策 · 跨专业准备</div></span>
         </a>
-        <div class="tip-card">🔄 想转计算机，暑假就是你的黄金窗口期。先用C语言打底，再参考「通识教育」中的前端/后端/嵌入式路线选定一个方向深入。转专业政策务必提前了解。</div>
+        <div class="tip-card">🔄 还是先用 C 语言打底，再从「通识教育」里的前端、后端、嵌入式三条路线挑一条深入。转专业政策提前查。</div>
       </div>
     </div>
   </div>
@@ -230,9 +247,12 @@ render_with_liquid: true
     </div>
 
     <div class="guide-list">
+      <div class="list-bar">
+        <h3>📌 推荐阅读</h3>
+        <button type="button" class="open-mode" aria-pressed="true">新标签打开</button>
+      </div>
       <!-- 电气专业 -->
       <div class="guide-sublist active" id="sublist-c-electrical">
-        <h3>📌 大学生 · 电气专业</h3>
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路</div><div class="item-meta">四阶段完整路线 · 教材推荐 · 仿真工具清单</div></span>
         </a>
@@ -251,12 +271,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/06/%E5%A4%A7%E5%AD%A6%E6%88%90%E9%95%BF%E8%A7%84%E5%88%92%E9%97%B2%E8%81%8A/" target="_blank">
           <span class="item-icon">🗺️</span><span class="item-info"><div class="item-title">大学成长规划闲聊</div><div class="item-meta">实习 · 科研 · 考研 · 就业 · 差异化策略</div></span>
         </a>
-        <div class="tip-card">⚡ 电气专业学生建议阅读顺序：① 先看「电气自学之路」建立全景 → ② 「我的学习路线」对照自己的进度 → ③ 根据需要补专业课笔记 → ④ 大三关注「学习写简历」为求职/考研做准备。</div>
+        <div class="tip-card">⚡ 阅读顺序：① 「电气自学之路」建立全景 → ② 「我的学习路线」对照进度 → ③ 按需补专业课笔记 → ④ 大三看「学习写简历」。</div>
       </div>
 
       <!-- 计算机专业 -->
       <div class="guide-sublist" id="sublist-c-cs">
-        <h3>📌 大学生 · 计算机专业</h3>
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路</div><div class="item-meta">C→Python/Java→数据结构→项目 · 避坑指南</div></span>
         </a>
@@ -278,12 +297,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
           <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">从大一到现在的编程成长轨迹参考</div></span>
         </a>
-        <div class="tip-card">💻 计科学生注重「项目驱动」：学完C语言做计算器 → 学完Python做数据分析 → 学完Java做课程管理系统。简历上没有项目比没有GPA更致命。</div>
+        <div class="tip-card">💻 学完一段就做个东西：C 语言写完做个计算器，Python 学完做数据处理，Java 学完写个课程管理。作品比成绩单直观。</div>
       </div>
 
       <!-- 其他专业 -->
       <div class="guide-sublist" id="sublist-c-other">
-        <h3>📌 大学生 · 其他专业</h3>
         <a class="guide-item" href="/2026/04/03/%E9%80%9A%E8%AF%86%E6%95%99%E8%82%B2/" target="_blank">
           <span class="item-icon">💡</span><span class="item-info"><div class="item-title">通识教育：提问的智慧与学习路线</div><div class="item-meta">信息检索 · 工具思维 · 前端/后端/嵌入式</div></span>
         </a>
@@ -299,12 +317,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/12/%E5%AD%A6%E4%B9%A0%E5%86%99%E7%AE%80%E5%8E%86/" target="_blank">
           <span class="item-icon">📄</span><span class="item-info"><div class="item-title">学习写简历</div><div class="item-meta">任何专业通用的简历方法论</div></span>
         </a>
-        <div class="tip-card">🎯 不在于学什么专业，而在于你是否掌握了自学的底层能力。「通识教育」和「英语」是两根最重要的杠杆——前者让你知道学什么，后者让你接触最前沿的信息源。</div>
+        <div class="tip-card">🎯 「通识教育」和「英语」是通用杠杆：前者解决学什么，后者让你够得着外面的资料。</div>
       </div>
 
       <!-- 想学电气 -->
       <div class="guide-sublist" id="sublist-c-toee">
-        <h3>📌 大学生 · 想学电气</h3>
         <a class="guide-item" href="/2026/08/08/%E7%94%B5%E6%B0%94%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">⚡</span><span class="item-info"><div class="item-title">电气工程自学之路（必读）</div><div class="item-meta">零基础到进阶的完整路线图</div></span>
         </a>
@@ -314,12 +331,11 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/13/%E5%B7%A5%E5%85%B7%E7%8E%AF%E5%A2%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E5%92%8C%E4%BD%BF%E7%94%A8/" target="_blank">
           <span class="item-icon">🛠️</span><span class="item-info"><div class="item-title">工具环境：MATLAB仿真入门</div><div class="item-meta">电气工程必备仿真工具</div></span>
         </a>
-        <div class="tip-card">🔄 非电气专业想切入电气，核心挑战是数学基础（高数+线代+复变）和物理基础（电磁学）。建议先对照「电气自学之路」第一阶段补齐数学物理，再按课程顺序推进。</div>
+        <div class="tip-card">🔄 卡点在数学（高数、线代、复变）和物理（电磁学）。先按「电气自学之路」第一阶段把这两块补上，再往下推课程。</div>
       </div>
 
       <!-- 想学计算机 -->
       <div class="guide-sublist" id="sublist-c-tocs">
-        <h3>📌 大学生 · 想学计算机</h3>
         <a class="guide-item" href="/2026/08/08/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%87%AA%E5%AD%A6%E4%B9%8B%E8%B7%AF/" target="_blank">
           <span class="item-icon">💻</span><span class="item-info"><div class="item-title">计算机自学之路（必读）</div><div class="item-meta">非科班友好的完整入门路线</div></span>
         </a>
@@ -335,7 +351,7 @@ render_with_liquid: true
         <a class="guide-item" href="/2026/08/10/%E6%88%91%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">
           <span class="item-icon">🧭</span><span class="item-info"><div class="item-title">我的学习路线</div><div class="item-meta">从零开始学编程的轨迹参考</div></span>
         </a>
-        <div class="tip-card">🔄 非计算机专业想转码，最大的优势是「跨学科」。电气+编程=嵌入式方向，金融+编程=量化方向。先通过「计算机自学之路」把C语言基础打牢，再根据你自己的专业背景选择一个交叉方向。</div>
+        <div class="tip-card">🔄 跨专业反而有交叉优势：电气加编程走嵌入式，金融加编程走量化。先用「计算机自学之路」把 C 语言打牢，再挑一个交叉方向。</div>
       </div>
     </div>
   </div>
@@ -383,6 +399,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
   setupSubTabs('precollegeTabs', 'pc');
   setupSubTabs('collegeTabs', 'c');
+
+  // ===== 打开方式：默认新标签，可切成站内 =====
+  (function() {
+    var KEY = 'nav-open-mode';
+    var mode = 'blank';
+    try { mode = localStorage.getItem(KEY) || 'blank'; } catch (e) {}
+
+    var buttons = document.querySelectorAll('.open-mode');
+
+    function apply() {
+      document.querySelectorAll('.guide-item').forEach(function(a) {
+        if (mode === 'blank') {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+        } else {
+          a.removeAttribute('target');
+          a.removeAttribute('rel');
+        }
+      });
+      buttons.forEach(function(b) {
+        b.textContent = mode === 'blank' ? '新标签打开' : '站内打开';
+        b.setAttribute('aria-pressed', String(mode === 'blank'));
+      });
+    }
+
+    buttons.forEach(function(b) {
+      b.addEventListener('click', function() {
+        mode = mode === 'blank' ? 'same' : 'blank';
+        try { localStorage.setItem(KEY, mode); } catch (e) {}
+        apply();
+      });
+    });
+
+    apply();
+  })();
 
 });
 </script>
