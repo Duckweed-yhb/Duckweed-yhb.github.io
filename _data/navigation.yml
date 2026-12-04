@@ -3,10 +3,6 @@
   url: /about/
 - title: 档案
   url: /archive/
-- title: 星图
-  url: /blog-map/
-- title: 词典
-  url: /ai-dictionary/
 - title: 展览
   url: /exhibition/
 - title: 友链
@@ -19,3 +15,4 @@
   url: /instructions/
 - title: 同校指南
   url: /campus/hitsz-ee/
+

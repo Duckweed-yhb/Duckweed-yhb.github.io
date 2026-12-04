@@ -259,7 +259,6 @@ html.force-dark .about-page,
 html.force-dark .site-footer,
 html.force-dark .role-card,
 html.force-dark .friend-card,
-html.force-dark .blog-map-card,
 html.force-dark .exhibition-card,
 html.force-dark .post-related {
   background: var(--paper) !important;

@@ -313,7 +313,6 @@ body.layout-home .page-content,
 .page-link,
 .friend-card,
 .exhibition-card,
-.blog-map-card,
 .role-card {
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-lg) !important;

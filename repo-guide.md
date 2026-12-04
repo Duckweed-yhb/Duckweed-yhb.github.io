@@ -92,9 +92,7 @@ render_with_liquid: true
 │   │       │   └── y4-summer.md
 │   │       └── index.md
 │   ├── about.html
-│   ├── ai-dictionary.html
 │   ├── archive.html
-│   ├── blog-map.html
 │   ├── contribute.html
 │   ├── en-about.html
 │   ├── en-home.html
@@ -202,8 +200,6 @@ render_with_liquid: true
 | :--- | :--- | :--- |
 | `about.html` | `/about/` | 关于我 |
 | `archive.html` | `/archive/` | 归档：按时间、分类、标签聚合 |
-| `blog-map.html` | `/blog-map/` | 博客地图：全部文章的主题归属 |
-| `ai-dictionary.html` | `/ai-dictionary/` | AI 编程词典 |
 | `exhibition.html` | `/exhibition/` | 展览：项目、技能、书籍 |
 | `friends.html` | `/friends/` | 友链 |
 | `future.html` | `/future/` | 未研：功能与关系建设方向 |

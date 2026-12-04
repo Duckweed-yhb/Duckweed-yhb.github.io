@@ -183,9 +183,7 @@
 │   │       │   └── y4-summer.md
 │   │       └── index.md
 │   ├── about.html
-│   ├── ai-dictionary.html
 │   ├── archive.html
-│   ├── blog-map.html
 │   ├── contribute.html
 │   ├── en-about.html
 │   ├── en-home.html
