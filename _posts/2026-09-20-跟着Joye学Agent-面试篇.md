@@ -4,11 +4,12 @@ title: "Agent 面试到底在考什么：读 Joye 的实习面试修炼手册"
 description: "整理自 Joye《一个大二实习生的 Agent 开发面试修炼手册》：Agent 岗面试为什么没有八股可背；七大主题的面试题全景；六个真正让人成长的问题（上下文爆了除了 FIFO 还有什么、怎么防止 LLM 乱用 Tools、结构化 Prompt 为什么更有效、抽象需求怎么落地、Prompt 注入防御的两条路线、为什么要了解 Manus/OpenCode）；以及比刷题更重要的事——复盘、向面试官要反馈、选 offer 的筛选题与五条行业风向。"
 summary: "整理自 Joye 2026-03-09 的《一个大二实习生的 Agent 开发面试修炼手册》：作者在读大二，在上海特赞做 AIGC 研发实习（负责商业研究向 Multi-Agent 系统 Atypica），面了近 10 家 AI 创业公司与海外 Startup。核心结论是 Agent 面试没有标准答案——它考的不是你记住了什么，而是你经历过什么、理解了什么、能在工程约束下取舍什么。文中给出七大主题的面试题全景、六个「最让人成长」的问题及其背后的工程直觉（记忆分层、工具边界前置、注意力的锚点、澄清式反问、指令层级与沙盒化），并延伸到面试方法论（复盘是最大杠杆、向面试官索取反馈）与选 offer 的判断框架。"
 date: 2026-09-20 00:00:00 +0800
-permalink: /2026/09/20/跟着Joye学Agent-面试篇/
+permalink: /2026/09/20/joye-agent-interview/
+redirect_from: ["/2026/09/20/跟着Joye学Agent-面试篇/"]
 series: agent
 series_order: 1
 categories: [阅读整理]
-tags: [Agent, LLM, 面试, 阅读整理]
+tags: [Agent, LLM, 面试, 读书笔记]
 author: Duckweed
 ---
 ## 前言
@@ -154,6 +155,6 @@ Atypica 里的做法是一套 Counter-Questioning（澄清式反问）系统：�
 
 原文最后一句值得抄下来：**从“我在项目里用过 Agent”到“我能设计一个可靠的 Agent 系统”，中间隔着的不是更多的项目经验，而是更深的理解和更系统的思考。**
 
-面试里那些被反复追问的工程细节（选型为什么、上下文怎么设计、成本怎么控制），本系列的[《读一场 80 分钟模拟面试复盘》](/2026/09/20/Agent工程师模拟面试/)已经展开过，这里不再重复；如果你更关心“从零开始学 Agent 该怎么走”，可以接着看本系列的[《读 Agent 上手引导》](/2026/09/20/跟着Joye学Agent-上手引导篇/)。
+面试里那些被反复追问的工程细节（选型为什么、上下文怎么设计、成本怎么控制），本系列的[《读一场 80 分钟模拟面试复盘》](/2026/09/20/agent-mock-interview/)已经展开过，这里不再重复；如果你更关心“从零开始学 Agent 该怎么走”，可以接着看本系列的[《读 Agent 上手引导》](/2026/09/20/joye-agent-getting-started/)。
 
 > —— Duckweed，参考 [一个大二实习生的 Agent 开发面试修炼手册（Joye 原文，CC BY-NC-SA 4.0）](https://www.joyehuang.me/blog/20260309---agentinterview/post)

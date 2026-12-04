@@ -3,7 +3,8 @@ layout: post
 title:  "LaTeX 笔记模板分享"
 description: "分享 3 套可直接复制使用的 LaTeX 模板：课程笔记（多文件结构）、读书感悟、年度总结，均使用 XeLaTeX 编译，支持中文。"
 date:   2026-03-16 21:00:00 +0800
-permalink: /2026/03/16/latex-template/
+permalink: /2026/03/16/latex-note-template/
+redirect_from: ["/2026/03/16/latex-template/"]
 series: writing
 series_order: 1
 categories: [工具与环境]

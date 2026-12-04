@@ -4,11 +4,12 @@ title: "模型越强，产品越要做减法：读 Joye 的 Personal Agent 拆�
 description: "整理自 Joye 2026-10-11 的《Personal Agent 拆解：模型越强，产品越要做减法》：从 Lee Robinson 在 Stanford CS146S 讲 Grok Bot 的课说起。常驻 Agent 如何把 Agent 从「发一条等一条」变成能长时间共事的同事；Grok Bot 的三段式架构（触发器→厚服务器→云上虚拟机）与「客户端服务器之间只有一个 SendToUser 工具」；为什么不直接交给 Codex——单任务可以，5~10 个并行任务时需要主 Agent 编排；「删掉产品」原则：补偿层（替模型做判断的 UI 和规则）该删，承载层（数据、评测、权限、集成、分发）要加厚，检验标准是产品能否在模型变强时免费变好。"
 summary: "整理自 Joye 2026-10-11 的《Personal Agent 拆解》：从 Lee Robinson 讲 Grok Bot 的 Stanford 讲座切入「常驻 Agent」这类产品。前一半讲 personal agent 为什么值得每个人都用几天——它从工具变成了同事（一直在线、有自己的电脑、唤醒它的不只有你、能连续工作几周）；Grok Bot 的三段式架构；客户端与服务器之间只有一个 SendToUser 工具；升级阶梯（先试便宜可靠的办法，不行再爬，实在不行才问人）。后一半讲 Lee 的原则「delete the product」：UI 的复杂往往是在弥补模型不够聪明（AI 写代码工具从 Tab 补全绕一圈又回到一个对话框），为补偿模型短板做的 Harness 三个月到半年就会被淘汰；要分清楚补偿层（该删）与承载层（数据、评测、权限、集成、分发，要加厚）。检验标准：产品能不能在模型变强时免费变好。最后整理了 Joye 自己运营 800 人粉丝群 bot 的五条做法与通用五条原则。"
 date: 2026-10-12 00:00:00 +0800
-permalink: /2026/10/12/读Personal-Agent拆解/
+permalink: /2026/10/12/joye-personal-agent/
+redirect_from: ["/2026/10/12/读Personal-Agent拆解/"]
 series: agent
 series_order: 5
 categories: [阅读整理]
-tags: [Agent, LLM, 阅读整理]
+tags: [Agent, LLM, 读书笔记]
 author: Duckweed
 ---
 ## 前言

@@ -4,11 +4,12 @@ title: "挖洞进入“许愿时代”：读 Hacking with LLMs"
 description: "读彭志亮《A Year of Hacking with LLMs》笔记：从 2023 年用 Code Llama 做漏洞分类的失败，到 2026 年 Agent 在真机上批量挖出 110 个 Android 漏洞、Windows 内核 200+ 漏洞的 token 经济学；GPT-5.6 用 20 分钟攻破作者四年没证出来的密码学方案；AI 攻击者与 AI 防守者已经开打，以及漏洞研究员还剩什么价值。"
 summary: "整理自安全研究员彭志亮在 OffbyOne 2026 的演讲《A Year of Hacking with LLMs》：完整复盘用 LLM 做安全研究的一年——2023 年把挖洞当分类问题而失败的七条教训；2025 年底 LLM + Agent 在 OPPO/HONOR/小米/三星真机上确认 110 个访问控制漏洞、单个 PoC 成本不到 1 美元；Diffract 让漏洞变体挖掘变成“烧 token 就出洞”的闭环；密码学方案被 GPT-5.6 二十分钟证伪；红队、DFIR 里 AI 攻防已经真实上演。文末谈研究员的乐趣与价值：NASA 的人肉计算员最终成了程序员，人才不会消失，只是被重新定义。"
 date: 2026-09-16 00:00:00 +0800
-permalink: /2026/09/16/Hacking-with-LLMs/
+permalink: /2026/09/16/hacking-with-llms/
+redirect_from: ["/2026/09/16/Hacking-with-LLMs/"]
 series: reading
 series_order: 6
 categories: [阅读整理]
-tags: [阅读整理, 网络安全, LLM]
+tags: [读书笔记, 网络安全, LLM]
 author: Duckweed
 ---
 ## 前言
@@ -183,6 +184,6 @@ Agent 自己找攻击面、构造利用链、尝试入侵并完成目标。“�
 
 > 技术会继续演化，AI 会继续重塑一切，世界一定会更好。与这个美丽的宇宙相比，我们都只是一粒尘埃。所以，不要焦虑，享受这段旅程。
 
-作为一个还在学 CTF 和安全基础的学生（见 [CTF 学习之路](/2026/08/19/CTF学习之路/)），我读这篇文章最大的感受是：**入门资料和工具都在快速平民化，“会不会用工具”的差距在缩小，而“判断力”——选对攻击面、判断结果价值、对结论负责——正在变成新的核心竞争力。** 这和 [读 xp0int 新生指南](/2026/09/11/读xp0int新生指南/) 里“不要为了刷题而刷题”的告诫，本质上是同一件事：把注意力放在题目（和漏洞）背后的知识上，attention is all you need。
+作为一个还在学 CTF 和安全基础的学生（见 [CTF 学习之路](/2026/08/19/ctf-learning-path/)），我读这篇文章最大的感受是：**入门资料和工具都在快速平民化，“会不会用工具”的差距在缩小，而“判断力”——选对攻击面、判断结果价值、对结论负责——正在变成新的核心竞争力。** 这和 [读 xp0int 新生指南](/2026/09/11/reading-xp0int-guide/) 里“不要为了刷题而刷题”的告诫，本质上是同一件事：把注意力放在题目（和漏洞）背后的知识上，attention is all you need。
 
 > —— Duckweed，参考 [A Year of Hacking with LLMs（原文）](https://sites.google.com/site/zhiniangpeng/blogs/Hacking-with-LLMs)、[英文版](https://sites.google.com/site/zhiniangpeng/blogs/Hacking-with-LLMs-Eng)、[OffbyOne 2026 演讲 PPT](https://github.com/edwardzpeng/presentations/tree/main/offbyone%202026)
