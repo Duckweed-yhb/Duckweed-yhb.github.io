@@ -37,7 +37,7 @@
     core.className = 'star-intro-core';
     core.innerHTML =
       '<p class="si-kicker">自信人生二百年</p>' +
-      '<h1 class="si-title">星隅</h1>' +
+      '<div class="si-title">星隅</div>' +
       '<p class="si-sub">会当水击三千里</p>' +
       '<span class="si-line"></span>' +
       '<p class="si-tagline">Duckweed 的个人博客</p>';
