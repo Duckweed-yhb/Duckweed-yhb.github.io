@@ -1,8 +1,6 @@
 # 侧边栏导航：平铺一层，顺序即显示顺序。
 - title: 关于
   url: /about/
-- title: 从哪读起
-  url: /navigate/
 - title: 档案
   url: /archive/
 - title: 星网

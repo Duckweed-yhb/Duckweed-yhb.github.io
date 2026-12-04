@@ -102,7 +102,6 @@ render_with_liquid: true
 │   ├── exhibition.html
 │   ├── friends.html
 │   ├── future.html
-│   ├── navigate.html
 │   └── network.html
 ├── scripts/
 │   ├── compress_images.py
@@ -204,7 +203,6 @@ render_with_liquid: true
 | 文件 | 路由 | 职责 |
 | :--- | :--- | :--- |
 | `about.html` | `/about/` | 关于我 |
-| `navigate.html` | `/navigate/` | 按身份与专业分流的入口页 |
 | `archive.html` | `/archive/` | 归档：按时间、分类、标签聚合 |
 | `network.html` | `/network/` | 星网：文章之间的关系图 |
 | `course-map.html` | `/course-map/` | 课程地图：电气与计算机先修脉络（SVG） |

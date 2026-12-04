@@ -464,7 +464,7 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
 - **文章页版心仍未统一**：`main.css` 的 `max-width: 1080px !important`、`layout.css` 的 `1100px`、
   `_layouts/post.html` 的内联样式三处并存，尚未收敛到 `--width-article` / `--width-reading`。
   改版心前必须三处一起看，否则会出现「改了一个没反应」。
-- **页面级组件未纳入统一组件层**：`course-map`、`blog-map`、`navigate`、`network` 各自持有
+- **页面级组件未纳入统一组件层**：`course-map`、`blog-map`、`network` 各自持有
   SVG / 图 / 标签页组件，本轮只做令牌对齐，没有抽象成公共组件。
 - **中文衬线未自托管**：完整 Noto Serif SC 数 MB，会拖垮首屏；因此中文的 display 与 body 仍是
   同一字面，只靠字号阶梯分层。这是体积取舍，接受。

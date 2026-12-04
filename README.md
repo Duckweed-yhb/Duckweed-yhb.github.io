@@ -193,7 +193,6 @@
 │   ├── exhibition.html
 │   ├── friends.html
 │   ├── future.html
-│   ├── navigate.html
 │   └── network.html
 ├── scripts
 │   ├── compress_images.py
