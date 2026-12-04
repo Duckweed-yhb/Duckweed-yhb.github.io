@@ -126,35 +126,6 @@ body.layout-home .page-content .wrapper > .page-card {
     border-bottom: 1px solid var(--line-soft); /* 增加分隔线，更清晰 */
 }
 
-/* 阅读量统计样式 - 优化视觉 */
-.post-views {
-    color: var(--text-soft);
-    font-size: 0.95em;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.post-views i {
-    color: var(--text-muted);
-    font-size: 1em;
-    transition: color 0.3s ease;
-}
-
-.post:hover .post-views i {
-    color: var(--blue);
-}
-
-.post-container .post-views {
-    color: var(--text-soft);
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.post-container .post-views i {
-    color: var(--text-muted);
-}
-
 /* 文章详情页核心样式 - 统一+优化阅读体验 */
 .post-container {
     /* 宽度只有一个来源：editorial.css 的 --width-article（见「文章页版式」一节），
@@ -526,15 +497,6 @@ body.layout-home .page-content .wrapper > .page-card {
 
     .post-link {
         font-size: 1.4em;
-    }
-
-    /* 阅读量移动端 */
-    .post-views {
-        font-size: 0.9em;
-    }
-
-    .post-views i {
-        font-size: 0.95em;
     }
 
     /* 页脚移动端 */

@@ -867,5 +867,4 @@ body.sidebar-is-open { overflow:hidden; }
 
 .palette-dots[hidden] { display:none !important; }
 
-.post-views:has(#busuanzi_value_page_pv:empty) { display:none; }
 .home-page > .community-intro { max-width:44rem; }
