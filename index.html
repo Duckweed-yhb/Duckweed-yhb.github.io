@@ -40,13 +40,13 @@ render_with_liquid: true
   <h2>按主题阅读</h2>
   <ul class="home-explore">
     {% for topic in site.data.topics %}
-    <li><a class="home-explore-link" href="{{ "/archive/" | relative_url }}#cat-{{ topic.name | slugify }}"><span class="explore-title">{{ topic.name }}<span class="explore-count">{{ site.categories[topic.name] | size }} 篇</span></span><span class="explore-desc">{{ topic.desc }}</span></a></li>
+    <li><a class="home-explore-link" href="{{ "/archive/" | relative_url }}?cat={{ topic.name | uri_escape }}"><span class="explore-title">{{ topic.name }}<span class="explore-count">{{ site.categories[topic.name] | size }} 篇</span></span><span class="explore-desc">{{ topic.desc }}</span></a></li>
     {% endfor %}
   </ul>
 
   <h2>探索本站</h2>
   <ul class="home-explore">
-    <li><a class="home-explore-link" href="{{ "/navigate/" | relative_url }}"><span class="explore-title">导航</span><span class="explore-desc">按你的身份与方向，找到属于你的入口</span></a></li>
+    <li><a class="home-explore-link" href="{{ "/navigate/" | relative_url }}"><span class="explore-title">从哪读起</span><span class="explore-desc">按顺序读的入门路径，不用自己挑</span></a></li>
     <li><a class="home-explore-link" href="{{ "/course-map/" | relative_url }}"><span class="explore-title">课程地图</span><span class="explore-desc">电气与计算机的课程先修脉络</span></a></li>
     <li><a class="home-explore-link" href="{{ "/blog-map/" | relative_url }}"><span class="explore-title">博客地图</span><span class="explore-desc">全部文章的主题归属总览</span></a></li>
     <li><a class="home-explore-link" href="{{ "/exhibition/" | relative_url }}"><span class="explore-title">展览</span><span class="explore-desc">我的项目、技能与书籍</span></a></li>

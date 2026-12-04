@@ -51,24 +51,52 @@ render_with_liquid: true
        放进来会变成 Blog(19) 这样的巨型桶。主题索引只列第二层主题。 -->
   {% assign channel_list = "Blog|Study|Tools" | split: "|" %}
   <div id="category" class="archive-content">
+    <p id="cat-note" class="archive-cat-note" hidden></p>
     <h3>📁 主题索引</h3>
     <div class="cat-tag-container" data-anchors>
+      {% assign known_topics = site.data.topics | map: "name" %}
+      {% for topic in site.data.topics %}
+        {% assign cat_posts = site.categories[topic.name] %}
+        {% if cat_posts %}
+      <a href="#cat-{{ topic.name }}" class="cat-tag-btn" data-group="cat-{{ topic.name }}">
+        {{ topic.name }} ({{ cat_posts | size }})
+      </a>
+        {% endif %}
+      {% endfor %}
       {% assign categories = site.categories | sort %}
       {% for category in categories %}
       {% unless channel_list contains category[0] %}
-      <a href="#cat-{{ category[0] | slugify }}" class="cat-tag-btn" data-group="cat-{{ category[0] | slugify }}">
+      {% unless known_topics contains category[0] %}
+      <a href="#cat-{{ category[0] }}" class="cat-tag-btn" data-group="cat-{{ category[0] }}">
         {{ category[0] }} ({{ category[1] | size }})
       </a>
       {% endunless %}
-      {% else %}
-      <p class="empty-tip">暂无分类</p>
+      {% endunless %}
       {% endfor %}
     </div>
 
+    {% for topic in site.data.topics %}
+      {% assign cat_posts = site.categories[topic.name] %}
+      {% if cat_posts %}
+    <div class="archive-group" data-group="cat-{{ topic.name }}">
+      <h4 id="cat-{{ topic.name }}" class="cat-tag-title">{{ topic.name }}</h4>
+      <ul class="post-list">
+        {% for post in cat_posts %}
+        <li class="post-item" data-url="{{ post.url }}" data-search="{{ post.title | downcase }} {{ post.date | date: '%Y-%m-%d' }}{% for tag in post.tags %} #{{ tag | downcase }}{% endfor %}">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a> - {{ post.date | date: '%Y-%m-%d' }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+      {% endif %}
+    {% endfor %}
+
+    {% assign categories = site.categories | sort %}
     {% for category in categories %}
     {% unless channel_list contains category[0] %}
-    <div class="archive-group" data-group="cat-{{ category[0] | slugify }}">
-      <h4 id="cat-{{ category[0] | slugify }}" class="cat-tag-title">{{ category[0] }}</h4>
+    {% unless known_topics contains category[0] %}
+    <div class="archive-group" data-group="cat-{{ category[0] }}">
+      <h4 id="cat-{{ category[0] }}" class="cat-tag-title">{{ category[0] }}</h4>
       <ul class="post-list">
         {% for post in category[1] %}
         <li class="post-item" data-url="{{ post.url }}" data-search="{{ post.title | downcase }} {{ post.date | date: '%Y-%m-%d' }}{% for tag in post.tags %} #{{ tag | downcase }}{% endfor %}">
@@ -77,6 +105,7 @@ render_with_liquid: true
         {% endfor %}
       </ul>
     </div>
+    {% endunless %}
     {% endunless %}
     {% endfor %}
   </div>
@@ -87,7 +116,7 @@ render_with_liquid: true
     <div class="cat-tag-container" data-anchors>
       {% assign tags = site.tags | sort %}
       {% for tag in tags %}
-      <a href="#tag-{{ tag[0] | slugify }}" class="cat-tag-btn" data-group="tag-{{ tag[0] | slugify }}">
+      <a href="#tag-{{ tag[0] }}" class="cat-tag-btn" data-group="tag-{{ tag[0] }}">
         #{{ tag[0] }} ({{ tag[1] | size }})
       </a>
       {% else %}
@@ -96,8 +125,8 @@ render_with_liquid: true
     </div>
 
     {% for tag in tags %}
-    <div class="archive-group" data-group="tag-{{ tag[0] | slugify }}">
-      <h4 id="tag-{{ tag[0] | slugify }}" class="cat-tag-title">{{ tag[0] }}</h4>
+    <div class="archive-group" data-group="tag-{{ tag[0] }}">
+      <h4 id="tag-{{ tag[0] }}" class="cat-tag-title">{{ tag[0] }}</h4>
       <ul class="post-list">
         {% for post in tag[1] %}
         <li class="post-item" data-url="{{ post.url }}" data-search="{{ post.title | downcase }} {{ post.date | date: '%Y-%m-%d' }}{% for tag in post.tags %} #{{ tag | downcase }}{% endfor %}">
@@ -123,6 +152,11 @@ render_with_liquid: true
   .post-item.is-hidden { display: none; }
   .archive-group.is-empty { display: none; }
   .cat-tag-btn.is-hidden { display: none; }
+  /* 只看某一类时的状态与提示 */
+  .cat-tag-btn.is-current { border-color: var(--blue); color: var(--blue-deep); background: rgba(74,111,165,.08); }
+  .archive-cat-note { margin: 0 0 14px; font-size: .82em; color: var(--text-soft); }
+  .archive-cat-note[hidden] { display: none; }
+  .archive-cat-note a { color: var(--blue-deep); text-decoration: underline; }
 
   /* 时间视图：标题 + 排序切换按钮 同一行 */
   .time-sort-head {
@@ -166,6 +200,7 @@ render_with_liquid: true
     const count = document.getElementById('archive-count');
     const allItems = Array.prototype.slice.call(document.querySelectorAll('.post-item'));
     const distinctTotal = new Set(allItems.map(li => li.getAttribute('data-url'))).size;
+    var catFilter = ''; // 形如 'cat-阅读整理' / 'tag-LLM'，非空时只显示这一组
 
     // 切换标签
     function switchTab(tabName) {
@@ -235,12 +270,16 @@ render_with_liquid: true
         if (hit) shown++;
       });
       // 收起空分组，并同步隐藏/显示锚点按钮
+      const scope = catFilter ? catFilter.split('-')[0] + '-' : '';
       document.querySelectorAll('.archive-group').forEach(g => {
-        const vis = g.querySelectorAll('.post-item:not(.is-hidden)').length;
-        g.classList.toggle('is-empty', vis === 0);
         const key = g.getAttribute('data-group');
+        const vis = g.querySelectorAll('.post-item:not(.is-hidden)').length;
+        // 只看某一类时，同类视图里其它组一起收起；另一视图（分类↔标签）不受影响
+        const allowed = !catFilter || key.indexOf(scope) !== 0 || key === catFilter;
+        g.classList.toggle('is-empty', vis === 0 || !allowed);
         document.querySelectorAll('.cat-tag-btn[data-group="' + key + '"]').forEach(btn => {
-          btn.classList.toggle('is-hidden', vis === 0);
+          btn.classList.toggle('is-hidden', vis === 0 || !allowed);
+          btn.classList.toggle('is-current', key === catFilter);
         });
       });
       // 去重后的真实匹配篇数（同一篇在时间/分类/标签视图中会重复出现）
@@ -250,16 +289,68 @@ render_with_liquid: true
     input.addEventListener('input', applyFilter);
     applyFilter();
 
-    // 根据 URL hash 自动切换索引（#cat-xxx / #tag-xxx）
-    function activateFromHash() {
-      var hash = window.location.hash || '';
-      var m = hash.match(/^#(cat|tag)-/);
-      if (!m) return;
-      switchTab(m[1] === 'cat' ? 'category' : 'tag');
-      var target = document.getElementById(hash.slice(1));
-      if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    // ===== 只看某一类：?cat=阅读整理 / #cat-阅读整理 都支持 =====
+    // 归档页的滚动容器不是 window，锚点定位不可靠，改成切到该组并隐掉其它组
+    function readFilterFromUrl() {
+      try {
+        const sp = new URLSearchParams(location.search);
+        const c = sp.get('cat');
+        if (c) return 'cat-' + c;
+        const t = sp.get('tag');
+        if (t) return 'tag-' + t;
+      } catch (e) {}
+      const m = (location.hash || '').match(/^#(cat|tag)-(.+)$/);
+      if (m) return m[1] + '-' + decodeURIComponent(m[2]);
+      return '';
     }
-    activateFromHash();
-    window.addEventListener('hashchange', activateFromHash);
+
+    function renderCatNote() {
+      const note = document.getElementById('cat-note');
+      if (!note) return;
+      if (!catFilter) { note.hidden = true; note.textContent = ''; return; }
+      const label = catFilter.slice(catFilter.indexOf('-') + 1);
+      note.hidden = false;
+      note.textContent = '';
+      note.appendChild(document.createTextNode('正在看「' + label + '」，'));
+      const a = document.createElement('a');
+      a.href = location.pathname;
+      a.textContent = '看全部';
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        setCatFilter('');
+      });
+      note.appendChild(a);
+    }
+
+    function setCatFilter(key, push) {
+      catFilter = key;
+      switchTab(key.indexOf('cat-') === 0 ? 'category' : 'tag');
+      renderCatNote();
+      if (push) {
+        let url = location.pathname;
+        if (key) {
+          const param = key.indexOf('cat-') === 0 ? 'cat' : 'tag';
+          url += '?' + param + '=' + encodeURIComponent(key.slice(4));
+        }
+        history.pushState({ cat: key }, '', url);
+      }
+    }
+
+    document.querySelectorAll('.cat-tag-btn').forEach(btn => {
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const key = btn.getAttribute('data-group');
+        setCatFilter(key === catFilter ? '' : key, true);
+      });
+    });
+
+    const initial = readFilterFromUrl();
+    if (initial) { setCatFilter(initial, false); } else { renderCatNote(); }
+    window.addEventListener('popstate', function () {
+      const key = readFilterFromUrl();
+      setCatFilter(key, false);
+    });
   });
 </script>
+
+

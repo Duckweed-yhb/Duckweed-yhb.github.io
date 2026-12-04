@@ -1,20 +1,23 @@
 # 首页「按主题阅读」入口。
-# name 必须与文章 front matter 里 categories 的第二层完全一致，
-# 否则档案页的 #cat-<slug> 锚点会落空。篇数由模板从 site.categories 实时取。
-- name: 计算机科学
-  desc: 编程入门、CS 自学路线、Agent 与安全
+# name 必须与文章 front matter 的 categories 完全一致，
+# 否则档案页的 #cat-<name> 锚点会落空。篇数由模板从 site.categories 实时取。
+- name: 学习路线
+  desc: 自学路径、该学什么、按什么顺序学
 
-- name: 电气工程
-  desc: 电磁场、电力系统与嵌入式硬件
-
-- name: 大学规划
-  desc: 学习路线、考研备考与竞赛活动
+- name: 课程与专业
+  desc: 电气与计算机的核心课，安全方向入门
 
 - name: 工具与环境
-  desc: VS Code、命令行、Git 与效率工具
+  desc: Git、LaTeX、VS Code、命令行
 
-- name: 设计阅读
-  desc: 一位日本设计师的 sense-making 与用之美
+- name: 写作与排版
+  desc: Markdown、读书笔记、中文文案
 
-- name: 写作规范
-  desc: LaTeX、Markdown 与中文排版
+- name: 阅读整理
+  desc: 读书与文章整理，设计与 Agent 居多
+
+- name: 求学与选择
+  desc: 高中、高考、大学规划与求职
+
+- name: 随笔
+  desc: 教育观察与个人记录
