@@ -178,7 +178,6 @@
 ├── .gitignore
 ├── 404.html
 ├── _config.yml
-├── _config_verify.yml
 ├── DESIGN.md
 ├── favicon.png
 ├── Gemfile
@@ -195,7 +194,7 @@
 ```
 
 ---
-> 最后更新：2026-12-04 21:29:23 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-04 13:32:00 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
