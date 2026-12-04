@@ -14,14 +14,14 @@ render_with_liquid: true
   .page-header-card h1 { font-size:2em; border-bottom:2px solid var(--blue); padding-bottom:.5em; color:var(--text-strong); margin-top:0; margin-bottom:.5em; }
   .page-header-card p { color:var(--text-soft); margin:0; font-size:1em; }
 
-  .content-wrap { max-width:1050px; margin:0 auto; }
+  .content-wrap { max-width:var(--width-page); margin:0 auto; }
 
   /* 角色卡片 */
   .role-section { margin-bottom:25px; }
   .role-cards { display:flex; flex-wrap:wrap; gap:16px; }
   .role-card {
     flex:1 1 180px; min-width:150px; background:var(--paper); padding:22px 15px;
-    border-radius:12px; box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
+    border-radius:var(--radius-editorial); box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
     text-align:center; cursor:pointer; transition:all .3s; border:2px solid transparent;
   }
   .role-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--blue); }
@@ -37,7 +37,7 @@ render_with_liquid: true
   /* 子分类标签（仅准大学生和大学生有） */
   .sub-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
   .sub-tab {
-    padding:8px 16px; border:1px solid var(--line); border-radius:20px;
+    padding:8px 16px; border:1px solid var(--line); border-radius:var(--radius-editorial);
     background:var(--paper); backdrop-filter:blur(8px);
     cursor:pointer; font-size:.9em; color:var(--text-strong); transition:all .3s;
   }
@@ -46,7 +46,7 @@ render_with_liquid: true
 
   /* 推荐列表 */
   .guide-list {
-    background:var(--paper); padding:25px 30px; border-radius:12px;
+    background:var(--paper); padding:25px 30px; border-radius:var(--radius-editorial);
     box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
   }
   .guide-list h3 {
@@ -58,7 +58,7 @@ render_with_liquid: true
 
   .guide-item {
     display:flex; align-items:center; padding:12px 18px; margin-bottom:8px;
-    border-radius:10px; background:var(--paper-veil);
+    border-radius:var(--radius-editorial); background:var(--paper-veil);
     transition:all .25s; text-decoration:none; color:var(--text-strong); border:1px solid transparent;
   }
   .guide-item:hover {
@@ -71,7 +71,7 @@ render_with_liquid: true
 
   .tip-card {
     background:var(--line-soft); border-left:4px solid var(--blue);
-    padding:14px 20px; border-radius:6px; margin-top:18px;
+    padding:14px 20px; border-radius:var(--radius-editorial); margin-top:18px;
     color:var(--text-soft); font-size:.88em; line-height:1.7;
   }
 
