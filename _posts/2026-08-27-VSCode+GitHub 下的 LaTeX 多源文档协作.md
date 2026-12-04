@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "VSCode + GitHub 下的 LaTeX 多源文档协作"
+title: "写作 07｜VSCode + GitHub 的 LaTeX 协作"
 description: "一个人写 LaTeX，单文件就够用。但论文、课程大作业、社团手册这类多人协作的文档，一上来就是几千行——一个 .tex 文件堆到底，光是滚动查找章节就让人崩溃。"
 date: 2026-08-27 00:00:00 +0800
 permalink: /2026/08/27/latex-collaboration-vscode-github/

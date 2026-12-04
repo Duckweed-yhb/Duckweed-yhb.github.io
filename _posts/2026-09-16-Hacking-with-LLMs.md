@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "挖洞进入“许愿时代”：读 Hacking with LLMs"
+title: "读 06｜挖洞进入「许愿时代」：Hacking with LLMs"
 description: "读彭志亮《A Year of Hacking with LLMs》笔记：从 2023 年用 Code Llama 做漏洞分类的失败，到 2026 年 Agent 在真机上批量挖出 110 个 Android 漏洞、Windows 内核 200+ 漏洞的 token 经济学；GPT-5.6 用 20 分钟攻破作者四年没证出来的密码学方案；AI 攻击者与 AI 防守者已经开打，以及漏洞研究员还剩什么价值。"
 summary: "整理自安全研究员彭志亮在 OffbyOne 2026 的演讲《A Year of Hacking with LLMs》：完整复盘用 LLM 做安全研究的一年——2023 年把挖洞当分类问题而失败的七条教训；2025 年底 LLM + Agent 在 OPPO/HONOR/小米/三星真机上确认 110 个访问控制漏洞、单个 PoC 成本不到 1 美元；Diffract 让漏洞变体挖掘变成“烧 token 就出洞”的闭环；密码学方案被 GPT-5.6 二十分钟证伪；红队、DFIR 里 AI 攻防已经真实上演。文末谈研究员的乐趣与价值：NASA 的人肉计算员最终成了程序员，人才不会消失，只是被重新定义。"
 date: 2026-09-16 00:00:00 +0800
