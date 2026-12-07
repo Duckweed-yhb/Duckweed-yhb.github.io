@@ -37,16 +37,23 @@ colors:
 typography:
   # 以下为规格意图，实际字族以 assets/css/theme.css 的 --font-* 令牌为准。
   #
-  # 三套自托管字体（assets/fonts/，均 SIL OFL 1.1）：
-  #   Noto Serif SC 400 / 600  中文正文与标题，按全站用字子集化，各约 435 KB
+  # 四套自托管字体（assets/fonts/，均 SIL OFL 1.1）：
+  #   LXGW WenKai 400 / 500    中文正文与标题的**主用**字体。楷体骨架 + 笔锋，
+  #                            比宋体飘一点；按全站用字子集化，各约 455 KB
+  #   Noto Serif SC 400 / 600  中文**兜底**。文楷缺字时接住，比回落系统宋体好看；
+  #                            各约 435 KB，平时不下载
   #   JetBrains Mono 400 / 500 拉丁等宽，系列编号与栏目小字，各约 21 KB
   #   Playfair Display 400     拉丁展示衬线，只补 display 层的对比，19 KB
   #
   # 为什么自托管：--font-serif 早先首项就写着 "Noto Serif SC" 却没有字体文件，
   # Windows 上实际落到 SimSun 宋体，点阵感重、小字号发糊；sans 层落到雅黑，
-  # mono 层落到 Consolas。三套文件补齐后，Windows / macOS / 移动端字形一致。
-  # 中文子集只含当前用字，新增生僻字会回落本机宋体；需要补齐时跑
-  # `pwsh tools/build-fonts.ps1` 重新生成。
+  # mono 层落到 Consolas。字体文件补齐后，Windows / macOS / 移动端字形一致。
+  #
+  # 中文子集只含当前用字，新增生僻字先由思源宋体兜住；想让新字也进主字体，
+  # 跑 `pwsh tools/build-fonts.ps1` 重新生成。
+  #
+  # 选型记录：思源宋体一版曾被否（"太端正、不够飘逸"），
+  # 最终选楷体；得意黑 / 马善政毛笔一类只适合标题，长文正文不可读，未采用。
   display-hero:
     fontFamily: ["Playfair Display", "Noto Serif SC", "Songti SC", "SimSun", "serif"]
     fontSize: clamp(2.4rem, 1.5rem + 3.4vw, 3.6rem)

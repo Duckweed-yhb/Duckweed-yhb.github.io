@@ -19,6 +19,25 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* 自托管「中文楷体」：霞鹜文楷 Lite（LXGW WenKai Lite）。
+   思源宋体太端正，纸面有分量但没有笔锋；文楷的骨架还是印刷体，
+   起收笔带书写连带，长文读起来「飘」一点而不会散。
+   同样按全站用字子集化，Regular 454 KB / Medium 459 KB。 */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lxgw-wenkai-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/lxgw-wenkai-500.woff2") format("woff2");
+}
+
 /* 自托管「中文衬线」：思源宋体（Noto Serif SC），按全站实际用字子集化，
    每个字重约 430 KB，两个字重共 870 KB。此前 --font-serif 首项写着
    "Noto Serif SC" 却没有任何字体文件，Windows 上实际落到 SimSun 宋体，
@@ -127,7 +146,7 @@
   /* 字体：中文衬线走自托管的思源宋体，后接各平台系统宋体兜底。
      sans 把鸿蒙/小米/苹方提到雅黑之前，同是 Windows 也能被用户自装的
      HarmonyOS Sans、MiSans 接住。 */
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", serif;
+  --font-serif: "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", serif;
   --font-display: "Playfair Display", var(--font-serif);
   --font-kai: "STKaiti", "KaiTi", "Kaiti SC", "楷体", var(--font-serif);
   --font-sans: "HarmonyOS Sans SC", "MiSans", -apple-system, BlinkMacSystemFont,

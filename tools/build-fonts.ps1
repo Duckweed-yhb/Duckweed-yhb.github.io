@@ -1,21 +1,23 @@
 <#
 .SYNOPSIS
-  重新生成中文衬线字体子集（assets/fonts/noto-serif-sc-*.woff2）。
+  重新生成中文字体子集（assets/fonts/*.woff2）。
 
 .DESCRIPTION
-  站点正文用的是自托管的思源宋体子集，只包含「当前所有页面里出现过的字」，
-  两个字重合计约 870 KB。新增文章出现生僻字时会自动回落到本机宋体，
-  观感会有个别字不齐；想补回来就跑一次本脚本。
+  站点中文分两层，都是自托管子集，只打包「当前所有页面里出现过的字」：
+    主用  霞鹜文楷 Lite（LXGW WenKai）  正文与标题，楷体笔锋
+    兜底  思源宋体（Noto Serif SC）    文楷缺字时接住，比回落系统宋体好看
 
-  依赖：Windows PowerShell 7+、pyftsubset（pip install fonttools brotli）、
-        python。源字体首次运行会自动下载到 %TEMP%\fonts_src。
+  新增文章出现生僻字时，先会由思源宋体兜住，观感不会突然掉档次；
+  想让新字也进主字体，就跑一次本脚本。
+
+  依赖：PowerShell 7+、pyftsubset（pip install fonttools brotli）、python。
+        源字体首次运行会自动下载到 %TEMP%\fonts_src。
 
 .EXAMPLE
   pwsh tools/build-fonts.ps1
   pwsh tools/build-fonts.ps1 -SiteDir .preview-site
 #>
 param(
-  # 已构建好的站点目录；不给就先跑一次 jekyll build 到 .preview-site
   [string]$SiteDir = "",
   [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot)
 )
@@ -36,18 +38,7 @@ if (-not $SiteDir) {
 }
 if (-not (Test-Path $SiteDir)) { throw "找不到站点目录：$SiteDir" }
 
-# ---- 2. 源字体 ----
-$base = "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC"
-$weights = @(@{ name = "Regular"; num = "400" }, @{ name = "SemiBold"; num = "600" })
-foreach ($w in $weights) {
-  $otf = Join-Path $srcDir "NotoSerifSC-$($w.name).otf"
-  if (-not (Test-Path $otf)) {
-    Write-Host "下载 NotoSerifSC-$($w.name).otf ..." -ForegroundColor Cyan
-    Invoke-WebRequest -Uri "$base/NotoSerifSC-$($w.name).otf" -OutFile $otf -UseBasicParsing
-  }
-}
-
-# ---- 3. 收集字符集：所有页面正文里的字符 + ASCII + 常用标点 ----
+# ---- 2. 收集字符集：所有页面正文里的字符 + ASCII + 常用标点 ----
 $set = [System.Collections.Generic.HashSet[char]]::new()
 Get-ChildItem $SiteDir -Recurse -Filter *.html | ForEach-Object {
   $html = Get-Content $_.FullName -Raw -Encoding UTF8
@@ -71,16 +62,43 @@ foreach ($p in $extra) { [void]$set.Add([char]$p) }
 $charsFile = Join-Path $srcDir "chars.txt"
 $union = -join ($set | Sort-Object)
 [System.IO.File]::WriteAllText($charsFile, $union, (New-Object System.Text.UTF8Encoding($false)))
-Write-Host ("字符集：{0} 个字符（其中汉字约 {1} 个）" -f $set.Count, ($set | Where-Object { [int]$_ -ge 0x4E00 -and [int]$_ -le 0x9FFF }).Count)
+$hanCount = ($set | Where-Object { [int]$_ -ge 0x4E00 -and [int]$_ -le 0x9FFF }).Count
+Write-Host ("字符集：{0} 个字符（其中汉字 {1} 个）" -f $set.Count, $hanCount)
 
-# ---- 4. 子集化 ----
-foreach ($w in $weights) {
-  $otf = Join-Path $srcDir "NotoSerifSC-$($w.name).otf"
-  $out = Join-Path $fontsDir "noto-serif-sc-$($w.num).woff2"
-  & pyftsubset $otf "--output-file=$out" --flavor=woff2 "--text-file=$charsFile" `
-    "--layout-features=kern,liga,clig,calt,palt,halt,locl,ccmp,mark,mkmk" `
-    "--drop-tables+=DSIG" --no-hinting
-  $kb = [math]::Round((Get-Item $out).Length / 1024, 1)
-  Write-Host ("  noto-serif-sc-{0}.woff2  {1} KB" -f $w.num, $kb) -ForegroundColor Green
+# ---- 3. 字体清单 ----
+# 每项：源文件 URL、临时文件名、字重、输出名
+$families = @(
+  @{
+    name = "霞鹜文楷 Lite"
+    jobs = @(
+      @{ url = "https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiLite-Regular.ttf"; file = "LXGWWenKaiLite-Regular.ttf"; weight = "400"; out = "lxgw-wenkai-400.woff2" },
+      @{ url = "https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiLite-Medium.ttf"; file = "LXGWWenKaiLite-Medium.ttf"; weight = "500"; out = "lxgw-wenkai-500.woff2" }
+    )
+  },
+  @{
+    name = "思源宋体"
+    jobs = @(
+      @{ url = "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf"; file = "NotoSerifSC-Regular.otf"; weight = "400"; out = "noto-serif-sc-400.woff2" },
+      @{ url = "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf"; file = "NotoSerifSC-SemiBold.otf"; weight = "600"; out = "noto-serif-sc-600.woff2" }
+    )
+  }
+)
+
+# ---- 4. 下载、子集化 ----
+foreach ($fam in $families) {
+  Write-Host ("`n[{0}]" -f $fam.name) -ForegroundColor Cyan
+  foreach ($job in $fam.jobs) {
+    $src = Join-Path $srcDir $job.file
+    if (-not (Test-Path $src)) {
+      Write-Host ("  下载 {0} ..." -f $job.file)
+      Invoke-WebRequest -Uri $job.url -OutFile $src -UseBasicParsing
+    }
+    $outPath = Join-Path $fontsDir $job.out
+    & pyftsubset $src "--output-file=$outPath" --flavor=woff2 "--text-file=$charsFile" `
+      "--layout-features=kern,liga,clig,calt,palt,halt,locl,ccmp,mark,mkmk" `
+      "--drop-tables+=DSIG" --no-hinting
+    $kb = [math]::Round((Get-Item $outPath).Length / 1024, 1)
+    Write-Host ("  {0}  {1} KB" -f $job.out, $kb) -ForegroundColor Green
+  }
 }
-Write-Host "完成。构建站点确认字形后提交 assets/fonts/。" -ForegroundColor Green
+Write-Host "`n完成。构建站点确认字形后提交 assets/fonts/。" -ForegroundColor Green

@@ -128,8 +128,11 @@
 │   ├── fonts
 │   │   ├── jetbrains-mono-400.woff2
 │   │   ├── jetbrains-mono-500.woff2
+│   │   ├── lxgw-wenkai-400.woff2
+│   │   ├── lxgw-wenkai-500.woff2
 │   │   ├── noto-serif-sc-400.woff2
 │   │   ├── noto-serif-sc-600.woff2
+│   │   ├── OFL-LXGWWenKai.txt
 │   │   ├── OFL-NotoSerifSC.txt
 │   │   ├── OFL.txt
 │   │   └── playfair-display-latin-400.woff2
