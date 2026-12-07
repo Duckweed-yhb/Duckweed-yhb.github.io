@@ -1,0 +1,440 @@
+/* ==========================================================================
+   dual.css —— 双轨视觉
+   展示层（首页 / 归档 / 展览）= 幕：卡片、氛围、信息密度
+   阅读层（文章页）           = 刊：纸面、窄栏、字号分层
+   加载顺序：置于 bloom.css 之后，是视觉的最终仲裁层
+   ========================================================================== */
+
+/* ==========================================================================
+   一、幕：首页
+   ========================================================================== */
+
+/* 封面标题：整页唯一的视觉锚点 */
+.home-page > h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--text-strong) !important;
+  color: var(--text-strong) !important;
+  border-bottom: 0 !important;
+}
+
+/* 分区标题：小号字 + 通栏发丝线，像杂志栏目名 */
+.home-page > h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin: 54px 0 20px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.home-page > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---- 最新文章：目录行 → 卡片网格 ---- */
+.home-posts {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+.home-posts li {
+  display: flex;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.home-posts a.home-post-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px 16px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line-soft) !important;
+  border-radius: var(--radius-lg);
+  text-decoration: none !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.home-posts a.home-post-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow-md);
+}
+.home-post-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.home-post-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text-strong);
+}
+.home-post-topic,
+.home-post-date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.home-post-topic {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+.home-post-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.home-posts .home-post-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+/* ---- 主题 / 探索：同款卡片 ---- */
+.home-explore {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+.home-explore--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.home-explore li {
+  display: flex;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.home-explore a.home-explore-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px;
+  background: var(--paper-veil);
+  border: 1px solid var(--line-soft) !important;
+  border-radius: var(--radius-lg);
+  text-decoration: none !important;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.home-explore a.home-explore-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--line) !important;
+}
+.home-explore .explore-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.home-explore .explore-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.home-explore .explore-desc {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* 三个入口按钮：从胶囊收到方角，和纸面对齐 */
+.home-start a {
+  border-radius: var(--radius-editorial) !important;
+}
+
+/* ==========================================================================
+   二、刊：文章页
+   ========================================================================== */
+
+/* 星空只属于展示层，读文章时要静 */
+body.layout-post .starfield {
+  display: none !important;
+}
+
+/* 纸面收回阅读宽度：一条竖排文字流，而不是一块大画布 */
+body.layout-post {
+  --width-article: min(56rem, 92vw) !important;
+}
+
+/* 从玻璃卡片回到纸：无圆角、无阴影、无模糊、无顶线 */
+body.layout-post .post-container {
+  background: var(--paper) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-top: 8px;
+}
+body.layout-post .post-container::before {
+  display: none !important;
+}
+
+/* ---- 报头 ---- */
+body.layout-post .post-header {
+  margin: 0 0 34px;
+  padding: 0 0 26px;
+  border-bottom: 2px solid var(--text-strong);
+}
+
+body.layout-post .post-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+body.layout-post .post-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+body.layout-post .post-breadcrumb a:hover {
+  color: var(--text-strong);
+}
+body.layout-post .post-breadcrumb .sep {
+  opacity: 0.45;
+}
+body.layout-post .post-breadcrumb .crumb-current {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+body.layout-post .post-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  /* 压掉「渐变文字」，刊头要实色 */
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--text-strong) !important;
+  color: var(--text-strong) !important;
+}
+
+/* 署名行：小字、中点分隔、无图标、无胶囊 */
+body.layout-post .post-container .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-muted) !important;
+}
+body.layout-post .post-meta .meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-size: 0.8rem !important;
+  line-height: inherit;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+body.layout-post .post-meta .meta-item + .meta-item::before {
+  content: "·";
+  margin: 0 10px;
+  color: var(--line);
+}
+body.layout-post .post-meta a {
+  color: inherit !important;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+body.layout-post .post-tags-row {
+  display: flex;
+  justify-content: flex-start !important;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left !important;
+}
+body.layout-post .post-tags-row .post-tags {
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+body.layout-post .post-tags a {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted) !important;
+}
+body.layout-post .post-tags a + a::before {
+  content: " / ";
+  color: var(--line);
+}
+
+/* ---- 正文 ---- */
+body.layout-post .post-content {
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  letter-spacing: 0.005em;
+}
+body.layout-post .post-content > p {
+  margin: 0 0 1.4em;
+}
+
+/* 章节标题：短横线起头，建立阅读节奏 */
+body.layout-post .post-content h2 {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 2.6em 0 1em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line);
+}
+body.layout-post .post-content h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2em 0 0.7em;
+}
+
+/* 封面：刊里的配图，压高度、去圆角，不喧宾夺主 */
+body.layout-post .post-cover {
+  margin: 26px 0 0;
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+body.layout-post .post-cover img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 0 !important;
+}
+
+/* 引用块：刊物的引文栏 */
+body.layout-post .post-content blockquote {
+  margin: 1.8em 0;
+  padding: 0.2em 0 0.2em 1.4em;
+  border-left: 2px solid var(--text-strong);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+}
+
+/* ---- 文末区块：统一用发丝线切分 ---- */
+body.layout-post .post-nav {
+  margin-top: 3em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--line);
+}
+body.layout-post .post-series,
+body.layout-post .post-related,
+body.layout-post #giscus-container {
+  margin-top: 2.4em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--line-soft);
+}
+body.layout-post .post-series-label,
+body.layout-post .post-related-title {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   四、深色下卡片要浮在背景之上，而不是陷进去
+   ========================================================================== */
+html.force-dark .home-posts a.home-post-link,
+html.force-dark .home-explore a.home-explore-link {
+  background: rgba(255, 255, 255, 0.045);
+}
+html.force-light .home-posts a.home-post-link {
+  background: var(--paper-soft);
+}
+html.force-light .home-explore a.home-explore-link {
+  background: var(--paper-veil);
+}
+@media (prefers-color-scheme: dark) {
+  .home-posts a.home-post-link,
+  .home-explore a.home-explore-link {
+    background: rgba(255, 255, 255, 0.045);
+  }
+}
+
+/* ==========================================================================
+   三、窄屏
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .home-posts,
+  .home-explore {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .home-posts,
+  .home-explore,
+  .home-explore--pair {
+    grid-template-columns: 1fr !important;
+  }
+  body.layout-post .post-header {
+    border-bottom-width: 1px;
+  }
+}

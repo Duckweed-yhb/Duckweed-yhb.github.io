@@ -24,13 +24,12 @@ layout: default
       {% assign read_minutes = char_count | divided_by: 450 | plus: 1 %}
 
       <p class="post-meta">
-        <span class="meta-item">📅 {{ page.date | date: "%Y-%m-%d" }}</span>
-        <span class="meta-item">✍️ {{ page.author | default: site.author }}</span>
+        <span class="meta-item">{{ page.date | date: "%Y-%m-%d" }}</span>
         {%- if page.categories.size > 0 -%}
-          <span class="meta-item">🗂 <a href="{{ '/archive/' | relative_url }}#cat-{{ page.categories[0] | slugify }}">{{ page.categories[0] }}</a></span>
+          <span class="meta-item"><a href="{{ '/archive/' | relative_url }}#cat-{{ page.categories[0] | slugify }}">{{ page.categories[0] }}</a></span>
         {%- endif -%}
-        <span class="meta-item">⏱ 约 {{ read_minutes }} 分钟</span>
-        <span class="meta-item">🔖 约 {{ char_count }} 字</span>
+        <span class="meta-item">{{ char_count }} 字</span>
+        <span class="meta-item">约 {{ read_minutes }} 分钟</span>
       </p>
 
       {%- if page.tags.size > 0 -%}

@@ -29,9 +29,17 @@ render_with_liquid: true
     {% for post in site.posts limit:6 %}
       <li>
         <a class="home-post-link" href="{{ post.url | relative_url }}">
-          <span class="home-post-title">{{ post.title }}</span>
-          <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
-          <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+          {%- assign parts = post.title | split: "｜" -%}
+          {%- if parts.size > 1 -%}
+            <span class="home-post-kicker">{{ parts[0] }}</span>
+            <span class="home-post-title">{{ parts[1] }}</span>
+          {%- else -%}
+            <span class="home-post-title">{{ post.title }}</span>
+          {%- endif -%}
+          <span class="home-post-foot">
+            <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
+            <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+          </span>
         </a>
       </li>
     {% endfor %}
@@ -45,7 +53,7 @@ render_with_liquid: true
   </ul>
 
   <h2>探索本站</h2>
-  <ul class="home-explore">
+  <ul class="home-explore home-explore--pair">
     <li><a class="home-explore-link" href="{{ "/exhibition/" | relative_url }}"><span class="explore-title">展览</span><span class="explore-desc">我的项目、技能与书籍</span></a></li>
     <li><a class="home-explore-link" href="{{ "/about/" | relative_url }}"><span class="explore-title">关于我</span><span class="explore-desc">认识我，也认识星隅</span></a></li>
   </ul>
