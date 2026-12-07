@@ -1,0 +1,272 @@
+---
+layout: default
+title: 从零到 Agent 实习
+permalink: /intern/
+render_with_liquid: true
+---
+
+<div class="page-header-card">
+  <h1>从零到 Agent 实习</h1>
+  <p>2026 年 12 月到 2027 年 6 月，从写不出一个完整项目，到拿到一份 Agent 开发方向的实习。这里只记真实发生的：做了什么、卡在哪、改了什么。</p>
+</div>
+
+<style>
+  .intern-wrap { max-width: 880px; margin: 0 auto; }
+
+  /* 目标条 */
+  .intern-goal {
+    background: var(--paper-soft, rgba(255,255,255,0.74));
+    border-left: 3px solid var(--blue, #4a6fa5);
+    border-radius: 0 var(--radius, 14px) var(--radius, 14px) 0;
+    padding: 16px 20px;
+    margin: 28px 0 8px;
+    font-size: .95em;
+    color: var(--text, #39415c);
+    line-height: 1.85;
+  }
+  .intern-goal b { font-weight: 600; color: var(--text-strong, #1b2033); }
+  .intern-goal .meta {
+    display: block;
+    margin-top: 10px;
+    font-size: .86em;
+    color: var(--text-muted, #8b93aa);
+  }
+
+  /* 阶段 */
+  .intern-section-title {
+    font-size: 1.1em;
+    color: var(--text-strong, #1b2033);
+    margin: 40px 0 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line, rgba(74,111,165,.16));
+  }
+  .intern-stages { margin-top: 20px; }
+  .intern-stage {
+    position: relative;
+    padding: 0 0 26px 34px;
+    border-left: 2px solid var(--line-soft, rgba(74,111,165,.10));
+    margin-left: 10px;
+  }
+  .intern-stage:last-child { border-left-color: transparent; padding-bottom: 4px; }
+  .intern-stage .dot {
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper, rgba(255,255,255,0.90));
+    border: 2px solid var(--line, rgba(74,111,165,.16));
+  }
+  .intern-stage.now .dot { border-color: var(--blue, #4a6fa5); background: var(--blue, #4a6fa5); }
+  .intern-stage .no {
+    font-size: .74em;
+    letter-spacing: .16em;
+    color: var(--text-muted, #8b93aa);
+    font-variant-numeric: tabular-nums;
+  }
+  .intern-stage .hm {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 2px 0 6px;
+  }
+  .intern-stage .nm {
+    font-size: 1.02em;
+    font-weight: 600;
+    color: var(--text-strong, #1b2033);
+  }
+  .intern-stage .when {
+    font-size: .8em;
+    color: var(--text-muted, #8b93aa);
+    font-variant-numeric: tabular-nums;
+  }
+  .intern-stage .badge {
+    font-size: .72em;
+    padding: 1px 9px;
+    border-radius: var(--radius-pill, 999px);
+    border: 1px solid var(--line-soft, rgba(74,111,165,.10));
+    color: var(--text-muted, #8b93aa);
+  }
+  .intern-stage.now .badge {
+    color: var(--blue, #4a6fa5);
+    border-color: var(--blue, #4a6fa5);
+    background: rgba(74,111,165,.07);
+  }
+  .intern-stage ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: .92em;
+    color: var(--text, #39415c);
+    line-height: 1.9;
+  }
+  .intern-stage li b { color: var(--text-strong, #1b2033); font-weight: 600; }
+
+  /* 文章列表 */
+  .intern-postlist { list-style: none; padding: 0; margin: 18px 0 0; }
+  .intern-postlist li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line-soft, rgba(74,111,165,.10));
+  }
+  .intern-postlist li:last-child { border-bottom: none; }
+  .intern-postlist a {
+    flex: 1;
+    color: var(--text-strong, #1b2033);
+    text-decoration: none;
+    font-size: .97em;
+  }
+  .intern-postlist a:hover { color: var(--blue, #4a6fa5); text-decoration: underline; }
+  .intern-postlist time {
+    font-size: .8em;
+    color: var(--text-muted, #8b93aa);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .intern-empty {
+    margin-top: 16px;
+    padding: 18px 20px;
+    border: 1px dashed var(--line-soft, rgba(74,111,165,.10));
+    border-radius: var(--radius, 14px);
+    font-size: .92em;
+    color: var(--text-soft, #667089);
+  }
+  .intern-howto {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft, rgba(74,111,165,.10));
+    font-size: .86em;
+    color: var(--text-muted, #8b93aa);
+    line-height: 1.9;
+  }
+  .intern-howto code {
+    background: var(--paper-soft, rgba(255,255,255,0.74));
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .95em;
+  }
+
+  /* 窄屏 */
+  @media (max-width: 640px) {
+    .intern-goal { padding: 14px 16px; font-size: .9em; }
+    .intern-stage { padding-left: 24px; }
+    .intern-postlist li { flex-direction: column; gap: 2px; }
+    .intern-section-title { margin-top: 32px; }
+  }
+</style>
+
+<div class="intern-wrap">
+
+  <div class="intern-goal">
+    <b>目标</b>　2027 年春，投 Agent 开发 / Python / 后端（Java、Go）方向的实习。复学则深圳及通勤圈优先；不复学则郑州、洛阳优先，放宽到全国。没有住房补贴或包住的岗位不投。
+    <span class="meta">这是一份进行中的记录，不是计划书。计划在本地，这里只放已经发生的事。</span>
+  </div>
+
+  <h2 class="intern-section-title">五个阶段</h2>
+
+  <div class="intern-stages">
+
+    <div class="intern-stage now">
+      <span class="dot"></span>
+      <div class="no">STAGE 01</div>
+      <div class="hm">
+        <span class="nm">交付一个能跑的项目</span>
+        <span class="when">12/07 – 12/19</span>
+        <span class="badge">进行中</span>
+      </div>
+      <ul>
+        <li>项目二：一条命令跑出带 <b>file:line</b> 引用的 wiki</li>
+        <li>硬节点：<b>12/12</b> 检索与测试跑通 · <b>12/19</b> 交付并录演示</li>
+        <li>标准：干净目录 clone 下来能复现，而不只是本机能跑</li>
+      </ul>
+    </div>
+
+    <div class="intern-stage">
+      <span class="dot"></span>
+      <div class="no">STAGE 02</div>
+      <div class="hm">
+        <span class="nm">补工程能力</span>
+        <span class="when">12/20 – 02/28</span>
+        <span class="badge">未开始</span>
+      </div>
+      <ul>
+        <li>异步、FastAPI、SQL、Docker，一周一个，周末验收</li>
+        <li>RAG 最小实现：分词、检索、重排，配 10 条固定 eval 用例</li>
+        <li>Hot 100 从 14 题推到 <b>60+</b>，各高频题型都要覆盖</li>
+        <li>八股三层：Python 核心 → 通用后端 → 后端语言专项（选 Go）</li>
+      </ul>
+    </div>
+
+    <div class="intern-stage">
+      <span class="dot"></span>
+      <div class="no">STAGE 03</div>
+      <div class="hm">
+        <span class="nm">试投，拿反馈</span>
+        <span class="when">01/11 – 01/31</span>
+        <span class="badge">未开始</span>
+      </div>
+      <ul>
+        <li>投 10–20 家，目标是<b>反馈</b>不是 offer</li>
+        <li>记清三个数：投了多少、约面多少、挂在哪一步</li>
+        <li>前两场大概率挂，这是计划内的成本</li>
+      </ul>
+    </div>
+
+    <div class="intern-stage">
+      <span class="dot"></span>
+      <div class="no">STAGE 04</div>
+      <div class="hm">
+        <span class="nm">正式投递与面试</span>
+        <span class="when">03 – 06 月</span>
+        <span class="badge">未开始</span>
+      </div>
+      <ul>
+        <li>复学报到后投递全面铺开，按住房补贴和通勤先筛一遍</li>
+        <li>能不看稿讲清项目，被追问能答到函数级</li>
+        <li>每场面完写一条：这次挂在哪，下一场改什么</li>
+      </ul>
+    </div>
+
+    <div class="intern-stage">
+      <span class="dot"></span>
+      <div class="no">STAGE 05</div>
+      <div class="hm">
+        <span class="nm">边实习边重修</span>
+        <span class="when">03 – 06 月 · 与上一阶段并行</span>
+        <span class="badge">未开始</span>
+      </div>
+      <ul>
+        <li>10 门重修压在同一学期，6 月中集中考试</li>
+        <li>底线是全部及格，考前两周请假冲刺</li>
+        <li>实习优先，但课不能挂</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h2 class="intern-section-title">这一路的记录</h2>
+
+  {% assign road_posts = site.posts | where: "series", "intern" | sort: "date" %}
+  {% if road_posts.size > 0 %}
+  <ol class="intern-postlist">
+    {% for p in road_posts %}
+    <li>
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      <time>{{ p.date | date: "%Y-%m-%d" }}</time>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="intern-empty">
+    还没有记录。第一篇会从项目二交付那天开始写——写这 13 天里真正卡住的地方，以及最后是怎么过去的。
+  </p>
+  {% endif %}
+
+  <div class="intern-howto">
+    往这里加一篇：在文章 front matter 里写 <code>series: intern</code> 即可，列表按日期正序自动排列，文章底部也会显示同系列的其他篇。
+  </div>
+
+</div>
