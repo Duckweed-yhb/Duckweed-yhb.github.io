@@ -104,6 +104,50 @@ render_with_liquid: true
   }
   .intern-stage li b { color: var(--text-strong, #1b2033); font-weight: 600; }
 
+  /* 面试问题 */
+  .intern-q {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--paper-soft, rgba(255,255,255,0.74));
+    border: 1px solid var(--line-soft, rgba(74,111,165,.10));
+    border-radius: var(--radius, 14px);
+    font-size: .92em;
+    line-height: 1.9;
+  }
+  .intern-q .lbl {
+    margin: 0 0 6px;
+    font-size: .82em;
+    letter-spacing: .04em;
+    color: var(--text-muted, #8b93aa);
+  }
+  .intern-q ul { margin: 0; padding-left: 18px; color: var(--text, #39415c); }
+  .intern-q .hint {
+    margin: 8px 0 0;
+    font-size: .88em;
+    color: var(--text-soft, #667089);
+  }
+
+  /* 自查 */
+  .intern-check {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--blue, #4a6fa5);
+    background: var(--paper-soft, rgba(255,255,255,0.74));
+    border-radius: 0 var(--radius, 14px) var(--radius, 14px) 0;
+    font-size: .92em;
+    color: var(--text, #39415c);
+    line-height: 1.9;
+  }
+  .intern-check p { margin: 0 0 10px; }
+  .intern-check dl {
+    display: grid;
+    grid-template-columns: 5.4em 1fr;
+    gap: 6px 14px;
+    margin: 0;
+  }
+  .intern-check dt { color: var(--text-muted, #8b93aa); font-size: .9em; }
+  .intern-check dd { margin: 0; }
+
   /* 文章列表 */
   .intern-postlist { list-style: none; padding: 0; margin: 18px 0 0; }
   .intern-postlist li {
@@ -182,8 +226,9 @@ render_with_liquid: true
       <ul>
         <li>语法、数据结构、函数、类，从 C 的写法转到 Python 的写法</li>
         <li>文件读写、异常处理、虚拟环境与装包</li>
-        <li>每天写一个能跑的小脚本，跑通再往下</li>
+        <li>每天写一个能跑的小脚本，跑通再往下，别停在看课</li>
         <li>结束标准：不看教程能写出几十行、自己会调试的脚本</li>
+        <li>留下：20 个能跑的小脚本，一份 C 到 Python 的语法对照笔记</li>
       </ul>
     </div>
 
@@ -199,6 +244,7 @@ render_with_liquid: true
         <li>项目二：一条命令跑出带 <b>file:line</b> 引用的 wiki</li>
         <li>硬节点：<b>Day 26</b> 检索与测试跑通 · <b>Day 33</b> 交付并录演示</li>
         <li>标准：干净目录 clone 下来能复现，而不只是本机能跑</li>
+        <li>留下：仓库、README（怎么装、怎么跑、怎么验证）、一段演示录屏</li>
       </ul>
     </div>
 
@@ -211,10 +257,11 @@ render_with_liquid: true
         <span class="badge">未开始</span>
       </div>
       <ul>
-        <li>异步、FastAPI、SQL、Docker，一周一个，周末验收</li>
+        <li>异步、FastAPI、SQL、Docker、Redis，一周一个，周末验收</li>
         <li>RAG 最小实现：分词、检索、重排，配 10 条固定 eval 用例</li>
-        <li>Hot 100 从 14 题推到 <b>60+</b>，各高频题型都要覆盖</li>
-        <li>八股三层：Python 核心 → 通用后端 → 后端语言专项（选 Go）</li>
+        <li>Hot 100 推到 <b>60+</b>：双指针、滑窗、二分、DP、图论、回溯、链表、二叉树</li>
+        <li><b>工程问题比八股重要</b>：异常处理、权限边界、结果验证、失败恢复，每项要能说出自己怎么做的</li>
+        <li>留下：第一版简历（写清做了什么、解决什么问题、结果如何），以及每个能力一条可验证的证据</li>
       </ul>
     </div>
 
@@ -227,8 +274,9 @@ render_with_liquid: true
         <span class="badge">未开始</span>
       </div>
       <ul>
-        <li>投 10–20 家，目标是<b>反馈</b>不是 offer</li>
-        <li>记清三个数：投了多少、约面多少、挂在哪一步</li>
+        <li>量级按百算：沟通几百次、约到几场面试是常态，不是投十家就该有回音</li>
+        <li>目标是<b>反馈</b>不是 offer，记清三个数：投了多少、约面多少、挂在哪一步</li>
+        <li>投近百份仍没回应就改简历，别拿同一版硬投</li>
         <li>前两场大概率挂，这是计划内的成本</li>
       </ul>
     </div>
@@ -242,12 +290,54 @@ render_with_liquid: true
         <span class="badge">未开始</span>
       </div>
       <ul>
-        <li>投递全面铺开</li>
-        <li>能不看稿讲清项目，被追问能答到函数级</li>
+        <li>投递全面铺开，大小厂先别卡死，方向和内容合适就去</li>
+        <li>能不看稿讲清项目：先给结论，再说背景和处理过程，追问时展开到函数级</li>
         <li>每场面完写一条：这次挂在哪，下一场改什么</li>
+        <li>每场都沉淀进这个专题——题目、当时怎么答的、事后想到的更好的答法</li>
       </ul>
     </div>
 
+  </div>
+
+  <h2 class="intern-section-title">面试实际在问什么</h2>
+
+  <div class="intern-q">
+    <p class="lbl">工程落地 · 占大头</p>
+    <ul>
+      <li>什么情况下会触发 Agent 自进化？</li>
+      <li>Agent 要改文件时，具体怎么处理？</li>
+      <li>项目里遇到的最大问题是什么，最后怎么解决的？</li>
+    </ul>
+    <p class="hint">没有标准答案，考的是真跑过没有：异常怎么兜、权限边界在哪、结果怎么验证、挂了怎么恢复。</p>
+  </div>
+
+  <div class="intern-q">
+    <p class="lbl">项目细节</p>
+    <ul>
+      <li>这块为什么这么写，换个写法行不行</li>
+      <li>vibe 出来的部分，能不能顺着流程讲清楚</li>
+    </ul>
+  </div>
+
+  <div class="intern-q">
+    <p class="lbl">八股 · 比想象中少</p>
+    <ul>
+      <li>Python 核心：可变对象、生成器、GIL、异步</li>
+      <li>通用后端：索引、事务、缓存、并发</li>
+    </ul>
+    <p class="hint">中小厂尤其少。先把项目讲到能被追问三层，再回头补八股。</p>
+  </div>
+
+  <h2 class="intern-section-title">一面镜子</h2>
+
+  <div class="intern-check">
+    <p>每两周拿这四个问题问自己一遍，答不出来的那个就是下一轮要补的。</p>
+    <dl>
+      <dt>目标任务</dt><dd>现在能独立做完哪一件事</dd>
+      <dt>已有证据</dt><dd>别人凭什么相信这件事我做过</dd>
+      <dt>最大缺口</dt><dd>卡在哪一步，缺的是知识还是练手</dd>
+      <dt>下次交付</dt><dd>下一个能被检查的产物是什么</dd>
+    </dl>
   </div>
 
   <h2 class="intern-section-title">这一路的记录</h2>
