@@ -126,12 +126,12 @@
 │   │   ├── theme-light.css
 │   │   └── theme.css
 │   ├── fonts
-│   │   ├── OFL.txt
-│   │   ├── OFL-NotoSerifSC.txt
 │   │   ├── jetbrains-mono-400.woff2
 │   │   ├── jetbrains-mono-500.woff2
 │   │   ├── noto-serif-sc-400.woff2
 │   │   ├── noto-serif-sc-600.woff2
+│   │   ├── OFL-NotoSerifSC.txt
+│   │   ├── OFL.txt
 │   │   └── playfair-display-latin-400.woff2
 │   ├── images
 │   │   ├── 2026-03-30-1.png
@@ -181,6 +181,8 @@
 │   └── generate_readme.py
 ├── templates
 │   └── README.template.md
+├── tools
+│   └── build-fonts.ps1
 ├── .gitignore
 ├── 404.html
 ├── _config.yml
@@ -200,7 +202,7 @@
 ```
 
 ---
-> 最后更新：2026-12-07 09:33:51 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-07 10:02:23 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
