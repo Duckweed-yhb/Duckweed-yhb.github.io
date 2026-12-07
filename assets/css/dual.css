@@ -9,14 +9,19 @@
    一、幕：首页
    ========================================================================== */
 
-/* 封面标题：整页唯一的视觉锚点 */
+/* ---- 报头：一个名字、一行定位、一句话 ---- */
+.home-hero {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
 .home-page > h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
   font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
-  margin: 0 0 20px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
@@ -24,9 +29,28 @@
   color: var(--text-strong) !important;
   border-bottom: 0 !important;
 }
+.home-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+}
+.home-lead {
+  max-width: 34em;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text);
+}
+
+/* 区块间距 */
+.home-section {
+  margin-top: 58px;
+}
 
 /* 分区标题：小号字 + 通栏发丝线，像杂志栏目名 */
-.home-page > h2 {
+.home-page h2 {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -35,11 +59,11 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--text-muted);
-  margin: 54px 0 20px;
+  margin: 0 0 20px;
   padding-bottom: 0;
   border-bottom: 0;
 }
-.home-page > h2::after {
+.home-page h2::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -119,66 +143,46 @@
   font-size: 0.7rem;
 }
 
-/* ---- 主题 / 探索：同款卡片 ---- */
-.home-explore {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px !important;
-  margin: 0 !important;
-  padding: 0;
-  list-style: none;
-  align-items: stretch;
-}
-.home-explore--pair {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-.home-explore li {
+/* ---- 按主题：一行轻链接，不再占卡片 ---- */
+.home-topics {
   display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none !important;
+}
+.home-topics li {
+  display: block;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
+  list-style: none !important;
 }
-.home-explore a.home-explore-link {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  height: 100%;
-  padding: 16px 18px;
-  background: var(--paper-veil);
-  border: 1px solid var(--line-soft) !important;
-  border-radius: var(--radius-lg);
-  text-decoration: none !important;
-  transition: transform 0.22s ease, border-color 0.22s ease;
+.home-topics li::before,
+.home-topics li::marker {
+  content: none !important;
+  display: none !important;
 }
-.home-explore a.home-explore-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--line) !important;
-}
-.home-explore .explore-title {
-  display: flex;
+.home-page .home-topics li a {
+  display: inline-flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-strong);
+  gap: 5px;
+  font-size: 0.92rem;
+  color: var(--text) !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  padding: 0 !important;
+  transition: color 0.2s ease;
 }
-.home-explore .explore-count {
+.home-page .home-topics li a:hover {
+  color: var(--text-strong) !important;
+}
+.home-topics span {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
+  font-size: 0.68rem;
   color: var(--text-muted);
-}
-.home-explore .explore-desc {
-  font-size: 0.8rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-/* 三个入口按钮：从胶囊收到方角，和纸面对齐 */
-.home-start a {
-  border-radius: var(--radius-editorial) !important;
+  transition: color 0.2s ease;
 }
 
 /* ==========================================================================
@@ -402,19 +406,14 @@ body.layout-post .post-related-title {
 /* ==========================================================================
    四、深色下卡片要浮在背景之上，而不是陷进去
    ========================================================================== */
-html.force-dark .home-posts a.home-post-link,
-html.force-dark .home-explore a.home-explore-link {
+html.force-dark .home-posts a.home-post-link {
   background: rgba(255, 255, 255, 0.045);
 }
 html.force-light .home-posts a.home-post-link {
   background: var(--paper-soft);
 }
-html.force-light .home-explore a.home-explore-link {
-  background: var(--paper-veil);
-}
 @media (prefers-color-scheme: dark) {
-  .home-posts a.home-post-link,
-  .home-explore a.home-explore-link {
+  .home-posts a.home-post-link {
     background: rgba(255, 255, 255, 0.045);
   }
 }
@@ -423,15 +422,12 @@ html.force-light .home-explore a.home-explore-link {
    三、窄屏
    ========================================================================== */
 @media (max-width: 1100px) {
-  .home-posts,
-  .home-explore {
+  .home-posts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 640px) {
-  .home-posts,
-  .home-explore,
-  .home-explore--pair {
+  .home-posts {
     grid-template-columns: 1fr !important;
   }
   body.layout-post .post-header {

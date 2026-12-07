@@ -370,15 +370,13 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
   悬停上浮 4px 且边框转品牌蓝，圆角 `{rounded.editorial}`。
 
 ### 首页（`body.layout-home`）
-- **封面标题** — `.page-card > h1` 用 `display-hero`，下方一道发丝线。
-- **导语** — `.community-intro` 与 `.page-header-card > p` 用 `body-lg`(19px)，颜色 `{colors.text-soft}`。
-- **最新文章** — `.home-posts` 是 WIRED 的 `story-row` 目录行：无卡片、无阴影、
-  发丝线分隔、悬停时底边转品牌蓝并向右移 8px。这是全站最接近 WIRED 原意的一处。
-- **探索本站** — `.home-explore` 入口卡片，`{rounded.editorial}` 方角，悬停边框转品牌蓝、底色转透明。
-- **诗词组件** — 首页「星海拾句」是独立的 `.starsea`（`assets/css/starsea.css`），带月亮、海面与诗句轮换；
-  `.verse-banner` 只用于英文首页与页脚的 `.footer-verse`。两者共用 `--grad-verse`，
-  浅色下压暗到 `#244b7d → #43398f → #5f47a8`，并保留 `color: var(--text-strong)` 兜底与
-  `@supports not (background-clip: text)` 的实色退路。
+- **报头** — `.home-hero`：`h1` 用实色衬线 `display-hero`，下接 `.home-kicker`（等宽小字，字距 0.14em）与 `.home-lead`（34em 行宽）。
+- **最新文章** — `.home-posts`：三列卡片；卡内自上而下为 `home-post-kicker`（系列编号）→
+  `home-post-title` → `home-post-foot`（分类 / 日期）。同一行卡片等高。
+- **按主题** — `.home-topics`：单层 flex 换行文本链，条目为「分类名 + 篇数」，无卡片、无项目符号、无下划线。
+- **诗词组件** — 首页「星海拾句」已在 2026-12 的重构中移除，`starsea.css` 一并删除；
+  `.footer-verse` 仍用于页脚诗句，保留 `--grad-verse`、实色兜底与
+  `@supports not (background-clip: text)` 的退路。
 
 ## Do's and Don'ts
 
@@ -537,7 +535,7 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
   本机无法 `bundle install` 的 `github-pages 231` 仍由 CI 承担。
 - **同步文档**：`README.md` 由修正后的 `scripts/generate_readme.py` 重新生成（目录树与 60 篇文章一致，
   并补回此前被点号过滤掉的 `.github/` 与 `.gitignore`）；
-  `repo-guide.md` 按实际目录重写（补 `bloom.css` / `starsea.css` / `ai-dictionary.html` / `network.html` /
+  `repo-guide.md` 按实际目录重写（补 `bloom.css` / `starsea.css`（该文件已于 2026-12 首页重构时删除） / `ai-dictionary.html` / `network.html` /
   `campus-guide.html` / `assets/fonts` / `scripts` 三个脚本，删除 `search.html` 条目）。
 - **规范文本**：`DESIGN.md` front matter 的 `fontFamily` 改为合法 YAML 数组（原文是逗号分隔裸值，无法被解析）；
   令牌表补 `--warn` / `--error` / `--grad-code` / `--grad-verse` / `--tag-accent` / `--on-brand` / `--font-display`，

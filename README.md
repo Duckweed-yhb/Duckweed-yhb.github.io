@@ -117,12 +117,12 @@
 ├── assets
 │   ├── css
 │   │   ├── bloom.css
+│   │   ├── dual.css
 │   │   ├── editorial.css
 │   │   ├── layout.css
 │   │   ├── main.css
 │   │   ├── sidebar.css
 │   │   ├── star-intro.css
-│   │   ├── starsea.css
 │   │   ├── theme-light.css
 │   │   └── theme.css
 │   ├── fonts

@@ -6,130 +6,50 @@ render_with_liquid: true
 ---
 
 <!-- 首页专属：「星海」入场动画（一次访问只播一次，尊重「减少动态效果」偏好） -->
-<!-- 注意：页面内容先于布局渲染，布局里 assign 的 asset_v 在这里取不到，所以直接用表达式 -->
 <link rel="stylesheet" href="{{ '/assets/css/star-intro.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<link rel="stylesheet" href="{{ '/assets/css/starsea.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script src="{{ '/assets/js/star-intro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <div class="page-card home-page">
-  <h1>你好，我是 Duckweed</h1>
-  <p class="community-intro">这里是我的个人博客。写我现在在做什么、以后想做什么，还有一直在读的书。我还发起了一个叫「星隅共学社」的小社群，一群大学生在里面分享读过的书、技术前沿，还有就业和考研的消息。想加入请见 <a href="{{ '/about/' | relative_url }}">关于</a> 页。</p>
 
-  <nav class="home-start" aria-label="开始探索">
-    <a href="#latest-posts">阅读最新文章</a>
-    <a href="{{ '/archive/' | relative_url }}">按主题找文章</a>
-    <a href="{{ '/exhibition/' | relative_url }}">看看我的项目</a>
-  </nav>
+  <header class="home-hero">
+    <h1>Duckweed</h1>
+    <p class="home-kicker">编程 · 电气工程 · 读书笔记</p>
+    <p class="home-lead">写正在做的事，和读过的书。也维护一个叫「星隅共学社」的小社群，一群大学生在那里交换书单和技术笔记。</p>
+  </header>
 
-  <div class="home-section-head" id="latest-posts">
-    <h2>最新文章</h2>
-    <a href="{{ '/archive/' | relative_url }}">全部文章 →</a>
-  </div>
-  <ul class="home-posts">
-    {% for post in site.posts limit:6 %}
-      <li>
-        <a class="home-post-link" href="{{ post.url | relative_url }}">
-          {%- assign parts = post.title | split: "｜" -%}
-          {%- if parts.size > 1 -%}
-            <span class="home-post-kicker">{{ parts[0] }}</span>
-            <span class="home-post-title">{{ parts[1] }}</span>
-          {%- else -%}
-            <span class="home-post-title">{{ post.title }}</span>
-          {%- endif -%}
-          <span class="home-post-foot">
-            <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
-            <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          </span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-
-  <h2>按主题阅读</h2>
-  <ul class="home-explore">
-    {% for topic in site.data.topics %}
-    <li><a class="home-explore-link" href="{{ "/archive/" | relative_url }}?cat={{ topic.name | uri_escape }}"><span class="explore-title">{{ topic.name }}<span class="explore-count">{{ site.categories[topic.name] | size }} 篇</span></span><span class="explore-desc">{{ topic.desc }}</span></a></li>
-    {% endfor %}
-  </ul>
-
-  <h2>探索本站</h2>
-  <ul class="home-explore home-explore--pair">
-    <li><a class="home-explore-link" href="{{ "/exhibition/" | relative_url }}"><span class="explore-title">展览</span><span class="explore-desc">我的项目、技能与书籍</span></a></li>
-    <li><a class="home-explore-link" href="{{ "/about/" | relative_url }}"><span class="explore-title">关于我</span><span class="explore-desc">认识我，也认识星隅</span></a></li>
-  </ul>
-
-  <h2>星海拾句</h2>
-  <!-- 星海浮萍 · 诗词场景：两阕可切换（星河 / 浮萍），按钮切换，键盘可用 -->
-  <div class="starsea" id="starsea" data-verse="1">
-    <!-- 场景层：装饰，不读屏 -->
-    <div class="starsea-scene" aria-hidden="true">
-      <span class="starsea-moon"></span>
-      <span class="starsea-star star-a"></span>
-      <span class="starsea-star star-b"></span>
-      <span class="starsea-star star-c"></span>
-      <span class="starsea-star star-d"></span>
-      <span class="starsea-star star-e"></span>
-      <div class="starsea-water">
-        <span class="starsea-glow"></span>
-        <svg class="starsea-boat" viewBox="0 0 140 70" aria-hidden="true">
-          <path d="M18 50 C40 62 100 62 122 50 L108 56 C82 62 58 62 32 56 Z" fill="#0f2a4d"/>
-          <path d="M70 10 L70 44" stroke="#0f2a4d" stroke-width="2.5"/>
-          <path d="M70 12 C52 16 44 26 46 34 C60 34 68 26 70 20 Z" fill="#dbe7ff" opacity="0.92"/>
-        </svg>
-        <span class="starsea-duckweed w1"></span>
-        <span class="starsea-duckweed w2"></span>
-        <span class="starsea-duckweed w3"></span>
-      </div>
-      <!-- 剑气长城：仅「浮萍」一阕浮现（星海尽头） -->
-      <span class="starsea-horizon"></span>
-      <svg class="starsea-wall" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#2f527f"
-          d="M0 120 L50 120 L50 96 L80 96 L80 120 L150 120 L150 70 L185 70 L185 120 L270 120 L270 100 L300 100 L300 120 L380 120 L380 86 L415 86 L415 120 L500 120 L500 102 L530 102 L530 120 L610 120 L610 78 L645 78 L645 120 L730 120 L730 98 L765 98 L765 120 L850 120 L850 88 L885 88 L885 120 L970 120 L970 104 L1000 104 L1000 120 L1080 120 L1080 74 L1115 74 L1115 120 L1200 120 L1200 160 L0 160 Z"/>
-      </svg>
-      <span class="starsea-sword sword-a"></span>
-      <span class="starsea-sword sword-b"></span>
-      <span class="starsea-sword sword-c"></span>
+  <section class="home-section">
+    <div class="home-section-head" id="latest-posts">
+      <h2>最新文章</h2>
+      <a href="{{ '/archive/' | relative_url }}">全部 {{ site.posts.size }} 篇 →</a>
     </div>
+    <ul class="home-posts">
+      {% for post in site.posts limit:6 %}
+        <li>
+          <a class="home-post-link" href="{{ post.url | relative_url }}">
+            {%- assign parts = post.title | split: "｜" -%}
+            {%- if parts.size > 1 -%}
+              <span class="home-post-kicker">{{ parts[0] }}</span>
+              <span class="home-post-title">{{ parts[1] }}</span>
+            {%- else -%}
+              <span class="home-post-title">{{ post.title }}</span>
+            {%- endif -%}
+            <span class="home-post-foot">
+              <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
+              <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 
-    <!-- 诗词层：两阕 -->
-    <div class="starsea-verses">
-      <p class="starsea-verse is-active" data-verse="1">
-        <span class="starsea-line">醉后不知天在水，满船清梦压星河。</span>
-        <span class="starsea-src">—— 元 · 唐珙《题龙阳县青草湖》</span>
-      </p>
-      <p class="starsea-verse" data-verse="2">
-        <span class="starsea-line">萍之草无根而浮，于水中飘零而不沉溺。<br>万年刑徒剑修，如浮萍飘零天地间，死而无坟，唯有剑气长存。</span>
-        <span class="starsea-src">—— 浮萍 · 星隅</span>
-      </p>
-    </div>
-
-    <!-- 切换芯片 -->
-    <div class="starsea-nav" role="group" aria-label="切换诗词">
-      <button type="button" class="starsea-chip is-active" data-verse="1" aria-pressed="true">星河</button>
-      <button type="button" class="starsea-chip" data-verse="2" aria-pressed="false">浮萍</button>
-    </div>
-  </div>
-  <script>
-    (function() {
-      var box = document.getElementById('starsea');
-      if (!box) return;
-      var chips = box.querySelectorAll('.starsea-chip');
-      var verses = box.querySelectorAll('.starsea-verse');
-      function show(n) {
-        box.setAttribute('data-verse', n);
-        chips.forEach(function(c) {
-          var on = c.getAttribute('data-verse') === n;
-          c.classList.toggle('is-active', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        verses.forEach(function(v) {
-          v.classList.toggle('is-active', v.getAttribute('data-verse') === n);
-        });
-      }
-      chips.forEach(function(c) {
-        c.addEventListener('click', function() { show(c.getAttribute('data-verse')); });
-      });
-    })();
-  </script>
+  <section class="home-section">
+    <h2>按主题</h2>
+    <ul class="home-topics">
+      {% for topic in site.data.topics %}
+        <li><a href="{{ '/archive/' | relative_url }}?cat={{ topic.name | uri_escape }}">{{ topic.name }}<span>{{ site.categories[topic.name] | size }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
 
 </div>

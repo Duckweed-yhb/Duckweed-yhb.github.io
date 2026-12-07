@@ -41,12 +41,12 @@ render_with_liquid: true
 ├── assets/
 │   ├── css/
 │   │   ├── bloom.css
+│   │   ├── dual.css
 │   │   ├── editorial.css
 │   │   ├── layout.css
 │   │   ├── main.css
 │   │   ├── sidebar.css
 │   │   ├── star-intro.css
-│   │   ├── starsea.css
 │   │   ├── theme-light.css
 │   │   └── theme.css
 │   ├── fonts/
@@ -144,9 +144,10 @@ render_with_liquid: true
 | `main.css` | 基础 | 全站字体与排版、文章卡、代码块盒模型、标签与归档组件、页脚、响应式 |
 | `sidebar.css` | 组件 | 侧边栏布局、搜索框与结果、明暗与色板按钮 |
 | `editorial.css` | 编辑层 | 报刊式排版：标题阶梯、内链墨蓝、发丝线、方角几何、`.page-card` / `.page-header-card` 容器 |
-| `starsea.css` | 首页组件 | 首页「星海拾句」诗词横幅 `.starsea` |
+| `starsea.css` | 首页组件 | 已删除：首页「星海拾句」在重构中移除 |
 | `star-intro.css` | 首页组件 | 首屏「星海」入场动画 |
 | `bloom.css` | 色板覆盖 | 十套 Bloom 色板（`html[data-palette]`），对令牌与组件做局部覆盖 |
+| `dual.css` | 双轨层 | 最后一层：展示页走「幕」（首页卡片 / 报头 / 主题链），文章页走「刊」（纸面 / 报头 / 窄栏正文） |
 
 
 颜色只走令牌。改样式前先读 `DESIGN.md`：编辑层写进 `editorial.css`，氛围层写进 `theme.css`，页面里不要再写 `:root`、不要内联公共容器样式。深色有三条路径（系统 `@media`、`html.force-dark`、`html.force-light`），新增令牌三处都要补齐。
