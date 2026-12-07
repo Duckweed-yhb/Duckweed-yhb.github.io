@@ -9,8 +9,8 @@
   'use strict';
 
   var KEY = 'star-intro-shown';
-  var DURATION = 2600;   // 主体动画时长（毫秒）
-  var EXIT = 900;        // 退场时长
+  var DURATION = 1600;   // 主体动画时长（毫秒）
+  var EXIT = 650;        // 退场时长
 
   function reduceMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

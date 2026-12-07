@@ -23,7 +23,7 @@ body.star-intro-open {
     radial-gradient(900px 560px at 84% 12%, rgba(74, 111, 165, 0.34), transparent 64%),
     radial-gradient(1400px 760px at 50% 108%, rgba(91, 147, 208, 0.30), transparent 72%),
     linear-gradient(180deg, #04060e 0%, #070b1c 18%, #0c1233 40%, #141c4a 60%, #1d2b63 78%, #2a468f 100%);
-  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s ease;
+  transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.65s ease;
 }
 
 .star-intro.is-leaving {

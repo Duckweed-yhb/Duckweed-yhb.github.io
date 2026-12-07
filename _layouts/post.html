@@ -42,10 +42,11 @@ layout: default
       </p>
       {%- endif -%}
 
-      <!-- 封面图 -->
-      {% if page.image %}
+      <!-- 封面图：只有 front matter 显式写了 cover 才显示。
+           image 字段留给 jekyll-seo-tag 做分享卡片，不再塞进正文。 -->
+      {% if page.cover %}
         <div class="post-cover">
-          <img src="{{ page.image | relative_url }}"
+          <img src="{{ page.cover | relative_url }}"
                alt="{{ page.title }}封面">
         </div>
       {% endif %}
