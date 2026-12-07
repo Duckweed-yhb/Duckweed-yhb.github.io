@@ -36,6 +36,9 @@
 <!-- 性能优化：预连接第三方资源（MathJax 走 jsdelivr） -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
+<!-- 中文衬线预加载：正文主力字重，避免先闪宋体再替换。600 走 swap 不预载 -->
+<link rel="preload" href="{{ '/assets/fonts/noto-serif-sc-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
 <!-- 原有核心SEO功能 -->
 {%- seo -%}
 

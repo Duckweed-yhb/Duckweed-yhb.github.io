@@ -249,12 +249,16 @@ body.layout-post .post-breadcrumb .crumb-current {
   opacity: 0.7;
 }
 
-body.layout-post .post-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1.26;
+/* 标题：main.css 的 .post-container .post-title 用 2.2em 定过一个相对字号，
+   editorial.css 又给过 display 字族，两者叠加后标题会大到 19 字折两行。
+   这里用 !important 收到固定字号，长标题在 707px 栏里能一行放下。 */
+body.layout-post .post-container .post-title {
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.6rem, 2.6vw, 2rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
   letter-spacing: -0.01em;
+  max-width: 100% !important;
   margin: 0 0 18px;
   /* 压掉「渐变文字」，刊头要实色 */
   background: none !important;
@@ -333,7 +337,7 @@ body.layout-post .post-tags a + a::before {
 /* ---- 正文 ---- */
 body.layout-post .post-content {
   font-size: 1.0625rem;
-  line-height: 1.95;
+  line-height: 1.88;
   letter-spacing: 0.005em;
 }
 body.layout-post .post-content > p {
