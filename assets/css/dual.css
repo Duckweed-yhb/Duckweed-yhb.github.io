@@ -29,18 +29,30 @@
   color: var(--text-strong) !important;
   border-bottom: 0 !important;
 }
+/* 卷首小字：宋体、宽字距，像书名页的方案题字，而不是技术标签行 */
 .home-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-  margin: 0 0 22px;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  color: var(--text-soft);
+  margin: 0 0 20px;
 }
+/* 宋体细横在深底上会发灰，暗色里把卷首小字提一档 */
+@media (prefers-color-scheme: dark) {
+  :root:not(.force-light) .home-kicker {
+    color: #b4bccf;
+  }
+}
+html.force-dark .home-kicker {
+  color: #b4bccf;
+}
+/* 导语：楷体，宽行距，收窄行宽，读起来像序言 */
 .home-lead {
-  max-width: 34em;
+  max-width: 32em;
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 1.0625rem;
+  line-height: 1.95;
   color: var(--text);
 }
 

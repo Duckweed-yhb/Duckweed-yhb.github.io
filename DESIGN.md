@@ -389,7 +389,9 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
   悬停上浮 4px 且边框转品牌蓝，圆角 `{rounded.editorial}`。
 
 ### 首页（`body.layout-home`）
-- **报头** — `.home-hero`：`h1` 用实色衬线 `display-hero`，下接 `.home-kicker`（等宽小字，字距 0.14em）与 `.home-lead`（34em 行宽）。
+- **报头** — `.home-hero`：`h1` 用实色衬线 `display-hero`，下接 `.home-kicker`（宋体小字，字距 0.32em，
+  像书名页的题字，不用等宽黑体；暗色下单独提亮一档）与 `.home-lead`（楷体 1.0625rem，32em 行宽，
+  两句各占一行，`<br>` 断行以免专名被折开）。文案取半文半白，忌口语与空词。
 - **最新文章** — `.home-posts`：三列卡片；卡内自上而下为 `home-post-kicker`（系列编号）→
   `home-post-title` → `home-post-foot`（分类 / 日期）。同一行卡片等高。
 - **按主题** — `.home-topics`：单层 flex 换行文本链，条目为「分类名 + 篇数」，无卡片、无项目符号、无下划线。
