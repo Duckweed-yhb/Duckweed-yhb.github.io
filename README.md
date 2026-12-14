@@ -147,6 +147,7 @@
 │   │   ├── 2026-12-14-profile-antirez.jpg
 │   │   ├── 2026-12-14-profile-evan-you.jpg
 │   │   ├── 2026-12-14-profile-jwasham.jpg
+│   │   ├── 2026-12-14-profile-mine-final.jpg
 │   │   ├── 2026-12-14-profile-mine-new.jpg
 │   │   ├── 2026-12-14-profile-mine-old.jpg
 │   │   ├── bg.jpg
@@ -211,7 +212,7 @@
 ```
 
 ---
-> 最后更新：2026-12-14 07:59:07 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-14 08:07:51 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
