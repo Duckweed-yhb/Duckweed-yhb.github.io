@@ -16,6 +16,7 @@
 ## 📝 最新博客（自动同步）
 |       发布日期       | 标题 |
 |----------------------|------|
+| 2026-12-14 | [CS 21｜GitHub 才是你真正的简历](https://duckweed-yhb.github.io/2026/12/14/github-is-your-resume/) |
 | 2026-11-17 | [成长 08｜大二到字节：求职六件事](https://duckweed-yhb.github.io/2026/11/17/from-sophomore-to-bytedance/) |
 | 2026-10-15 | [设计 06｜从「只招资深」到「能养设计师」](https://duckweed-yhb.github.io/2026/10/15/designer-growth-path/) |
 | 2026-10-15 | [设计 05｜手段先行的 AI 项目如何重新定义问题](https://duckweed-yhb.github.io/2026/10/15/ai-project-reframing/) |
@@ -23,7 +24,6 @@
 | 2026-10-15 | [设计 03｜一张用了三年的旅程图：B2B 复杂服务可视化](https://duckweed-yhb.github.io/2026/10/15/b2b-journey-map/) |
 | 2026-10-15 | [设计 02｜没有 PM，用 HCD 领跑 4500 人的内网改造](https://duckweed-yhb.github.io/2026/10/15/hcd-intranet-redesign/) |
 | 2026-10-15 | [设计 01｜用之美：一位日本设计师的 sense-making](https://duckweed-yhb.github.io/2026/10/15/design-sense-making/) |
-| 2026-10-14 | [CS 20｜一千行以内的小型开源项目](https://duckweed-yhb.github.io/2026/10/14/small-open-source-projects/) |
 
 ## 📂 项目结构（自动生成）
 ```
@@ -113,7 +113,8 @@
 │   ├── 2026-10-15-用HCD流程领跑4500人的内网改造.md
 │   ├── 2026-10-15-用之美一位日本设计师的sense-making工作法.md
 │   ├── 2026-10-15-陪跑一家创业公司的品牌.md
-│   └── 2026-11-17-大二从零到字节求职六篇整理.md
+│   ├── 2026-11-17-大二从零到字节求职六篇整理.md
+│   └── 2026-12-14-GitHub才是你真正的简历.md
 ├── assets
 │   ├── css
 │   │   ├── bloom.css
@@ -143,6 +144,11 @@
 │   │   ├── 2026-03-30-4.png
 │   │   ├── 2026-03-30-5.png
 │   │   ├── 2026-03-30-6.png
+│   │   ├── 2026-12-14-profile-antirez.jpg
+│   │   ├── 2026-12-14-profile-evan-you.jpg
+│   │   ├── 2026-12-14-profile-jwasham.jpg
+│   │   ├── 2026-12-14-profile-mine-new.jpg
+│   │   ├── 2026-12-14-profile-mine-old.jpg
 │   │   ├── bg.jpg
 │   │   ├── bilibili.svg
 │   │   ├── github.svg
@@ -205,7 +211,7 @@
 ```
 
 ---
-> 最后更新：2026-12-13 10:55:31 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-14 07:48:30 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
