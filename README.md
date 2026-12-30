@@ -16,14 +16,14 @@
 ## 📝 最新博客（自动同步）
 |       发布日期       | 标题 |
 |----------------------|------|
+| 2026-12-29 | [仿真十次都成功，答辩时能写可靠性 100% 吗？](https://duckweed-yhb.github.io/2026/12/29/simulation-ten-runs-reliability/) |
+| 2026-12-26 | [三行预测，为什么只有两对？给 Python 实验报告补一张错题表](https://duckweed-yhb.github.io/2026/12/26/python-prediction-pairs/) |
 | 2026-12-14 | [CS 21｜GitHub 才是你真正的简历](https://duckweed-yhb.github.io/2026/12/14/github-is-your-resume/) |
 | 2026-11-17 | [成长 08｜大二到字节：求职六件事](https://duckweed-yhb.github.io/2026/11/17/from-sophomore-to-bytedance/) |
 | 2026-10-15 | [设计 06｜从「只招资深」到「能养设计师」](https://duckweed-yhb.github.io/2026/10/15/designer-growth-path/) |
 | 2026-10-15 | [设计 05｜手段先行的 AI 项目如何重新定义问题](https://duckweed-yhb.github.io/2026/10/15/ai-project-reframing/) |
 | 2026-10-15 | [设计 04｜从使命愿景到 Logo：陪跑一家创业公司的品牌](https://duckweed-yhb.github.io/2026/10/15/startup-brand-design/) |
 | 2026-10-15 | [设计 03｜一张用了三年的旅程图：B2B 复杂服务可视化](https://duckweed-yhb.github.io/2026/10/15/b2b-journey-map/) |
-| 2026-10-15 | [设计 02｜没有 PM，用 HCD 领跑 4500 人的内网改造](https://duckweed-yhb.github.io/2026/10/15/hcd-intranet-redesign/) |
-| 2026-10-15 | [设计 01｜用之美：一位日本设计师的 sense-making](https://duckweed-yhb.github.io/2026/10/15/design-sense-making/) |
 
 ## 📂 项目结构（自动生成）
 ```
@@ -114,7 +114,9 @@
 │   ├── 2026-10-15-用之美一位日本设计师的sense-making工作法.md
 │   ├── 2026-10-15-陪跑一家创业公司的品牌.md
 │   ├── 2026-11-17-大二从零到字节求职六篇整理.md
-│   └── 2026-12-14-GitHub才是你真正的简历.md
+│   ├── 2026-12-14-GitHub才是你真正的简历.md
+│   ├── 2026-12-26-python-prediction-pairs.md
+│   └── 2026-12-29-simulation-ten-runs-reliability.md
 ├── assets
 │   ├── css
 │   │   ├── bloom.css
@@ -179,6 +181,7 @@
 │   ├── about.html
 │   ├── archive.html
 │   ├── contribute.html
+│   ├── contributions.html
 │   ├── en-about.html
 │   ├── en-home.html
 │   ├── exhibition.html
@@ -212,7 +215,7 @@
 ```
 
 ---
-> 最后更新：2026-12-30 04:16:55 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-30 10:45:57 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
