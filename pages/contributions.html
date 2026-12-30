@@ -1,0 +1,31 @@
+---
+layout: default
+title: 来稿
+permalink: /contributions/
+render_with_liquid: true
+---
+
+<div class="page-header-card is-wide">
+  <h1>来稿</h1>
+  <p>读者与同好投来的稿。只做统一格式与措辞的小幅编辑，署名、来源与作者说明原样保留。</p>
+</div>
+
+<div class="page-card is-wide contrib-page">
+  {% assign contrib_posts = site.posts | where: "series", "contrib" | sort: "date" | reverse %}
+  {% if contrib_posts.size > 0 %}
+  <div class="contrib-grid">
+    {% for p in contrib_posts %}
+    <article class="contrib-card">
+      <p class="contrib-kicker">{{ p.categories[0] }} · {{ p.date | date: "%Y-%m-%d" }}</p>
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <p class="contrib-desc">{{ p.description }}</p>
+      <p class="contrib-author">作者 · {{ p.author }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="contrib-empty">还没有刊出的来稿。</p>
+  {% endif %}
+
+  <p class="contrib-more">也有一篇想写？<a href="{{ '/contribute/' | relative_url }}">看投稿指南 →</a></p>
+</div>

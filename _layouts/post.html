@@ -25,6 +25,9 @@ layout: default
 
       <p class="post-meta">
         <span class="meta-item">{{ page.date | date: "%Y-%m-%d" }}</span>
+        {%- if page.author and page.author != "Duckweed" -%}
+          <span class="meta-item">作者 · {{ page.author }}</span>
+        {%- endif -%}
         {%- if page.categories.size > 0 -%}
           <span class="meta-item"><a href="{{ '/archive/' | relative_url }}#cat-{{ page.categories[0] | slugify }}">{{ page.categories[0] }}</a></span>
         {%- endif -%}

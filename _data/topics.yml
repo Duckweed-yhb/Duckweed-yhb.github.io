@@ -7,6 +7,9 @@
 - name: 课程与专业
   desc: 电气与计算机的核心课，安全方向入门
 
+- name: 竞赛
+  desc: 学科竞赛的准备、答辩与复盘
+
 - name: 工具与环境
   desc: Git、LaTeX、VS Code、命令行
 

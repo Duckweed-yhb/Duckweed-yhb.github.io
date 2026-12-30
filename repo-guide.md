@@ -177,6 +177,7 @@ render_with_liquid: true
 | `friends.html` | `/friends/` | 友链 |
 | `future.html` | `/future/` | 未研：功能与关系建设方向 |
 | `contribute.html` | `/contribute/` | 投稿与贡献指南 |
+| `contributions.html` | `/contributions/` | 来稿：按 `series: contrib` 聚合已刊投稿 |
 | `en-home.html` | `/en/` | 英文首页 |
 | `en-about.html` | `/en/about/` | 英文关于页 |
 
