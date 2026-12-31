@@ -1322,24 +1322,6 @@ body.layout-default .intern-wrap .intern-stage li b {
   color: var(--xy-ink-strong);
   font-weight: 500;
 }
-body.layout-default .intern-wrap .intern-stage .stage-text {
-  margin: 8px 0 0;
-  padding: 0;
-  color: var(--xy-ink);
-  font-size: 0.95em;
-  line-height: 1.92;
-}
-body.layout-default .intern-wrap .intern-stage .stage-text + .stage-text {
-  margin-top: 10px;
-}
-body.layout-default .intern-wrap .intern-stage .stage-text a {
-  color: var(--xy-link);
-  text-decoration: none;
-  border-bottom: 1px solid var(--xy-hairline-strong);
-}
-body.layout-default .intern-wrap .intern-stage .stage-text a:hover {
-  color: var(--xy-link-hover);
-}
 body.layout-default .intern-wrap .intern-stage .fields dt {
   color: var(--xy-ink-muted);
 }
