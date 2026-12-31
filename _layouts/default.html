@@ -19,7 +19,11 @@
   <link rel="stylesheet" href="{{ '/assets/css/bloom.css' | relative_url }}?v={{ asset_v }}">
   <!-- 双轨层：展示页走「幕」（卡片/氛围），文章页走「刊」（纸面/窄栏），置于最后仲裁 -->
   <link rel="stylesheet" href="{{ '/assets/css/dual.css' | relative_url }}?v={{ asset_v }}">
+  <!-- 星雾玻璃层：典雅 / 磨砂玻璃 / 蓝紫 / 星河流转，置于最后，统一全站视觉 -->
+  <link rel="stylesheet" href="{{ '/assets/css/aurora.css' | relative_url }}?v={{ asset_v }}">
   <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+  <!-- 星云 Canvas 引擎：必须早于 star-intro.js 与 aurora-background.js 执行 -->
+  <script src="{{ '/assets/js/cosmos.js' | relative_url }}?v={{ asset_v }}" defer></script>
 </head>
 
 <body class="layout-{{ page.layout }}" data-base="{{ '/' | relative_url }}">
@@ -27,8 +31,9 @@
   {%- include sidebar.html -%}
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-  <!-- 自制星空背景（海蓝/天蓝渐变 + 闪烁星星 + 流星划过） -->
+  <!-- 星雾背景：CSS 渐变底 + Canvas 星云/星河流带/星轨（引擎见 assets/js/cosmos.js） -->
   <div class="starfield" id="starfield"></div>
+  <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
 
   <main class="page-content" id="main-content" tabindex="-1" aria-label="正文">
     {{ content }}
@@ -36,8 +41,10 @@
     {%- include footer.html -%}
   </main>
 
-  <!-- 全站交互脚本（外链，便于缓存）：侧栏开合 / 主题三态 / 色板 / 搜索 / 星空 -->
+  <!-- 全站交互脚本（外链，便于缓存）：侧栏开合 / 主题三态 / 色板 / 搜索 -->
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_v }}" defer></script>
+  <!-- 全站常驻星雾背景（Canvas 星云流转 + 星河流带 + 星轨） -->
+  <script src="{{ '/assets/js/aurora-background.js' | relative_url }}?v={{ asset_v }}" defer></script>
 
   {% if page.math %}
   <!-- MathJax 配置必须在脚本加载之前定义，否则 v3 不会读取 -->

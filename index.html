@@ -12,8 +12,8 @@ render_with_liquid: true
 <div class="page-card home-page">
 
   <header class="home-hero">
-    <h1>Duckweed</h1>
     <p class="home-kicker">格物 · 读书 · 笔耕</p>
+    <h1>Duckweed</h1>
     <p class="home-lead">此间所记，不过是所学、所读、所做，择要而已。<br>又与三五同好守着「星隅」，各述所读，兼及未解之问。</p>
   </header>
 
@@ -22,29 +22,57 @@ render_with_liquid: true
       <h2>最新文章</h2>
       <a href="{{ '/archive/' | relative_url }}">全部 {{ site.posts.size }} 篇 →</a>
     </div>
-    <ul class="home-posts">
-      {% for post in site.posts limit:6 %}
-        <li>
-          <a class="home-post-link" href="{{ post.url | relative_url }}">
-            {%- assign parts = post.title | split: "｜" -%}
-            {%- if parts.size > 1 -%}
-              <span class="home-post-kicker">{{ parts[0] }}</span>
-              <span class="home-post-title">{{ parts[1] }}</span>
-            {%- else -%}
-              <span class="home-post-title">{{ post.title }}</span>
-            {%- endif -%}
-            <span class="home-post-foot">
-              <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
-              <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-            </span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
+
+    {%- assign featured = site.posts.first -%}
+    {%- assign ftitle_parts = featured.title | split: "｜" -%}
+    {%- if ftitle_parts.size > 1 -%}
+      {%- assign featured_kicker = ftitle_parts[0] -%}
+      {%- assign featured_title = ftitle_parts[1] -%}
+    {%- else -%}
+      {%- assign featured_kicker = featured.categories[1] | default: featured.categories[0] -%}
+      {%- assign featured_title = ftitle_parts[0] -%}
+    {%- endif -%}
+
+    <div class="home-posts-layout">
+      <article class="home-featured">
+        <a class="home-featured-link" href="{{ featured.url | relative_url }}">
+          <span class="home-post-kicker">{{ featured_kicker }}</span>
+          <span class="home-featured-title">{{ featured_title }}</span>
+          {%- if featured.description -%}
+          <span class="home-featured-desc">{{ featured.description | strip_html }}</span>
+          {%- endif -%}
+          <span class="home-featured-foot">
+            <span class="home-post-date">{{ featured.date | date: "%Y-%m-%d" }}</span>
+            <span class="home-featured-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </article>
+
+      <ul class="home-posts">
+        {% for post in site.posts offset:1 limit:5 %}
+          {%- assign parts = post.title | split: "｜" -%}
+          <li>
+            <a class="home-post-link" href="{{ post.url | relative_url }}">
+              <span class="home-post-meta">
+                <span class="home-post-topic">{{ post.categories[1] | default: post.categories[0] }}</span>
+                <span class="home-post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+              </span>
+              {%- if parts.size > 1 -%}
+                <span class="home-post-title">{{ parts[1] }}</span>
+              {%- else -%}
+                <span class="home-post-title">{{ post.title }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
   </section>
 
   <section class="home-section">
-    <h2>按主题</h2>
+    <div class="home-section-head">
+      <h2>按主题</h2>
+    </div>
     <ul class="home-topics">
       {% for topic in site.data.topics %}
         <li><a href="{{ '/archive/' | relative_url }}?cat={{ topic.name | uri_escape }}">{{ topic.name }}<span>{{ site.categories[topic.name] | size }}</span></a></li>

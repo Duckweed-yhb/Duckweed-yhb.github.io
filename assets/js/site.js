@@ -285,47 +285,5 @@ function updateThemeButton(mode) {
   });
 })();
 
-// 星空背景：生成星星 + 流星划过
-(function() {
-  var field = document.getElementById('starfield');
-  if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // 生成闪烁的星星（150 颗，随机大小、位置、闪烁节奏）
-  var starCount = 150;
-  for (var i = 0; i < starCount; i++) {
-    var star = document.createElement('div');
-    star.className = 'star';
-    var size = Math.random() * 2 + 1;
-    star.style.width = size + 'px';
-    star.style.height = size + 'px';
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 2 + 's';
-    star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
-    field.appendChild(star);
-  }
-
-  // 流星划过（每 3.5~6 秒随机出现一颗）
-  function spawnMeteor() {
-    var meteor = document.createElement('div');
-    meteor.className = 'meteor';
-    meteor.style.left = (Math.random() * 55 + 15) + '%';
-    meteor.style.top = (Math.random() * 25 + 5) + '%';
-    field.appendChild(meteor);
-    setTimeout(function() {
-      if (meteor.parentNode) meteor.parentNode.removeChild(meteor);
-    }, 1500);
-  }
-
-  function scheduleMeteor() {
-    var delay = Math.random() * 2500 + 3500; // 3.5s ~ 6s
-    setTimeout(function() {
-      spawnMeteor();
-      scheduleMeteor();
-    }, delay);
-  }
-
-  // 首次稍后出现一颗，然后循环
-  setTimeout(spawnMeteor, 1200);
-  scheduleMeteor();
-})();
+// 星空背景改由 assets/js/cosmos.js + aurora-background.js 的 Canvas 引擎负责
+// （星云流转、星河流带、星轨环绕），这里不再生成旧版 DOM 星星与流星。

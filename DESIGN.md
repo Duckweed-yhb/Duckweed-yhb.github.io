@@ -582,3 +582,20 @@ WIRED 原文不使用任何投影，只用发丝线。星隅**刻意偏离**：�
   锚点定位不可靠，改为 `?cat=阅读整理` / `?tag=LLM` 直接筛出该组，首页主题卡同步走参数入口。
 
 
+
+## 星雾玻璃层（2026-12-31）
+
+- **定位**：在 `main / sidebar / layout / theme / editorial / bloom / dual` 之后新增 `assets/css/aurora.css` 作为最终仲裁层，
+  统一「典雅 / 磨砂玻璃 / 蓝紫色 / 动态」四条硬偏好。旧层不改写，只由新层覆盖。
+- **动态背景**：新增共享 Canvas 引擎 `assets/js/cosmos.js`（`window.XingyuCosmos.create(canvas, { mode: 'intro' | 'ambient' })`）：
+  - `intro`：首页入场，三螺旋臂星云贴图反向旋转呼吸 + 左下到右上的星河流带（主粒子流 + 拖尾彗星尘埃）+
+    三圈倾斜星尘轨道环绕题签 + 定时流星；始终使用深靛星夜色板，不受站点浅色主题影响。
+  - `ambient`：全站常驻 `canvas#aurora-canvas`（`assets/js/aurora-background.js`），右上角一圈淡星轨，文章页降低透明度。
+  - 性能与无障碍：DPR 上限 1.5、离屏贴图缓存、指针轻柔视差、`visibilitychange` 暂停、`prefers-reduced-motion` 只绘一帧静态，窄屏粒子数 ×0.62。
+- **令牌**：`--xy-ink-*`、`--xy-blue / --xy-violet / --xy-link`、`--xy-glass-grad`、`--xy-glass-border`、`--xy-shadow` 等；
+  浅色晨雾玻璃与深色夜航玻璃两套并列，并带 `html.force-dark` / `html.force-light` 显式分支。
+- **覆盖要点**：`html[data-palette] body .page-card` 等更高权重选择器压回 `bloom.css` 的 `var(--paper)` 纸面；
+  `html.force-dark body` 设为透明，避免不透明底色遮住 Canvas 星海；文章页 `h2::before` 装饰竖条移除，统一为发丝线。
+- **入场题签**：`assets/js/star-intro.js` + `assets/css/star-intro.css`；一次访问只播一次（sessionStorage），
+  3300ms 停留 + 820ms 放大虚化退场，支持点击 / 滚轮 / 触控 / Esc / Enter / Space 提前进入。
+- **验证**：`jekyll build --config "_config.yml,_config_verify.yml"` 通过；CDP 实测浅色 / 深色首页、文章页、390px 手机宽度与入场逐帧。
