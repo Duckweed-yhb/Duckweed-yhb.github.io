@@ -1192,3 +1192,227 @@ html[data-palette] .sidebar-toggle {
     border: 1px solid #ddd !important;
   }
 }
+
+/* ------------------------------------------------------------ 12. 实习页（/intern/） */
+body.layout-default .page-header-card.intern-header-card {
+  max-width: 980px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body.layout-default main.page-content > .intern-wrap {
+  position: relative;
+  max-width: 980px !important;
+  width: 100% !important;
+  margin: 28px auto 40px !important;
+  padding: 46px 54px 50px !important;
+  background: var(--xy-glass-grad) !important;
+  border: 1px solid var(--xy-glass-border) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--xy-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  color: var(--xy-ink) !important;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.9;
+  letter-spacing: 0.004em;
+}
+body.layout-default main.page-content > .intern-wrap::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.95) 20%,
+      rgba(156, 140, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0.95) 80%,
+      transparent 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+body.layout-default .intern-wrap .intern-goal {
+  margin: 0 0 8px;
+  padding: 18px 22px;
+  background: var(--xy-card-grad);
+  border: 1px solid var(--xy-hairline);
+  border-left: 3px solid var(--xy-violet);
+  border-radius: 16px;
+  color: var(--xy-ink);
+  font-size: 0.96em;
+  line-height: 1.86;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body.layout-default .intern-wrap .intern-goal b {
+  color: var(--xy-ink-strong);
+  font-weight: 500;
+}
+body.layout-default .intern-wrap .intern-goal .meta {
+  color: var(--xy-ink-muted);
+}
+
+body.layout-default .intern-wrap .intern-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--xy-ink-strong);
+  margin: 40px 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--xy-hairline);
+}
+
+body.layout-default .intern-wrap .intern-stages {
+  margin-top: 22px;
+}
+body.layout-default .intern-wrap .intern-stage {
+  border-left: 2px solid var(--xy-hairline);
+  padding: 0 0 28px 34px;
+  margin-left: 10px;
+}
+body.layout-default .intern-wrap .intern-stage:last-child {
+  border-left-color: transparent;
+}
+body.layout-default .intern-wrap .intern-stage .dot {
+  background: var(--xy-glass-border);
+  border: 2px solid var(--xy-violet-soft);
+  box-shadow: 0 0 12px rgba(116, 84, 232, 0.22);
+}
+body.layout-default .intern-wrap .intern-stage.now .dot {
+  border-color: var(--xy-violet);
+  background: var(--xy-violet);
+  box-shadow: 0 0 16px rgba(116, 84, 232, 0.45);
+}
+body.layout-default .intern-wrap .intern-stage .no,
+body.layout-default .intern-wrap .intern-stage .when,
+body.layout-default .intern-wrap .intern-stage .badge,
+body.layout-default .intern-wrap .intern-goal .meta,
+body.layout-default .intern-wrap .intern-q .lbl,
+body.layout-default .intern-wrap .intern-postlist time {
+  color: var(--xy-ink-muted);
+  font-family: var(--font-sans);
+}
+body.layout-default .intern-wrap .intern-stage .nm {
+  color: var(--xy-ink-strong);
+  font-weight: 500;
+}
+body.layout-default .intern-wrap .intern-stage .badge {
+  color: var(--xy-ink-muted);
+  border: 1px solid var(--xy-hairline-strong);
+  background: var(--xy-chip-bg);
+}
+body.layout-default .intern-wrap .intern-stage.now .badge {
+  color: var(--xy-link);
+  border-color: rgba(108, 92, 224, 0.42);
+  background: rgba(124, 92, 240, 0.12);
+}
+body.layout-default .intern-wrap .intern-stage ul,
+body.layout-default .intern-wrap .intern-stage .fields {
+  color: var(--xy-ink);
+}
+body.layout-default .intern-wrap .intern-stage li b {
+  color: var(--xy-ink-strong);
+  font-weight: 500;
+}
+body.layout-default .intern-wrap .intern-stage .fields dt {
+  color: var(--xy-ink-muted);
+}
+body.layout-default .intern-wrap .intern-stage code,
+body.layout-default .intern-wrap .intern-howto code {
+  background: var(--xy-chip-bg);
+  color: var(--xy-link);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+body.layout-default .intern-wrap .intern-q {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--xy-card-grad);
+  border: 1px solid var(--xy-hairline);
+  border-radius: 16px;
+  color: var(--xy-ink);
+  line-height: 1.9;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body.layout-default .intern-wrap .intern-q .lbl {
+  color: var(--xy-ink-muted);
+}
+body.layout-default .intern-wrap .intern-q ul {
+  color: var(--xy-ink);
+}
+body.layout-default .intern-wrap .intern-q .hint {
+  color: var(--xy-ink-soft);
+}
+
+body.layout-default .intern-wrap .intern-check {
+  margin-top: 18px;
+  padding: 18px 22px;
+  background: var(--xy-card-grad);
+  border: 1px solid var(--xy-hairline);
+  border-left: 3px solid var(--xy-violet);
+  border-radius: 16px;
+  color: var(--xy-ink);
+  line-height: 1.9;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body.layout-default .intern-wrap .intern-check dt {
+  color: var(--xy-ink-muted);
+}
+
+body.layout-default .intern-wrap .intern-postlist li {
+  border-bottom: 1px dashed var(--xy-hairline);
+}
+body.layout-default .intern-wrap .intern-postlist a {
+  color: var(--xy-ink-strong);
+}
+body.layout-default .intern-wrap .intern-postlist a:hover {
+  color: var(--xy-link-hover);
+}
+body.layout-default .intern-wrap .intern-postlist time {
+  color: var(--xy-ink-muted);
+  font-family: var(--font-sans);
+}
+body.layout-default .intern-wrap .intern-empty {
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--xy-card-grad);
+  border: 1px dashed var(--xy-hairline-strong);
+  border-radius: 16px;
+  color: var(--xy-ink-soft);
+}
+body.layout-default .intern-wrap .intern-howto {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--xy-hairline);
+  color: var(--xy-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 768px) {
+  body.layout-default main.page-content > .intern-wrap {
+    margin: 18px auto 28px !important;
+    padding: 32px 22px 34px !important;
+    border-radius: 22px !important;
+  }
+  body.layout-default .intern-wrap .intern-section-title {
+    font-size: 1.2rem;
+  }
+  body.layout-default .intern-wrap .intern-goal {
+    padding: 14px 16px;
+  }
+  body.layout-default .intern-wrap .intern-stage {
+    padding-left: 24px;
+  }
+}
