@@ -7,7 +7,7 @@ render_with_liquid: true
 
 <div class="page-header-card intern-header-card">
   <h1>从零到 Agent 实习</h1>
-  <p>2026 年 12 月到 2027 年 6 月，从写不出一个完整项目，到拿到一份 Agent 开发方向的实习。这里只记真实发生的：做了什么、卡在哪、改了什么。</p>
+  <p>2026 年 12 月到 2027 年 6 月。从只会一点 C，到找一份 Agent 应用开发的实习。这里只记已经发生的事。</p>
 </div>
 
 <style>
@@ -102,6 +102,14 @@ render_with_liquid: true
     color: var(--text, #39415c);
     line-height: 1.9;
   }
+  .intern-stage .stage-text {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: .95em;
+    color: var(--text, #39415c);
+    line-height: 1.9;
+  }
+  .intern-stage .stage-text + .stage-text { margin-top: 10px; }
   .intern-stage li b { color: var(--text-strong, #1b2033); font-weight: 600; }
   .intern-stage .fields {
     margin: 8px 0 0;
@@ -220,9 +228,9 @@ render_with_liquid: true
 <div class="intern-wrap">
 
   <div class="intern-goal">
-    <p><b>目标</b>　找一个 Agent 开发相关的实习。</p>
-    <p><b>背景</b>　9 本，只有 C 语言基础。</p>
-    <span class="meta">这是一份进行中的记录，不是计划书。计划在本地，这里只放已经发生的事。</span>
+    <p><b>目标</b>　找一份 Agent 应用开发方向的实习。</p>
+    <p><b>底子</b>　电气工程本科在读，休学中；编程基础只有 C 语言，Python 和 Agent 是这几个月边做边补的。</p>
+    <span class="meta">这里只记已经做出来的东西，计划和每天的任务都留在本地。</span>
   </div>
 
   <h2 class="intern-section-title">四个阶段</h2>
@@ -236,22 +244,8 @@ render_with_liquid: true
         <span class="nm">基础知识</span>
         <span class="badge">已完成</span>
       </div>
-      <dl class="fields">
-        <dt>目标</dt>
-        <dd>把 Python 从「学过」变成「能写」，算法过一轮。</dd>
-        <dt>学习内容</dt>
-        <dd>
-          <ul>
-            <li>Python：函数、类、异常、文件读写、JSON、虚拟环境、typing、pydantic 基础</li>
-            <li>LeetCode Hot 100 按专题过：哈希、双指针、滑动窗口、链表、二叉树、DP</li>
-            <li>HTTP/TCP、SQL 基础（了解级）</li>
-          </ul>
-        </dd>
-        <dt>产出</dt>
-        <dd>约 100 行的 Python 小工具（读写 <code>career-profile</code> 这类 JSON）、一份 C→Python 语法对照笔记、刷题记录 30 题</dd>
-        <dt>完成标准</dt>
-        <dd>不看教程写出带文件读写、异常处理和 JSON 的 100 行脚本；30 分钟内做出典型 easy / medium 题</dd>
-      </dl>
+      <p class="stage-text">刚开始只学过一点 C 语言，连 Python 的文件读写都不熟。这一段主要补两块：Python 和算法。Python 跟着 Python-100-days 学，从函数、类、异常、文件读写和 JSON 学到虚拟环境、typing、pydantic 基础；算法先用编程入门题热身，再按专题刷 LeetCode Hot 100，先做哈希、双指针、滑动窗口，后面接链表、二叉树和动态规划。HTTP/TCP 和 SQL 只过了一遍，知道大概怎么回事。</p>
+      <p class="stage-text">过关的标准很实在：不看教程，能从空文件写出一个带异常处理和 JSON 的小脚本；中等难度的题半小时内能做出来。当时练手写了个读写 <code>career-profile</code> JSON 的小工具，另外留了一份 C 转 Python 的语法对照笔记和刷题记录。现在回头看，这一段只是把底子补到能做项目，离面试算法还差得远。</p>
     </div>
 
     <div class="intern-stage">
@@ -261,23 +255,8 @@ render_with_liquid: true
         <span class="nm">核心技能</span>
         <span class="badge">已完成</span>
       </div>
-      <dl class="fields">
-        <dt>目标</dt>
-        <dd>把 Agent 的六个机制各做一个最小实现。</dd>
-        <dt>学习内容</dt>
-        <dd>
-          <ul>
-            <li>LLM API：流式输出、结构化输出、上下文窗口</li>
-            <li>工具调用（function calling / JSON schema）、ReAct 循环、上下文压缩、记忆（文件 → 向量）、任务拆解、失败重试与结果验证</li>
-            <li>RAG：切分、embedding、检索、引用</li>
-            <li>Prompt Engineering：系统提示词、few-shot、评测；git / uv / pytest / 日志</li>
-          </ul>
-        </dd>
-        <dt>产出</dt>
-        <dd>一个最小 Agent 闭环（读文件 → 调一个工具 → 写回结果）、一份「Agent 六件套」笔记，每件配 20–40 行最小代码</dd>
-        <dt>完成标准</dt>
-        <dd>不看教程写出 100 行以内的 tool-call loop；能讲清 RAG 的召回和引用；跑通一个 5 题小评测</dd>
-      </dl>
+      <p class="stage-text">Python 能写之后，开始碰 Agent 本身。刚开始没套框架，把几个部件各写了一遍最小实现：调 LLM API 的流式输出、结构化输出和上下文窗口，function calling / JSON schema，ReAct 循环，上下文压缩，记忆（先存文件，后面再换向量），任务拆解，失败重试和结果验证。RAG 这边把切分、embedding、检索、引用走了一遍，提示词、few-shot、小评测，以及 git / uv / pytest / 日志也都在这一段补上。</p>
+      <p class="stage-text">最后要能不看教程写出 100 行以内的 tool-call loop，能讲明白 RAG 的召回和引用是怎么回事，再跑通一个 5 题的小评测。写出来的东西还很粗糙，不过调模型、调工具、跑循环这几件事，至少不是只会跟着教程敲了。</p>
     </div>
 
     <div class="intern-stage">
@@ -287,22 +266,9 @@ render_with_liquid: true
         <span class="nm">可展示项目</span>
         <span class="badge">已完成</span>
       </div>
-      <dl class="fields">
-        <dt>目标</dt>
-        <dd>把 ArmilGrid 的 Agent 层从设计文档做成能跑的最小闭环，直接当面试项目。</dd>
-        <dt>学习内容</dt>
-        <dd>
-          <ul>
-            <li>输入：ArmilGrid 的 <code>SKILL.md</code> 九模块方法论 + 一份 <code>career-profile.md</code></li>
-            <li>核心功能：先把「目标定位」或「技能差距」做成 tool → Agent loop 调用 → 产出六维能力雷达并写入 <code>career-profile.md</code></li>
-            <li>再对 <code>references/methodology.md</code> 做一层 RAG，检索结果附带来源</li>
-          </ul>
-        </dd>
-        <dt>产出</dt>
-        <dd>一条命令（或一句指令）从空档案生成 <code>career-profile.md</code>、README、30 秒录屏、ArmilGrid 开源到 GitHub</dd>
-        <dt>完成标准</dt>
-        <dd>干净目录 clone 下来能复现，重跑结果一致；调用链路有日志；README 写清怎么装、怎么跑、怎么验证</dd>
-      </dl>
+      <p class="stage-text">这一段做了两个能拿得出手的项目。一个是 AI Agent Camp 的 <a href="https://cnb.cool/NebulaCommune/project-2-deep-research-agent" target="_blank" rel="noopener">Deep Research NPC</a>：只用 Python 标准库，没有用 Agent 框架，链路是拆解问题、多轮检索、反思补查，最后写带引用的报告；也能读一个代码仓库，生成四页 DeepWiki。最后做成 CNB NPC，在仓库 Issue 里 @ 它就能干活，本地也有命令行和 Windows 桌面版。训练营结束前跑通了 257 条测试，打包出了桌面安装包。</p>
+      <p class="stage-text">另一个是自己的 <a href="https://github.com/Duckweed-yhb/ArmilGrid" target="_blank" rel="noopener">ArmilGrid</a>。它原来只是一份九个模块的求职规划 Skill，我把 Agent 层补成了桌面应用：模型自己决定调 16 个工具里的哪一个，按岗位 JD 定标尺、给简历打分、算差距，再生成补差项目、课程、题库和模拟面试。代码大约 4000 行 Python，140 条单元测试、8 个回放用例，打包成 exe 后不用装 Python，已经开源在 GitHub。</p>
+      <p class="stage-text">这两个项目真正卡住的地方，多半是工程细节：文件权限怎么收，工具调用失败怎么重试，结果怎么核验，重跑怎么保持结果一致。调通模型反而不是最难的部分，后来面试被追问的也基本是这些。</p>
     </div>
 
     <div class="intern-stage now">
@@ -312,22 +278,9 @@ render_with_liquid: true
         <span class="nm">求职准备</span>
         <span class="badge">进行中</span>
       </div>
-      <dl class="fields">
-        <dt>目标</dt>
-        <dd>把项目变成简历和面试答案，2027 年 3 月开投。</dd>
-        <dt>学习内容</dt>
-        <dd>
-          <ul>
-            <li>简历：ArmilGrid 按「背景—做了什么—结果数字」写 4–6 条</li>
-            <li>20 题面试提纲：Agent loop 怎么实现、工具 schema 怎么设计、上下文怎么压缩、RAG 怎么评测、失败怎么恢复、评测集怎么搭</li>
-            <li>用校招 JD 的词表逐项对简历；建一张投递记录表</li>
-          </ul>
-        </dd>
-        <dt>产出</dt>
-        <dd>一页简历 PDF、20 题面试提纲、投递记录表</dd>
-        <dt>完成标准</dt>
-        <dd>15 分钟讲清 ArmilGrid 的架构与取舍；简历通过 9 项 ATS 自检；3 月进入投递状态</dd>
-      </dl>
+      <p class="stage-text">现在走到这一段。项目这边基本定型，接下来不再堆功能，主要把它们翻译成简历和面试答案。简历按「背景—做了什么—结果数字」写，比如 ArmilGrid 为什么做、16 个工具各自解决什么问题、测试和回放用例多少条、哪些取舍是自己拿的主意；再对照目标岗位的 JD 逐条改，不同方向留不同版本，不拿同一份简历通投。</p>
+      <p class="stage-text">面试提纲按项目里真正做过的东西整理：Agent loop 怎么写，工具 schema 怎么设计，上下文怎么压缩，RAG 怎么评测，出错怎么恢复，评测集怎么搭。算法继续按 Hot 100 刷，Python 和 SQL 的八股等 JD 明确了再针对性补。投递定在 2027 年 3 月，现在先把简历和面试提纲定稿，再找小厂练几场，每场记下被问了什么、哪里没答上来。</p>
+      <p class="stage-text">这一段的标准也很直接：15 分钟内把 ArmilGrid 的架构和取舍讲清楚，简历上的每一句话被追问三层也能接住。</p>
     </div>
 
   </div>
@@ -341,7 +294,7 @@ render_with_liquid: true
       <li>Agent 要改文件时，具体怎么处理？</li>
       <li>项目里遇到的最大问题是什么，最后怎么解决的？</li>
     </ul>
-    <p class="hint">没有标准答案，考的是真跑过没有：异常怎么兜、权限边界在哪、结果怎么验证、挂了怎么恢复。</p>
+    <p class="hint">没什么标准答案，就是看你有没有真跑过：异常怎么兜，权限边界划在哪，结果怎么验，挂了怎么恢复。</p>
   </div>
 
   <div class="intern-q">
@@ -358,18 +311,18 @@ render_with_liquid: true
       <li>Python 核心：可变对象、生成器、GIL、异步</li>
       <li>通用后端：索引、事务、缓存、并发</li>
     </ul>
-    <p class="hint">中小厂尤其少。先把项目讲到能被追问三层，再回头补八股。</p>
+    <p class="hint">中小厂问得尤其少。先把项目准备到能接住两三层追问，再回头补八股。</p>
   </div>
 
   <h2 class="intern-section-title">一面镜子</h2>
 
   <div class="intern-check">
-    <p>每两周拿这四个问题问自己一遍，答不出来的那个就是下一轮要补的。</p>
+    <p>每隔两周把这份记录翻出来，问自己四个问题。哪个答不上来，下一轮就先补哪个。</p>
     <dl>
-      <dt>目标任务</dt><dd>现在能独立做完哪一件事</dd>
-      <dt>已有证据</dt><dd>别人凭什么相信这件事我做过</dd>
-      <dt>最大缺口</dt><dd>卡在哪一步，缺的是知识还是练手</dd>
-      <dt>下次交付</dt><dd>下一个能被检查的产物是什么</dd>
+      <dt>做成了什么</dt><dd>最近能独立做完的，是哪一件事</dd>
+      <dt>有什么证据</dt><dd>别人凭什么相信这件事是我做的</dd>
+      <dt>卡在哪</dt><dd>缺的是知识，还是没练够</dd>
+      <dt>下一步交什么</dt><dd>下一个能被检查的东西是什么</dd>
     </dl>
   </div>
 
@@ -387,7 +340,7 @@ render_with_liquid: true
   </ol>
   {% else %}
   <p class="intern-empty">
-    还没有记录。第一篇会从 ArmilGrid 的 Agent 层交付那天开始写——写真正卡住的地方，以及最后是怎么过去的。
+    还没有记录。之后会从求职准备这一段写起，记真正卡住的地方，以及后来怎么过去的。
   </p>
   {% endif %}
 
