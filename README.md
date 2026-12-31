@@ -119,6 +119,7 @@
 │   └── 2026-12-29-simulation-ten-runs-reliability.md
 ├── assets
 │   ├── css
+│   │   ├── aurora.css
 │   │   ├── bloom.css
 │   │   ├── dual.css
 │   │   ├── editorial.css
@@ -172,6 +173,8 @@
 │   │       ├── python.ico
 │   │       └── rust.png
 │   ├── js
+│   │   ├── aurora-background.js
+│   │   ├── cosmos.js
 │   │   ├── enhance.js
 │   │   ├── site.js
 │   │   └── star-intro.js
@@ -215,7 +218,7 @@
 ```
 
 ---
-> 最后更新：2026-12-31 04:27:53 | 由 GitHub Actions 自动同步 Jekyll 博客
+> 最后更新：2026-12-31 09:31:28 | 由 GitHub Actions 自动同步 Jekyll 博客
 
 
 
